@@ -57,7 +57,7 @@ export const FilterBarContextProvider = ({ children }: FilterBarContextProps) =>
   const onKeyDown = (event: React.KeyboardEvent) => {
     if (
       (event.ctrlKey || event.metaKey) &&
-      event.key === 'f' &&
+      event.code === 'KeyF' &&
       event.target instanceof HTMLElement &&
       event.target.tagName !== 'INPUT'
     ) {
