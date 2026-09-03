@@ -94,6 +94,21 @@ The calculation applies to the complete pull request rather than to individual c
 You may document another topic when the contribution itself needs no user, studio-maker, or developer documentation.
 
 
+== Developing frontend components with Storybook
+
+Run `npm start` from the repository root to start both the frontend development server and Storybook.
+The application is served by Vite on `http://localhost:5173` by default, and Storybook is available on `http://localhost:6006` without opening a browser automatically.
+
+Keep each `\*.stories.tsx` file next to the component it documents in its owning frontend module.
+The shared configuration in `packages/releng/frontend/sirius-components-storybook` discovers stories from all `packages/*/frontend/*/src` directories and provides the common Material UI and internationalization context.
+
+To run Storybook by itself, use:
+
+[source,bash]
+----
+npx turbo run start --filter=@eclipse-sirius/sirius-components-storybook
+----
+
 == Model and schema migrations
 
 {product} migrates representation and view models automatically when resources are loaded. Database schema updates are also applied on startup if needed, so most upgrades are seamless for end users.

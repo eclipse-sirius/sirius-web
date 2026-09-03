@@ -1,0 +1,37 @@
+{
+  "name": "@eclipse-sirius/sirius-components-storybook",
+  "version": "2026.11.4",
+  "private": true,
+  "author": "Eclipse Sirius",
+  "license": "EPL-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eclipse-sirius/sirius-web"
+  },
+  "scripts": {
+    "start": "tsc --noEmit && storybook dev --port 6006 --exact-port --no-open --no-version-updates --disable-telemetry",
+    "build": "tsc --noEmit && storybook build --output-dir dist --disable-telemetry",
+    "format": "prettier --write \".storybook/**/*.{ts,tsx}\"",
+    "format-lint": "prettier --list-different \".storybook/**/*.{ts,tsx}\""
+  },
+  "devDependencies": {
+    "@apollo/client": "3.14.1",
+    "@eclipse-sirius/sirius-components-core": "*",
+    "@eclipse-sirius/sirius-components-tsconfig": "*",
+    "@mui/icons-material": "7.3.10",
+    "@mui/material": "7.3.10",
+    "@storybook/react-vite": "10.6.10",
+    "@types/react": "19.2.0",
+    "graphql": "16.8.1",
+    "i18next": "27.1.1",
+    "prettier": "2.7.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-i18next": "16.2.3",
+    "react-resizable-panels": "4.11.2",
+    "storybook": "10.6.10",
+    "tss-react": "4.9.16",
+    "typescript": "5.4.5",
+    "vite": "8.3.0"
+  }
+}

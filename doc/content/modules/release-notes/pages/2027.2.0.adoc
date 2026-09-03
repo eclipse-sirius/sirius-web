@@ -22,7 +22,7 @@
 
 == Improvements
 
-
+- [releng] Add a shared Storybook configuration for frontend components and initial stories for the Omnibox.
 
 
 == Technical details
