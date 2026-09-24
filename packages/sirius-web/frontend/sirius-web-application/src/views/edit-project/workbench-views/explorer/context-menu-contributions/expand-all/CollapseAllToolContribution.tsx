@@ -16,6 +16,8 @@ import {
   ToolListItemText,
 } from '@eclipse-sirius/sirius-components-palette';
 import {
+  FilterBarContext,
+  FilterBarContextValue,
   GQLGetExpandAllTreePathVariables,
   TreePaletteContext,
   TreePaletteContextValue,
@@ -32,6 +34,7 @@ export const CollapseAllToolContribution = forwardRef(
     ref: React.ForwardedRef<HTMLLIElement>
   ) => {
     const { getExpandAllTreePath, data: expandAllTreePathData } = useExpandAllTreePath();
+    const { filterBarTreeFiltering, filterBarText } = useContext<FilterBarContextValue>(FilterBarContext);
     const { editingContextId, treeId, item, onExpandedElementChange, expanded, onClose } =
       useContext<TreePaletteContextValue>(TreePaletteContext);
 
@@ -40,10 +43,14 @@ export const CollapseAllToolContribution = forwardRef(
         const { treeItemIdsToExpand: treeItemIdsToCollapse } =
           expandAllTreePathData.viewer.editingContext.expandAllTreePath;
 
-        const toCollapse = new Set(treeItemIdsToCollapse);
-        const newExpanded = expanded.filter((id) => !toCollapse.has(id));
-
-        onExpandedElementChange(newExpanded, 0);
+        const idsToCollapse = new Set(treeItemIdsToCollapse);
+        if (filterBarTreeFiltering && filterBarText) {
+          const newCollapsed = [...new Set([...expanded, ...idsToCollapse])];
+          onExpandedElementChange(newCollapsed, 0);
+        } else {
+          const newExpanded = expanded.filter((id) => !idsToCollapse.has(id));
+          onExpandedElementChange(newExpanded, 0);
+        }
         onClose();
       }
     }, [expandAllTreePathData]);

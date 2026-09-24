@@ -14,7 +14,4 @@
 export interface ExplorerRendererProps {
   editingContextId: string;
   readOnly: boolean;
-  expanded: string[];
-  maxDepth: number;
-  onExpandedElementChange: (newExpandedIds: string[], newMaxDepth: number) => void;
 }
