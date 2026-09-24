@@ -19,14 +19,14 @@ import {
 } from '@eclipse-sirius/sirius-components-core';
 import { FilterBarContextProvider } from '@eclipse-sirius/sirius-components-trees';
 import { ForwardedRef, forwardRef } from 'react';
+import { ExplorerFilterContextProvider } from './ExplorerFilterContext';
+import { ExplorerInteractionContextProvider } from './ExplorerInteractionContext';
 import { ExplorerSelectionContextProvider } from './ExplorerSelectionContext';
 import { ExplorerSubscriptionContainer } from './ExplorerSubscriptionContainer';
 import { ExplorerToolbarRenderer } from './ExplorerToolbarRenderer';
 import { ExplorerTreeRenderer } from './ExplorerTreeRenderer';
 import { ExplorerViewConfiguration } from './ExplorerView.types';
 import { useExplorerDescriptions } from './useExplorerDescriptions';
-import { useLocalStorageTreeState } from './useLocalStorageTreeState';
-import { useTreeFiltering } from './useTreeFiltering';
 
 export const ExplorerView = forwardRef<WorkbenchViewHandle, WorkbenchViewComponentProps>(
   (
@@ -40,72 +40,33 @@ export const ExplorerView = forwardRef<WorkbenchViewHandle, WorkbenchViewCompone
     const configuredTreeFilters = initialExplorerViewConfiguration?.activeTreeFilters ?? [];
 
     const { explorerDescriptions, loading: descriptionsLoading } = useExplorerDescriptions(editingContextId);
-    const {
-      activeTreeDescriptionId,
-      expanded,
-      maxDepth,
-      onExpandedElementChange,
-      setActiveDescriptionId,
-      ready: treeStateReady,
-    } = useLocalStorageTreeState(
-      editingContextId,
-      configuredActiveTreeDescriptionId,
-      explorerDescriptions,
-      descriptionsLoading
-    );
-
-    const {
-      treeFilters,
-      loading: treeFiltersLoading,
-      setTreeFilters,
-    } = useTreeFiltering(editingContextId, activeTreeDescriptionId, configuredTreeFilters);
-
-    const activeTreeFilterIds = treeFilters?.filter((filter) => filter.state).map((filter) => filter.id) ?? [];
-
-    const shouldStartSubscription =
-      !!treeFilters && !!activeTreeDescriptionId && treeStateReady && !descriptionsLoading && !treeFiltersLoading;
 
     return (
       <FilterBarContextProvider>
-        <ExplorerSubscriptionContainer
+        <ExplorerInteractionContextProvider
           editingContextId={editingContextId}
-          activeTreeDescriptionId={activeTreeDescriptionId}
-          activeTreeFilterIds={activeTreeFilterIds}
-          expanded={expanded}
-          maxDepth={maxDepth}
-          skip={!shouldStartSubscription}>
-          <ExplorerSelectionContextProvider
-            id={id}
-            activeTreeDescriptionId={activeTreeDescriptionId}
-            treeFilters={treeFilters}
-            editingContextId={editingContextId}
-            refHandle={ref}
-            expanded={expanded}
-            onExpandedElementChange={onExpandedElementChange}>
-            <ViewAccordion id={id} title="Explorer">
-              <ViewAccordionToolbar>
-                <ExplorerToolbarRenderer
-                  editingContextId={editingContextId}
-                  readOnly={readOnly}
-                  activeTreeDescriptionId={activeTreeDescriptionId}
-                  explorerDescriptions={explorerDescriptions}
-                  treeFilters={treeFilters}
-                  setTreeFilters={setTreeFilters}
-                  setActiveDescriptionId={setActiveDescriptionId}
-                />
-              </ViewAccordionToolbar>
-              <ViewAccordionContent>
-                <ExplorerTreeRenderer
-                  editingContextId={editingContextId}
-                  readOnly={readOnly}
-                  expanded={expanded}
-                  maxDepth={maxDepth}
-                  onExpandedElementChange={onExpandedElementChange}
-                />
-              </ViewAccordionContent>
-            </ViewAccordion>
-          </ExplorerSelectionContextProvider>
-        </ExplorerSubscriptionContainer>
+          descriptionsLoading={descriptionsLoading}
+          activeTreeDescriptionId={configuredActiveTreeDescriptionId}
+          explorerDescriptions={explorerDescriptions}>
+          <ExplorerFilterContextProvider editingContextId={editingContextId} initialTreeFilters={configuredTreeFilters}>
+            <ExplorerSubscriptionContainer editingContextId={editingContextId}>
+              <ExplorerSelectionContextProvider id={id} editingContextId={editingContextId} refHandle={ref}>
+                <ViewAccordion id={id} title="Explorer">
+                  <ViewAccordionToolbar>
+                    <ExplorerToolbarRenderer
+                      editingContextId={editingContextId}
+                      readOnly={readOnly}
+                      explorerDescriptions={explorerDescriptions}
+                    />
+                  </ViewAccordionToolbar>
+                  <ViewAccordionContent>
+                    <ExplorerTreeRenderer editingContextId={editingContextId} readOnly={readOnly} />
+                  </ViewAccordionContent>
+                </ViewAccordion>
+              </ExplorerSelectionContextProvider>
+            </ExplorerSubscriptionContainer>
+          </ExplorerFilterContextProvider>
+        </ExplorerInteractionContextProvider>
       </FilterBarContextProvider>
     );
   }

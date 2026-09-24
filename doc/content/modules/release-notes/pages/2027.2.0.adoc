@@ -25,6 +25,7 @@
 == Improvements
 
 - Add documentation on impact analysis configuration on View DSL.
+- You can now collapse and expand branches in the Explorer while searching the whole tree.
 
 
 == Technical details

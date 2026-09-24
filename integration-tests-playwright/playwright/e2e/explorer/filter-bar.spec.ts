@@ -90,4 +90,25 @@ test.describe('explorer - filter bar', () => {
     }
     await expect(await explorer.getTreeItemLabel('Wifi')).not.toBeAttached();
   });
+
+  test('Collapse All keeps descendants collapsed when a search result is reopened', async ({ page }) => {
+    const explorer = new PlaywrightExplorer(page);
+    await explorer.select('robot');
+    await page.keyboard.press('Control+f');
+    await page.getByTestId('filterbar-filter-button').click();
+    const search = page.getByTestId('filterbar-textfield').getByRole('textbox');
+    await search.fill('Engine');
+    await expect(await explorer.getTreeItemLabel('Motion_Engine')).toBeVisible();
+
+    await explorer.collapseAll('robot');
+    await expect(await explorer.getTreeItemLabel('System')).not.toBeAttached();
+    await explorer.expand('robot');
+    await expect(await explorer.getTreeItemLabel('System')).toHaveAttribute('data-expanded', 'false');
+    await expect(await explorer.getTreeItemLabel('Motion_Engine')).not.toBeAttached();
+
+    await explorer.expandAll('robot');
+    await expect(await explorer.getTreeItemLabel('Motion_Engine')).toBeVisible();
+    await search.clear();
+    await expect(await explorer.getTreeItemLabel('robot')).toHaveAttribute('data-expanded', 'false');
+  });
 });
