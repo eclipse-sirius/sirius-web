@@ -120,6 +120,24 @@ public class TreeControllerIntegrationTests extends AbstractIntegrationTests {
                     treeItem.getLabel().styledStringFragments().get(0).styledStringFragmentStyle().getBackgroundColor().equals("red")
     );
 
+    private final TreeItemMatcher documentIsExpanded = new TreeItemMatcher(
+            tree -> {
+                assertThat(tree.getChildren()).hasSize(1);
+                return tree.getChildren().get(0);
+            },
+            treeItem -> treeItem.isExpanded() && treeItem.getChildren().size() == 1
+    );
+
+    private final TreeItemMatcher ePackageIsExpanded = new TreeItemMatcher(
+            tree -> tree.getChildren().get(0).getChildren().get(0),
+            treeItem -> treeItem.isExpanded() && treeItem.getChildren().size() == 1
+    );
+
+    private final TreeItemMatcher representationIsCollapsed = new TreeItemMatcher(
+            tree -> tree.getChildren().get(0).getChildren().get(0).getChildren().get(0),
+            treeItem -> !treeItem.isExpanded()
+    );
+
     @Autowired
     private IGivenInitialServerState givenInitialServerState;
 
@@ -155,7 +173,7 @@ public class TreeControllerIntegrationTests extends AbstractIntegrationTests {
     @Test
     @GivenSiriusWebServer
     @DisplayName("Given a project, when we subscribe to the tree events of its explorer, then the tree of the explorer is sent")
-    public void givenProjectWhenWeSubscribeToTreeEventsOfItsExplorerThenTheTreeOfTheExplorerIsSent() {
+    public void givenAProjectWhenWeSubscribeToTheTreeEventsOfItsExplorerThenTheTreeOfTheExplorerIsSent() {
         var treeRepresentationId = this.representationIdBuilder.buildExplorerRepresentationId(ExplorerDescriptionProvider.DESCRIPTION_ID, List.of(), List.of());
         var input = new ExplorerEventInput(UUID.randomUUID(), TestIdentifiers.ECORE_SAMPLE_EDITING_CONTEXT_ID.toString(), treeRepresentationId);
         var flux = this.treeEventSubscriptionRunner.run(input).flux();
@@ -170,8 +188,25 @@ public class TreeControllerIntegrationTests extends AbstractIntegrationTests {
 
     @Test
     @GivenSiriusWebServer
+    @DisplayName("Given a collapsed explorer, when we search for a leaf, then only the matching leaf and its ancestors are returned")
+    public void givenACollapsedExplorerWhenWeSearchForALeafThenOnlyTheMatchingLeafAndItsAncestorsAreReturned() {
+        var treeRepresentationId = this.representationIdBuilder.buildExplorerRepresentationId(ExplorerDescriptionProvider.DESCRIPTION_ID, List.of(), List.of(), "package portal");
+        var input = new ExplorerEventInput(UUID.randomUUID(), TestIdentifiers.ECORE_SAMPLE_EDITING_CONTEXT_ID.toString(), treeRepresentationId);
+        var flux = this.treeEventSubscriptionRunner.run(input).flux();
+
+        var filteredProjectContentMatcher = this.getTreeRefreshedEventPayloadMatcher(List.of(
+                this.documentIsExpanded, this.rootDocumentIsNamedEcore, this.ePackageIsNamedSample, this.ePackageIsExpanded, this.representationIsAPortal, this.representationIsCollapsed));
+
+        StepVerifier.create(flux)
+                .consumeNextWith(filteredProjectContentMatcher)
+                .thenCancel()
+                .verify(Duration.ofSeconds(10));
+    }
+
+    @Test
+    @GivenSiriusWebServer
     @DisplayName("Given the explorer of a project, when we delete tree items, then the tree is refreshed")
-    public void givenExplorerOfProjectWhenWeDeleteTreeItemsThenTheTreeIsRefreshed() {
+    public void givenTheExplorerOfAProjectWhenWeDeleteTreeItemsThenTheTreeIsRefreshed() {
         var expandedIds = this.getAllTreeItemIdsForEcoreSampleProject();
         var treeRepresentationId = this.representationIdBuilder.buildExplorerRepresentationId(ExplorerDescriptionProvider.DESCRIPTION_ID, expandedIds, List.of());
         var input = new ExplorerEventInput(UUID.randomUUID(), TestIdentifiers.ECORE_SAMPLE_EDITING_CONTEXT_ID.toString(), treeRepresentationId);
@@ -197,8 +232,8 @@ public class TreeControllerIntegrationTests extends AbstractIntegrationTests {
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given the explorer of a project, when we trigger a tree item rename, then the initial direct edit label is executed")
-    public void givenExplorerOfProjectWhenWeTriggerATreeItemRenameThenTheInitialDirectEditTreeItemLabelIsExecuted() {
+    @DisplayName("Given the explorer of a project, when we trigger a tree item rename, then the initial direct edit label is returned")
+    public void givenTheExplorerOfAProjectWhenWeTriggerATreeItemRenameThenTheInitialDirectEditLabelIsReturned() {
         var expandedIds = this.getAllTreeItemIdsForEcoreSampleProject();
         var treeRepresentationId = this.representationIdBuilder.buildExplorerRepresentationId(ExplorerDescriptionProvider.DESCRIPTION_ID, expandedIds, List.of());
 
@@ -217,7 +252,7 @@ public class TreeControllerIntegrationTests extends AbstractIntegrationTests {
     @Test
     @GivenSiriusWebServer
     @DisplayName("Given the explorer of a project, when we rename a tree item, then the tree is refreshed")
-    public void givenExplorerOfProjectWhenWeRenameTreeItemThenTheTreeIsRefreshed() {
+    public void givenTheExplorerOfAProjectWhenWeRenameATreeItemThenTheTreeIsRefreshed() {
         var portalEventInput = new PortalEventInput(UUID.randomUUID(), TestIdentifiers.ECORE_SAMPLE_EDITING_CONTEXT_ID.toString(), TestIdentifiers.EPACKAGE_PORTAL_REPRESENTATION.toString());
         var portalFlux = this.portalEventSubscriptionRunner.run(portalEventInput).flux();
 

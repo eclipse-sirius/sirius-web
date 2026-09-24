@@ -45,3 +45,12 @@ If none matches, it uses the default content service thanks to `IDefaultExplorer
 Delegates should therefore use precise, preferably mutually exclusive predicates.
 A delegate owns the complete root-content result for the editing context it handles.
 As such, it can be used to replace the default behavior entirely, or to add additional root items to the default list.
+
+== Supporting search in a custom Explorer description
+
+When a user enables the filter button and enters text, the Explorer sends the text as `searchedValue` in the subscription's `representationId`.
+`TreeService` exposes it to the tree description through `TreeRenderer.SEARCHED_VALUE`.
+After rendering, `ITreeFilter` filters the resulting tree.
+The default implementation keeps items whose labels contain the search text, ignoring case, and the ancestors of those items.
+
+If the children provider returns an empty list for a collapsed branch, the filter cannot find matches inside it.
