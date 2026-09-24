@@ -19,6 +19,8 @@ import { makeStyles } from 'tss-react/mui';
 import { DuplicateObjectKeyboardShortcut } from './context-menu-contributions/duplicate-object/DuplicateObjectKeyboardShortcut';
 import { ExplorerContext } from './ExplorerContext';
 import { ExplorerContextValue } from './ExplorerContext.types';
+import { ExplorerInteractionContext } from './ExplorerInteractionContext';
+import { ExplorerInteractionContextValue } from './ExplorerInteractionContext.types';
 import { ExplorerSelectionContext } from './ExplorerSelectionContext';
 import { ExplorerSelectionContextValue } from './ExplorerSelectionContext.types';
 import { ExplorerRendererProps } from './ExplorerTreeRenderer.types';
@@ -39,14 +41,10 @@ const useStyles = makeStyles()((theme: Theme) => ({
   },
 }));
 
-export const ExplorerTreeRenderer = ({
-  editingContextId,
-  readOnly,
-  expanded,
-  maxDepth,
-  onExpandedElementChange,
-}: ExplorerRendererProps) => {
+export const ExplorerTreeRenderer = ({ editingContextId, readOnly }: ExplorerRendererProps) => {
   const { classes: styles } = useStyles();
+  const { expanded, maxDepth, onExpandedElementChange, collapsed } =
+    useContext<ExplorerInteractionContextValue>(ExplorerInteractionContext);
   const {
     isOpen,
     filterBarText,
@@ -101,7 +99,7 @@ export const ExplorerTreeRenderer = ({
             textToHighlight={filterBarText}
             textToFilter={filterBarTreeFiltering ? filterBarText : null}
             onExpandedElementChange={onExpandedElementChange}
-            expanded={expanded}
+            expanded={filterBarTreeFiltering && filterBarText ? collapsed : expanded}
             maxDepth={maxDepth}
             onTreeItemClick={onTreeItemClick}
             selectTreeItems={setSelectedTreeItemIds}

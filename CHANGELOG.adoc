@@ -45,6 +45,7 @@
 - [releng] Enforce a max number of 3 pull requests per contributor to avoid overwhelming the reviewers and maintain a manageable workflow.
 - [doc] Add documentation on impact analysis configuration on View DSL
 - [cleanup] [diagram] Centralize XYFlow change predicates.
+- https://github.com/eclipse-sirius/sirius-web/issues/6995[#6995] [tree] Added `collapsedIds` to the `representationId` of the explorer subscription in order to collapse element when a search is active.
 
 
 
