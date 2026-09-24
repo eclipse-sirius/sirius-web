@@ -79,7 +79,8 @@ This menu provides functionalities based on the selected item:
 
 == {explorer-filter-bar}
 
-The *{explorer-filter-bar}* in the {explorer-view} provides the capability to highlight and xref:how-tos-tutorials:how-tos/explorer-view.adoc#filter-explorer[filter tree items].
+Use the *{explorer-filter-bar}* to xref:how-tos-tutorials:how-tos/explorer-view.adoc#explorer-filter[filter loaded items or search the whole tree].
+Both modes highlight matching text in item labels.
 
 == Drag and Drop
 

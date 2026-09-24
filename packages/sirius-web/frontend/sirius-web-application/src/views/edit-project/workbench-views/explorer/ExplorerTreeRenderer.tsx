@@ -47,15 +47,8 @@ export const ExplorerTreeRenderer = ({
   onExpandedElementChange,
 }: ExplorerRendererProps) => {
   const { classes: styles } = useStyles();
-  const {
-    isOpen,
-    filterBarText,
-    filterBarTreeFiltering,
-    setFilterBarText,
-    setFilterBarTreeFiltering,
-    onClose,
-    onKeyDown,
-  } = useContext<FilterBarContextValue>(FilterBarContext);
+  const { isOpen, filterBarText, setFilterBarText, setFilterBarTreeFiltering, onClose, onKeyDown } =
+    useContext<FilterBarContextValue>(FilterBarContext);
   const { selectedTreeItemIds, singleTreeItemSelected, onTreeItemClick, setSelectedTreeItemIds } =
     useContext<ExplorerSelectionContextValue>(ExplorerSelectionContext);
 
@@ -99,7 +92,7 @@ export const ExplorerTreeRenderer = ({
             readOnly={readOnly}
             tree={tree}
             textToHighlight={filterBarText}
-            textToFilter={filterBarTreeFiltering ? filterBarText : null}
+            textToFilter={filterBarText}
             onExpandedElementChange={onExpandedElementChange}
             expanded={expanded}
             maxDepth={maxDepth}
