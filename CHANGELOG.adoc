@@ -101,6 +101,10 @@ Messages from all selected elements are returned in deletion order for both succ
 The default _Explorer_ view definition now leverages this and can be extended by defining custom `IExplorerDecoratorServiceDelegate`.
 See `PapayaTaskDecoratorServiceDelegate` for an example.
 - https://github.com/eclipse-sirius/sirius-web/issues/7200[#7200] [tree] Show Papaya task priority and completion in the Explorer.
+- https://github.com/eclipse-sirius/sirius-web/issues/7025[#7025] [forms] Add configuration of the initial RichTextEditor rendering mode.
+The View DSL `plainTextByDefaultExpression` evaluates an AQL boolean; `true` selects plain text, while `false`, missing, or invalid results retain the default Markdown rendering.
+The Java API exposes `plainTextByDefaultProvider`, and GraphQL exposes `plainTextByDefault`.
+This feature is delivered in dependent changes suitable for separate PRs to respect the pull request size limit.
 
 
 
