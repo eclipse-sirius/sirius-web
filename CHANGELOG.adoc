@@ -12,6 +12,7 @@
 
 
 - [ADR-247] Notify clients when project semantic data is deleted
+- [ADR-248] Propagate the inside label background to its footprint
 
 
 === Deprecation warning
