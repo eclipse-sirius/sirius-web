@@ -86,6 +86,17 @@ test.describe('diagram - direct edit', () => {
     await expect(tildeNode.nodeLocator).toBeAttached();
   });
 
+  test('when typing in the zoom menu, then the selected node does not enter direct edit', async ({ page }) => {
+    const node = new PlaywrightNode(page, 'DataSource1');
+    await node.click();
+    await page.getByTestId('zoom-level').click();
+    await page.keyboard.press('2');
+    await expect(page.getByTestId('zoom-level-200')).toBeFocused();
+    await expect(page.getByTestId('name-edit')).not.toBeAttached();
+    await page.keyboard.press('Enter');
+    await expect(page.getByTestId('zoom-level')).toHaveText('200%');
+  });
+
   test('when opening the palette on a node, then we can use direct edit with the quicktool', async ({ page }) => {
     const playwrightNode = new PlaywrightNode(page, 'DataSource1');
     await playwrightNode.openPalette();

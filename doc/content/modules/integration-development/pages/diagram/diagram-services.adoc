@@ -112,6 +112,15 @@ Palette package export the function `fuzzyMatch = (candidate: string, searchTerm
 If there is a `searchedValue` you need to test your label with `fuzzyMatch` it in order to know if the tool is candidate.
 If there is a `searchedValue` but the attributed `matches` of `MatchResult` is false then the contributed component should not render.
 
+== Toolbar
+
+=== Contributing custom actions
+
+The `diagramToolbarActionExtensionPoint` allows applications to contribute additional actions to the diagram toolbar.
+Each contribution receives the `editingContextId` and `diagramId` properties through `DiagramToolbarActionProps`.
+Contributed actions are displayed after the built-in actions.
+
+
 == Layout configurations
 
 Diagram layout configurations are contributed by the backend through `org.eclipse.sirius.components.collaborative.diagrams.api.ILayoutConfigurationsProvider`.
