@@ -21,7 +21,6 @@ export interface DiagramToolbarState {
   arrangeAllDone: boolean;
   arrangeAllInProgress: boolean;
   expanded: boolean;
-  contentWidth: number | null;
 }
 
 export type DiagramToolbarDialog = 'Share';

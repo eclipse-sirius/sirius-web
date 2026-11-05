@@ -31,7 +31,7 @@ import IconButton from '@mui/material/IconButton';
 import Paper from '@mui/material/Paper';
 import Tooltip from '@mui/material/Tooltip';
 import { Edge, Node, Panel, useNodesInitialized, useReactFlow } from '@xyflow/react';
-import { memo, useContext, useEffect, useRef, useState } from 'react';
+import { memo, useContext, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DiagramContext } from '../../contexts/DiagramContext';
 import { DiagramContextValue } from '../../contexts/DiagramContext.types';
@@ -56,6 +56,7 @@ import { DiagramToolbarActionProps, DiagramToolbarProps, DiagramToolbarState } f
 import { diagramToolbarActionExtensionPoint } from './DiagramToolbarExtensionPoints';
 import { ExportImageButton } from './ExportImageButton';
 import { RevealSelectionInDiagramButton } from './RevealSelectionInDiagramButton';
+import { ZoomLevelMenu } from './ZoomLevelMenu';
 import { FilterSelectionToolbarButton } from './filter-selection/FilterSelectionToolbarButton';
 
 export const DiagramToolbar = memo(({ diagramToolbar }: DiagramToolbarProps) => {
@@ -64,7 +65,6 @@ export const DiagramToolbar = memo(({ diagramToolbar }: DiagramToolbarProps) => 
     arrangeAllDone: false,
     arrangeAllInProgress: false,
     expanded: diagramToolbar.expandedByDefault,
-    contentWidth: null,
   });
   const { t } = useTranslation('sirius-components-diagrams', { keyPrefix: 'diagramToolbar' });
 
@@ -116,14 +116,6 @@ export const DiagramToolbar = memo(({ diagramToolbar }: DiagramToolbarProps) => 
   const onUnhideAll = () => hideDiagramElements([...getAllElementsIds()], false);
   const onUnpinAll = () => pinDiagramElements([...getAllElementsIds()], false);
 
-  const collapsibleContentRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (collapsibleContentRef.current) {
-      setState((state) => ({ ...state, contentWidth: collapsibleContentRef.current?.scrollWidth ?? null }));
-    }
-  }, [collapsibleContentRef.current?.scrollWidth]);
-
   const onCollapse = (collapse: boolean) => {
     setState((prevState) => ({ ...prevState, expanded: !collapse }));
   };
@@ -132,16 +124,20 @@ export const DiagramToolbar = memo(({ diagramToolbar }: DiagramToolbarProps) => 
 
   return (
     <>
-      <Panel position="top-left" data-testid="diagram-toolbar">
-        <Paper style={{ display: 'flex', alignItems: 'center', overflow: 'hidden' }}>
+      <Panel
+        position="top-left"
+        data-testid="diagram-toolbar"
+        style={{ right: 0, display: 'flex', pointerEvents: 'none' }}>
+        <Paper style={{ display: 'flex', alignItems: 'center', overflow: 'hidden', pointerEvents: 'auto' }}>
           <Box
-            ref={collapsibleContentRef}
             style={{
               display: 'flex',
-              overflow: 'hidden',
-              width: state.expanded ? state.contentWidth ?? 'auto' : 0,
+              overflowX: state.expanded ? 'auto' : 'hidden',
+              overflowY: 'hidden',
+              scrollbarWidth: 'thin',
+              width: state.expanded ? 'max-content' : 0,
               visibility: state.expanded ? 'visible' : 'hidden',
-              transition: 'width 0.5s ease, visibility 0.5s ease',
+              transitionProperty: 'width, visibility, overflow-x',
             }}>
             {fullscreen ? (
               <Tooltip title={t('exitFullScreen')}>
@@ -191,6 +187,7 @@ export const DiagramToolbar = memo(({ diagramToolbar }: DiagramToolbarProps) => 
                 <ZoomInIcon />
               </IconButton>
             </Tooltip>
+            <ZoomLevelMenu />
             <Tooltip title={t('zoomOut')}>
               <IconButton size="small" aria-label={t('zoomOut')} onClick={handleZoomOut} data-testid="zoom-out">
                 <ZoomOutIcon />
