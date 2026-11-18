@@ -41,6 +41,54 @@ export class PlaywrightEdge {
     return await this.edgeLocator.locator('path').first().getAttribute('d');
   }
 
+  getEdgeMidpoint(): Promise<{ x: number; y: number }> {
+    return this.edgeLocator
+      .locator('path')
+      .first()
+      .evaluate((element) => {
+        const path = element as SVGPathElement;
+        const midpoint = path.getPointAtLength(path.getTotalLength() / 2);
+        return { x: midpoint.x, y: midpoint.y };
+      });
+  }
+
+  areCreationHandlesAligned(tolerance: number = 1): Promise<boolean> {
+    return this.edgeLocator.evaluate((element, tolerance) => {
+      const edgeId = element.getAttribute('data-testid')?.slice('rf__edge-'.length);
+      const path = element.querySelector<SVGPathElement>('path');
+      const viewport = element.closest('.react-flow__viewport');
+      const matrix = path?.getScreenCTM();
+      if (!edgeId || !path || !viewport || !matrix) {
+        return false;
+      }
+      const handles = viewport.querySelectorAll(`.react-flow__node[data-id^="handleNode_${edgeId}_"]`);
+      if (handles.length !== 2) {
+        return false;
+      }
+      const midpoint = path.getPointAtLength(path.getTotalLength() / 2).matrixTransform(matrix);
+      const scale = new DOMMatrixReadOnly(window.getComputedStyle(viewport).transform).a;
+      const offset = 20 * scale;
+      const expectedPositions: Record<string, { x: number; y: number }> = {
+        left: { x: midpoint.x - offset, y: midpoint.y },
+        right: { x: midpoint.x + offset, y: midpoint.y },
+        top: { x: midpoint.x, y: midpoint.y - offset },
+        bottom: { x: midpoint.x, y: midpoint.y + offset },
+      };
+      return Array.from(handles).every((handle) => {
+        const side = handle.getAttribute('data-id')?.slice(`handleNode_${edgeId}_`.length);
+        const expectedPosition = side ? expectedPositions[side] : null;
+        if (!expectedPosition) {
+          return false;
+        }
+        const bounds = handle.getBoundingClientRect();
+        return (
+          Math.abs(bounds.x - expectedPosition.x) / scale < tolerance &&
+          Math.abs(bounds.y - expectedPosition.y) / scale < tolerance
+        );
+      });
+    }, tolerance);
+  }
+
   async getEdgeStyle() {
     return this.edgeLocator.locator('.react-flow__edge-path').first();
   }
