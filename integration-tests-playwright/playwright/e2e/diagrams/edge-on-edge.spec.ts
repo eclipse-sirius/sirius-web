@@ -189,6 +189,27 @@ test.describe('edge on edge', () => {
     await expect(page.locator('.target_handle_top')).toHaveCount(2);
   });
 
+  test('when arrange all moves a selected edge, then its creation handles follow it', async ({ page }) => {
+    const diagram = new PlaywrightDiagram(page);
+    const sourceNode = new PlaywrightNode(page, 'Entity1a');
+    await diagram.waitForLayout(() => sourceNode.move({ x: 200, y: 100 }));
+
+    const edge = new PlaywrightEdge(page);
+    await edge.click();
+    await edge.isSelected();
+    await expect(page.getByTestId(/^creationhandle--/)).toHaveCount(2);
+    await expect.poll(() => edge.areCreationHandlesAligned()).toBe(true);
+    const midpointBefore = await edge.getEdgeMidpoint();
+
+    await diagram.arrangeAll();
+
+    // Keep the selection: selecting the edge again would recreate its handles and hide the regression.
+    await edge.isSelected();
+    await expect.poll(() => edge.getEdgeMidpoint()).not.toEqual(midpointBefore);
+    await expect(page.getByTestId(/^creationhandle--/)).toHaveCount(2);
+    await expect.poll(() => edge.areCreationHandlesAligned()).toBe(true);
+  });
+
   test('when an edge is between a node and an anchorNode and the anchorNode is moved, then the handles position are updated', async ({
     page,
   }) => {

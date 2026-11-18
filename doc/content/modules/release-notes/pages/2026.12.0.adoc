@@ -50,6 +50,7 @@ Undo and redo restore the edge type and its path together.
 - Deleting elements from the model through a diagram now preserves all feedback messages.
 This applies when deleting a single element or several selected elements.
 Messages from successful deletions are also preserved when another selected element cannot be deleted.
+- Fix an issue where creation handles were not aligned with their node or edge owner when an Arrange All action was triggered.
 
 
 == New features
