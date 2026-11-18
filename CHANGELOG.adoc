@@ -43,6 +43,7 @@
 
 - [releng] Enforce a max number of 3 pull requests per contributor to avoid overwhelming the reviewers and maintain a manageable workflow.
 - [doc] Add documentation on impact analysis configuration on View DSL
+- [cleanup] [diagram] Centralize XYFlow change predicates.
 
 
 
