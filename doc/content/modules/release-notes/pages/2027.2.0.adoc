@@ -14,6 +14,7 @@
 
 
 - New diagram descriptions in studios now include their required default style.
+- Fix an issue where creation handles were not aligned with their node or edge owner when an Arrange All action was triggered.
 
 
 == New features

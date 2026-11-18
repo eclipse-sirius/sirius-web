@@ -32,6 +32,7 @@
 
 
 - https://github.com/eclipse-sirius/sirius-web/issues/7240[#7240] [diagram] Automatically create the required diagram style when creating a diagram description in a studio.
+- https://github.com/eclipse-sirius/sirius-web/issues/7187[#7187] [diagram] Fix an issue where creation handles were not aligned with their node or edge owner when an Arrange All action was triggered.
 
 
 === New Features
