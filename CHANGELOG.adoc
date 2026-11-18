@@ -117,6 +117,7 @@ At least 10 to 25 lines of documentation must be added in every pull request dep
 - [releng] Run end-to-end tests at the end of the main build job so that their failures do not prevent Docker images from being published.
 - https://github.com/eclipse-sirius/sirius-web/issues/7198[#7198] [diagram] Render inside labels and node actions separately
 - [doc] Add documentation on impact analysis configuration on View DSL
+- [cleanup] [diagram] Centralize XYFlow change predicates.
 
 
 
