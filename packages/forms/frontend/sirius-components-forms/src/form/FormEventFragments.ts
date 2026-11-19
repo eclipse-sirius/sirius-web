@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2021, 2025 Obeo.
+ * Copyright (c) 2021, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -381,49 +381,18 @@ export const widgetFields = `
 `;
 
 export const flexboxContainerFields = `
-  ${commonFields}
   ${widgetFields}
-  fragment flexboxContainerFields on FlexboxContainer {
+  fragment flexboxContainerBaseFields on FlexboxContainer {
     ...commonFields
     label
     flexDirection
     flexWrap
     flexGrow
-    children {
-      ...widgetFields
-      ... on FlexboxContainer {
-        ...commonFields
-        label
-        flexDirection
-        flexWrap
-        flexGrow
-        children {
-          ...widgetFields
-          ... on FlexboxContainer {
-            ...commonFields
-            label
-            flexDirection
-            flexWrap
-            flexGrow
-            children {
-              ...widgetFields
-            }
-            borderStyle {
-              color
-              lineStyle
-              size
-              radius
-            }
-          }
-        }
-        borderStyle {
-          color
-          lineStyle
-          size
-          radius
-        }
-      }
-    }
+    justifyContent
+    alignItems
+    margin
+    padding
+    gap
     borderStyle {
       color
       lineStyle
@@ -431,10 +400,28 @@ export const flexboxContainerFields = `
       radius
     }
   }
+
+  fragment flexboxContainerFields on FlexboxContainer {
+    ...flexboxContainerBaseFields
+    children {
+      ...widgetFields
+      ... on FlexboxContainer {
+        ...flexboxContainerBaseFields
+        children {
+          ...widgetFields
+          ... on FlexboxContainer {
+            ...flexboxContainerBaseFields
+            children {
+              ...widgetFields
+            }
+          }
+        }
+      }
+    }
+  }
 `;
 
 export const formRefreshedEventPayloadFragment = `
-  ${widgetFields}
   ${flexboxContainerFields}
   fragment formRefreshedEventPayloadFragment on FormRefreshedEventPayload {
     id

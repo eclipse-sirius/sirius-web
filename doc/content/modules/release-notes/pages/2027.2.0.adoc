@@ -26,8 +26,9 @@
 
 == Breaking changes
 
-
-
+- The View DSL's `FlexboxContainerDescription` now supports alignment and spacing properties.
+The GraphQL `FlexboxContainer` type adds `alignItems: String!`, `justifyContent: String!`, `margin: String`, `padding: String` and `gap: String`.
+To preserve the previous layout, set both required fields, `alignItems` and `justifyContent`, to `stretch` when building a `FlexboxContainer`.
 
 == Bug fixes
 
@@ -60,6 +61,8 @@
 - Applications can now specify how many levels of the _Views_ view are expanded by default, using `ViewsExplorerViewConfiguration` in their workbench configuration.
 The view is still collapsed by default.
 GraphQL clients retrieving the workbench configuration should select `id` and `isActive` directly on `ViewConfiguration`, since the _Views_ view may now be described by `ViewsExplorerViewConfiguration` instead of `DefaultViewConfiguration`.
+- Flexbox containers in forms now support margin, padding, gaps, alignment and content distribution.
+These settings are also previewed in the form description editor.
 
 
 == Technical details

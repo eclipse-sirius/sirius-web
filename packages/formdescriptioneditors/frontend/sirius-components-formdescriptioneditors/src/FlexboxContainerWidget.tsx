@@ -38,27 +38,30 @@ import { useFormDescriptionEditor } from './hooks/useFormDescriptionEditor';
 const isErrorPayload = (payload: GQLAddWidgetPayload | GQLMoveWidgetPayload): payload is GQLErrorPayload =>
   payload.__typename === 'ErrorPayload';
 
-const useStyles = makeStyles<FlexboxContainerWidgetStyleProps>()((theme, { flexDirection, flexWrap, borderStyle }) => ({
+const useStyles = makeStyles<FlexboxContainerWidgetStyleProps>()((theme, props) => ({
   selected: {
     color: theme.palette.primary.main,
   },
   containerAndLabel: {
-    margin: borderStyle ? theme.spacing(0.5) : 0,
-    padding: borderStyle ? theme.spacing(0.5) : 0,
-    borderWidth: borderStyle?.size || 1,
-    borderColor: borderStyle?.color ? getCSSColor(borderStyle.color, theme) : 'gray',
-    borderStyle: borderStyle?.lineStyle || 'solid',
-    borderRadius: borderStyle?.radius || 0,
+    margin: props.margin ?? (props.hasBorderStyle ? theme.spacing(0.5) : 0),
+    padding: props.padding ?? (props.hasBorderStyle ? theme.spacing(0.5) : 0),
+    borderWidth: props.borderSize,
+    borderColor: props.borderColor ? getCSSColor(props.borderColor, theme) : 'gray',
+    borderStyle: props.borderLineStyle,
+    borderRadius: props.borderRadius,
     outline: 'none',
   },
   container: {
     display: 'flex',
-    flexWrap: flexWrap,
-    flexDirection: flexDirection,
+    flexWrap: props.flexWrap,
+    flexDirection: props.flexDirection,
+    gap: props.gap ?? undefined,
+    alignItems: props.alignItems,
+    justifyContent: props.justifyContent,
     '& > *': {
       marginBottom: theme.spacing(0),
     },
-    paddingLeft: theme.spacing(1),
+    paddingLeft: props.padding === null ? theme.spacing(1) : 0,
   },
   bottomDropArea: {
     display: 'flex',
@@ -89,7 +92,16 @@ export const FlexboxContainerWidget = ({ page, widget }: FlexboxContainerWidgetP
   const { classes } = useStyles({
     flexDirection: widget.flexDirection,
     flexWrap: widget.flexWrap,
-    borderStyle: widget.borderStyle,
+    hasBorderStyle: !!widget.borderStyle,
+    borderSize: widget.borderStyle?.size || 1,
+    borderColor: widget.borderStyle?.color ?? null,
+    borderLineStyle: widget.borderStyle?.lineStyle || 'solid',
+    borderRadius: widget.borderStyle?.radius ?? 0,
+    justifyContent: widget.justifyContent,
+    alignItems: widget.alignItems,
+    margin: widget.margin,
+    padding: widget.padding,
+    gap: widget.gap,
   });
 
   const initialState: FlexboxContainerWidgetState = { selected: false };
@@ -217,7 +229,7 @@ export const FlexboxContainerWidget = ({ page, widget }: FlexboxContainerWidgetP
   });
 
   return (
-    <div className={classes.containerAndLabel} tabIndex={0} ref={ref}>
+    <div className={classes.containerAndLabel} data-testid={`flexbox-${widget.label}`} tabIndex={0} ref={ref}>
       <div className={classes.propertySectionLabel}>
         <Typography
           variant="subtitle2"

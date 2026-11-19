@@ -51,6 +51,16 @@ public final class StudioIdentifiers {
 
     public static final UUID GROUP_OBJECT = UUID.fromString("28d8d6de-7d6f-4434-9293-0ac4ef2461ac");
 
+    public static final UUID SPACING_GROUP_OBJECT = UUID.fromString("24899537-4116-4db3-8ae2-c8d64cad30c4");
+
+    public static final UUID CUSTOM_SPACING_CONTAINER_OBJECT = UUID.fromString("8544cf8f-5b14-4cc8-b1d6-fc1eb547feb8");
+
+    public static final UUID MISSING_SPACING_CONTAINER_OBJECT = UUID.fromString("62d2c220-2dac-4440-8e68-49deb7fd825f");
+
+    public static final UUID EMPTY_SPACING_CONTAINER_OBJECT = UUID.fromString("3df62e36-f066-4bbf-9ad0-1ad45565d45b");
+
+    public static final UUID BLANK_SPACING_CONTAINER_OBJECT = UUID.fromString("a2f99af3-6a00-4507-b783-2bfc785f2be5");
+
     public static final UUID DIAGRAM_DESCRIPTION_OBJECT = UUID.fromString("7384dc2c-1b43-45c7-9c74-f972b28774c8");
 
     public static final UUID HUMAN_NODE_DESCRIPTION_OBJECT = UUID.fromString("e91e6e23-1440-4fbf-b31c-3a21bf25d85b");

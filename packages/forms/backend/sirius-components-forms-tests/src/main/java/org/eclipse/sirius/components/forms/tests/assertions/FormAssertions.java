@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2019, 2025 Obeo.
+ * Copyright (c) 2019, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -15,6 +15,7 @@ package org.eclipse.sirius.components.forms.tests.assertions;
 import org.assertj.core.api.Assertions;
 import org.eclipse.sirius.components.forms.Checkbox;
 import org.eclipse.sirius.components.forms.DateTime;
+import org.eclipse.sirius.components.forms.FlexboxContainer;
 import org.eclipse.sirius.components.forms.Group;
 import org.eclipse.sirius.components.forms.Link;
 import org.eclipse.sirius.components.forms.List;
@@ -46,6 +47,10 @@ public class FormAssertions extends Assertions {
 
     public static CheckboxAssert assertThat(Checkbox checkbox) {
         return new CheckboxAssert(checkbox);
+    }
+
+    public static FlexboxContainerAssert assertThat(FlexboxContainer flexboxContainer) {
+        return new FlexboxContainerAssert(flexboxContainer);
     }
 
     public static RadioAssert assertThat(Radio radio) {

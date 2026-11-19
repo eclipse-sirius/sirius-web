@@ -384,6 +384,53 @@ INSERT INTO document (
                                }
                              ]
                            }
+                         },
+                         {
+                           "id":"24899537-4116-4db3-8ae2-c8d64cad30c4",
+                           "eClass":"form:GroupDescription",
+                           "data":{
+                             "name":"Spacing",
+                             "labelExpression":"Spacing",
+                             "children":[
+                               {
+                                 "id":"8544cf8f-5b14-4cc8-b1d6-fc1eb547feb8",
+                                 "eClass":"form:FlexboxContainerDescription",
+                                 "data":{
+                                   "name":"Custom spacing",
+                                   "margin":"0 12px",
+                                   "padding":"1rem 2rem",
+                                   "gap":"8px 16px"
+                                 }
+                               },
+                               {
+                                 "id":"62d2c220-2dac-4440-8e68-49deb7fd825f",
+                                 "eClass":"form:FlexboxContainerDescription",
+                                 "data":{
+                                   "name":"Missing spacing"
+                                 }
+                               },
+                               {
+                                 "id":"3df62e36-f066-4bbf-9ad0-1ad45565d45b",
+                                 "eClass":"form:FlexboxContainerDescription",
+                                 "data":{
+                                   "name":"Empty spacing",
+                                   "margin":"",
+                                   "padding":"",
+                                   "gap":""
+                                 }
+                               },
+                               {
+                                 "id":"a2f99af3-6a00-4507-b783-2bfc785f2be5",
+                                 "eClass":"form:FlexboxContainerDescription",
+                                 "data":{
+                                   "name":"Blank spacing",
+                                   "margin":"  ",
+                                   "padding":"  ",
+                                   "gap":"  "
+                                 }
+                               }
+                             ]
+                           }
                          }
                        ]
                      }
