@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2023, 2025 Obeo.
+ * Copyright (c) 2023, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -129,6 +129,51 @@ public class FlexboxContainerDescriptionBuilder {
         return this;
     }
 
+    /**
+     * Setter for FlexboxJustifyContent.
+     *
+     * @generated
+     */
+    public FlexboxContainerDescriptionBuilder flexboxJustifyContent(org.eclipse.sirius.components.view.form.JustifyContent value) {
+        this.getFlexboxContainerDescription().setFlexboxJustifyContent(value);
+        return this;
+    }
+    /**
+     * Setter for FlexboxAlignItems.
+     *
+     * @generated
+     */
+    public FlexboxContainerDescriptionBuilder flexboxAlignItems(org.eclipse.sirius.components.view.form.AlignItems value) {
+        this.getFlexboxContainerDescription().setFlexboxAlignItems(value);
+        return this;
+    }
+    /**
+     * Setter for Margin.
+     *
+     * @generated
+     */
+    public FlexboxContainerDescriptionBuilder margin(java.lang.String value) {
+        this.getFlexboxContainerDescription().setMargin(value);
+        return this;
+    }
+    /**
+     * Setter for Padding.
+     *
+     * @generated
+     */
+    public FlexboxContainerDescriptionBuilder padding(java.lang.String value) {
+        this.getFlexboxContainerDescription().setPadding(value);
+        return this;
+    }
+    /**
+     * Setter for Gap.
+     *
+     * @generated
+     */
+    public FlexboxContainerDescriptionBuilder gap(java.lang.String value) {
+        this.getFlexboxContainerDescription().setGap(value);
+        return this;
+    }
 
 }
 

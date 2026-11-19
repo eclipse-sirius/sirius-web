@@ -20,6 +20,8 @@
 
 === Breaking changes
 
+- https://github.com/eclipse-sirius/sirius-web/issues/2161[#2161] [form] Add `flexboxAlignItems`, `flexboxJustifyContent`, `margin`, `padding` and `gap` to the View DSL's `FlexboxContainerDescription`.
+The GraphQL `FlexboxContainer` type exposes the matching `alignItems: String!`, `justifyContent: String!`, `margin: String`, `padding: String` and `gap: String` fields.
 
 
 
@@ -54,7 +56,8 @@
 * `studio-maker-guide` module deleted.
 * `user-interface-overview` section deleted.
 - https://github.com/eclipse-sirius/sirius-web/issues/7254[#7254] [test] Add new architectural tests to detect some additional errors
-
+- https://github.com/eclipse-sirius/sirius-web/issues/2161[#2161] [form] Improves flexbox customization possibilities by adding the following CSS properties:
+`margin`, `padding`, `gap`, `alignItems` and `justifyContent`, including their preview in the form description editor.
 
 
 == 2026.12.0

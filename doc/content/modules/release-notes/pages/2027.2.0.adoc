@@ -7,7 +7,8 @@
 
 == Breaking changes
 
-
+- The View DSL's `FlexboxContainerDescription` now supports alignment and spacing properties.
+The GraphQL `FlexboxContainer` type adds `alignItems: String!`, `justifyContent: String!`, `margin: String`, `padding: String` and `gap: String`.
 
 
 == Bug fixes
@@ -37,6 +38,8 @@
   * table description expressions
   * impact analysis configuration on View DSL
   * extension capabilities for the explorer
+- Flexbox containers in forms now support margin, padding, gaps, alignment and content distribution.
+These settings are also previewed in the form description editor.
 
 
 == Technical details
