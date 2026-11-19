@@ -60,6 +60,7 @@
 - Applications can now specify how many levels of the _Views_ view are expanded by default, using `ViewsExplorerViewConfiguration` in their workbench configuration.
 The view is still collapsed by default.
 GraphQL clients retrieving the workbench configuration should select `id` and `isActive` directly on `ViewConfiguration`, since the _Views_ view may now be described by `ViewsExplorerViewConfiguration` instead of `DefaultViewConfiguration`.
+- Inside labels used as headers now fill the full header area of list and free-form nodes with their background color, following the rounded corners of the node.
 
 
 == Technical details

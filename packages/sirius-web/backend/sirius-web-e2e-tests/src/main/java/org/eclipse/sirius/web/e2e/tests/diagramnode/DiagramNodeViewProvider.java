@@ -31,6 +31,7 @@ import org.eclipse.sirius.components.view.diagram.HeaderSeparatorDisplayMode;
 import org.eclipse.sirius.components.view.diagram.InsideLabelDescription;
 import org.eclipse.sirius.components.view.diagram.InsideLabelPosition;
 import org.eclipse.sirius.components.view.diagram.LabelTextAlign;
+import org.eclipse.sirius.components.view.diagram.LayoutStrategyDescription;
 import org.eclipse.sirius.components.view.diagram.LineStyle;
 import org.eclipse.sirius.components.view.diagram.NodeDescription;
 import org.eclipse.sirius.components.view.diagram.SynchronizationPolicy;
@@ -62,7 +63,8 @@ public class DiagramNodeViewProvider implements IE2EViewProvider {
         var view = new ViewBuilders().newView()
                 .colorPalettes(colorPalette)
                 .descriptions(
-                        diagramDescription
+                        diagramDescription,
+                        this.createHeaderBackgroundDiagramDescription(colorProvider)
                 )
                 .build();
 
@@ -93,6 +95,67 @@ public class DiagramNodeViewProvider implements IE2EViewProvider {
                 .nodeDescriptions(this.getRectangularNodeDescription(colorProvider, iconLabelNodeDescription), iconLabelNodeDescription)
                 .toolbar(toolbar)
                 .style(new DiagramBuilders().newDiagramStyleDescription().build())
+                .build();
+    }
+
+    private DiagramDescription createHeaderBackgroundDiagramDescription(IColorProvider colorProvider) {
+        return new DiagramBuilders().newDiagramDescription()
+                .name(DiagramNodeDomainProvider.DOMAIN_NAME + " - header background")
+                .domainType(DiagramNodeDomainProvider.DOMAIN_NAME + "::Root")
+                .titleExpression("Header background")
+                .layoutOption(DiagramLayoutOption.NONE)
+                .arrangeLayoutDirection(ArrangeLayoutDirection.UNDEFINED)
+                .nodeDescriptions(
+                        this.getHeaderBackgroundNodeDescription(colorProvider, "FreeForm", new DiagramBuilders().newFreeFormLayoutStrategyDescription().build()),
+                        this.getHeaderBackgroundNodeDescription(colorProvider, "List", new DiagramBuilders().newListLayoutStrategyDescription().build()))
+                .toolbar(new DiagramBuilders().newDiagramToolbar().expandedByDefault(false).build())
+                .style(new DiagramBuilders().newDiagramStyleDescription().build())
+                .build();
+    }
+
+    private NodeDescription getHeaderBackgroundNodeDescription(IColorProvider colorProvider, String layoutName, LayoutStrategyDescription layoutStrategy) {
+        return new DiagramBuilders().newNodeDescription()
+                .name(layoutName + "Header")
+                .domainType(DiagramNodeDomainProvider.DOMAIN_NAME + "::Entity1")
+                .semanticCandidatesExpression("aql:self.eContents()")
+                .synchronizationPolicy(SynchronizationPolicy.SYNCHRONIZED)
+                .collapsible(false)
+                .userResizable(UserResizableDirection.BOTH)
+                .keepAspectRatio(false)
+                .defaultWidthExpression("160")
+                .defaultHeightExpression("0")
+                .style(new DiagramBuilders().newRectangularNodeStyleDescription()
+                        .background(colorProvider.getColor(SiriusWebE2EColorPaletteBuilderProvider.COLOR_BLUE))
+                        .borderColor(colorProvider.getColor(SiriusWebE2EColorPaletteBuilderProvider.COLOR_DARK))
+                        .borderRadius(12)
+                        .borderSize(1)
+                        .borderLineStyle(LineStyle.SOLID)
+                        .childrenLayoutStrategy(layoutStrategy)
+                        .build())
+                .insideLabel(this.getHeaderBackgroundLabel(colorProvider, layoutName))
+                .build();
+    }
+
+    private InsideLabelDescription getHeaderBackgroundLabel(IColorProvider colorProvider, String layoutName) {
+        return new DiagramBuilders().newInsideLabelDescription()
+                .labelExpression(layoutName + " header")
+                .textAlign(LabelTextAlign.LEFT)
+                .position(InsideLabelPosition.TOP_CENTER)
+                .style(new DiagramBuilders().newInsideLabelStyle()
+                        .fontSize(14)
+                        .italic(false)
+                        .bold(false)
+                        .underline(false)
+                        .strikeThrough(false)
+                        .borderColor(colorProvider.getColor(SiriusWebE2EColorPaletteBuilderProvider.COLOR_DARK))
+                        .borderRadius(0)
+                        .borderSize(0)
+                        .borderLineStyle(LineStyle.SOLID)
+                        .labelColor(colorProvider.getColor(SiriusWebE2EColorPaletteBuilderProvider.COLOR_DARK))
+                        .background(colorProvider.getColor(SiriusWebE2EColorPaletteBuilderProvider.COLOR_RED))
+                        .withHeader(true)
+                        .headerSeparatorDisplayMode(HeaderSeparatorDisplayMode.NEVER)
+                        .build())
                 .build();
     }
 
