@@ -21,6 +21,9 @@
 
 === Breaking changes
 
+- https://github.com/eclipse-sirius/sirius-web/issues/2161[#2161] [form] Add `flexboxAlignItems`, `flexboxJustifyContent`, `margin`, `padding` and `gap` to the View DSL's `FlexboxContainerDescription`.
+The GraphQL `FlexboxContainer` type exposes the matching `alignItems: String!`, `justifyContent: String!`, `margin: String`, `padding: String` and `gap: String` fields.
+To preserve the previous layout, set both required fields, `alignItems` and `justifyContent`, to `stretch` when building a `FlexboxContainer`.
 
 
 
@@ -85,6 +88,8 @@ A new `configuration-properties` page has been added in the `getting-module`.
 - https://github.com/eclipse-sirius/sirius-web/issues/6887[#6887] Fix the stale deprecation Javadocs of `VariableManager.SELF` and `IEditingContext.EDITING_CONTEXT`.
 - [doc] Document how to contribute a GraphQL subscription.
 - https://github.com/eclipse-sirius/sirius-web/issues/7283[#7283] [sirius-web] Allow applications to specify the default expanded depth of the _Views_ view with `ViewsExplorerViewConfiguration`.
+- https://github.com/eclipse-sirius/sirius-web/issues/2161[#2161] [form] Improves flexbox customization possibilities by adding the following CSS properties:
+`margin`, `padding`, `gap`, `alignItems` and `justifyContent`, including their preview in the form description editor.
 
 
 
