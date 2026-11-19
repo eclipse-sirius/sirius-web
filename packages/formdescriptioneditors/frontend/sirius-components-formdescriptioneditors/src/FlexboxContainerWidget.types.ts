@@ -11,8 +11,12 @@
  *     Obeo - initial API and implementation
  *******************************************************************************/
 
-import { GQLFlexDirection, GQLFlexWrap } from '@eclipse-sirius/sirius-components-forms';
-import { GQLContainerBorderStyle } from '@eclipse-sirius/sirius-components-forms/src';
+import {
+  GQLFlexboxAlignItems,
+  GQLFlexboxJustifyContent,
+  GQLFlexDirection,
+  GQLFlexWrap,
+} from '@eclipse-sirius/sirius-components-forms';
 
 export interface FlexboxContainerWidgetState {
   selected: boolean;
@@ -21,5 +25,14 @@ export interface FlexboxContainerWidgetState {
 export interface FlexboxContainerWidgetStyleProps {
   flexDirection: GQLFlexDirection;
   flexWrap: GQLFlexWrap;
-  borderStyle: GQLContainerBorderStyle | null;
+  hasBorderStyle: boolean;
+  borderSize: number;
+  borderColor: string | null;
+  borderLineStyle: string;
+  borderRadius: number;
+  justifyContent: GQLFlexboxJustifyContent;
+  alignItems: GQLFlexboxAlignItems;
+  margin: string | null;
+  padding: string | null;
+  gap: string | null;
 }

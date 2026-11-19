@@ -14,6 +14,7 @@ package org.eclipse.sirius.web.application.controllers.formdescriptioneditors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.fail;
+import static org.assertj.core.api.Assertions.tuple;
 
 import com.jayway.jsonpath.JsonPath;
 
@@ -117,6 +118,34 @@ public class FormDescriptionEditorControllerIntegrationTests extends AbstractInt
 
         StepVerifier.create(flux)
                 .consumeNextWith(initialFormDescriptionEditorContentConsumer)
+                .thenCancel()
+                .verify(Duration.ofSeconds(10));
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given flexbox containers, when the editor opens, then it preserves CSS spacing and leaves missing or blank spacing unset")
+    public void givenFlexboxContainersWhenEditorOpensThenOnlyNonBlankSpacingIsPreserved() {
+        var flux = this.givenSubscriptionToFormDescriptionEditor()
+                .ofType(FormDescriptionEditorRefreshedEventPayload.class)
+                .map(FormDescriptionEditorRefreshedEventPayload::formDescriptionEditor);
+
+        StepVerifier.create(flux)
+                .assertNext(editor -> {
+                    var widgets = editor.getPages().getFirst().getGroups().stream()
+                            .filter(group -> StudioIdentifiers.SPACING_GROUP_OBJECT.toString().equals(group.getId()))
+                            .findFirst()
+                            .orElseThrow()
+                            .getWidgets();
+                    assertThat(widgets).hasOnlyElementsOfType(FlexboxContainer.class);
+                    assertThat(widgets.stream().map(FlexboxContainer.class::cast))
+                            .extracting(FlexboxContainer::getLabel, FlexboxContainer::getMargin, FlexboxContainer::getPadding, FlexboxContainer::getGap)
+                            .containsExactly(
+                                    tuple("Custom spacing", "0 12px", "1rem 2rem", "8px 16px"),
+                                    tuple("Missing spacing", null, null, null),
+                                    tuple("Empty spacing", null, null, null),
+                                    tuple("Blank spacing", null, null, null));
+                })
                 .thenCancel()
                 .verify(Duration.ofSeconds(10));
     }

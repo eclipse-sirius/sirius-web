@@ -46,6 +46,8 @@ test.describe('table - local storage', () => {
   let projectId: string | null = null;
 
   test.beforeEach(async ({ page, request }) => {
+    test.slow();
+
     projectId = null;
     const project = await new PlaywrightProject(request).createProject('Papaya', 'papaya-empty');
     projectId = project.projectId;

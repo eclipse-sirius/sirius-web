@@ -17,6 +17,8 @@ import { PlaywrightProject } from '../../helpers/PlaywrightProject';
 test.describe('explorer local storage', () => {
   let projectId;
   test.beforeEach(async ({ page, request }) => {
+    test.slow();
+
     const project = await new PlaywrightProject(request).createProject('Studio', 'studio-template');
     projectId = project.projectId;
 

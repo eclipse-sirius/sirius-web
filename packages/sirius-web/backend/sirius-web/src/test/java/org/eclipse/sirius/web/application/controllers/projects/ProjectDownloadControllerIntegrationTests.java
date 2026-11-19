@@ -584,18 +584,55 @@ public class ProjectDownloadControllerIntegrationTests extends AbstractIntegrati
         return """
                 [
                   {
-                    "id":"28d8d6de-7d6f-4434-9293-0ac4ef2461ac",
+                    "id":"%s",
                     "eClass":"form:GroupDescription",
                     "data":{
                       "name":"Properties",
                       "labelExpression":"Properties",
                       "children":[
-                        $WIDGETS$
+                        %s
+                      ]
+                    }
+                  },
+                  {
+                    "id":"%s",
+                    "eClass":"form:GroupDescription",
+                    "data":{
+                      "name":"Spacing",
+                      "labelExpression":"Spacing",
+                      "children":[
+                        {
+                          "id":"%s",
+                          "eClass":"form:FlexboxContainerDescription",
+                          "data":{
+                            "name":"Custom spacing",
+                            "margin":"0 12px",
+                            "padding":"1rem 2rem",
+                            "gap":"8px 16px"
+                          }
+                        },
+                        {
+                          "id":"%s",
+                          "eClass":"form:FlexboxContainerDescription",
+                          "data":{"name":"Missing spacing"}
+                        },
+                        {
+                          "id":"%s",
+                          "eClass":"form:FlexboxContainerDescription",
+                          "data":{"name":"Empty spacing", "margin":"", "padding":"", "gap":""}
+                        },
+                        {
+                          "id":"%s",
+                          "eClass":"form:FlexboxContainerDescription",
+                          "data":{"name":"Blank spacing", "margin":"  ", "padding":"  ", "gap":"  "}
+                        }
                       ]
                     }
                   }
                 ]
-                """.replace("$WIDGETS$", this.getWidgets());
+                """.formatted(StudioIdentifiers.GROUP_OBJECT, this.getWidgets(), StudioIdentifiers.SPACING_GROUP_OBJECT,
+                        StudioIdentifiers.CUSTOM_SPACING_CONTAINER_OBJECT, StudioIdentifiers.MISSING_SPACING_CONTAINER_OBJECT,
+                        StudioIdentifiers.EMPTY_SPACING_CONTAINER_OBJECT, StudioIdentifiers.BLANK_SPACING_CONTAINER_OBJECT);
     }
 
     private String getWidgets() {
