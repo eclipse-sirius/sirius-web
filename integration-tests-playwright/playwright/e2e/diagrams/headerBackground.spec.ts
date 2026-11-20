@@ -16,6 +16,19 @@ import { PlaywrightExplorer } from '../../helpers/PlaywrightExplorer';
 import { PlaywrightNode } from '../../helpers/PlaywrightNode';
 import { PlaywrightProject } from '../../helpers/PlaywrightProject';
 
+// Set the browser's display scale so borders are rounded to physical pixels.
+// Emulating deviceScaleFactor alone does not reproduce this rounding.
+test.use({
+  launchOptions: async ({ browserName }, use) => {
+    await use(
+      browserName === 'firefox'
+        ? { firefoxUserPrefs: { 'layout.css.devPixelsPerPx': '1.5' } }
+        : { args: ['--force-device-scale-factor=1.5'] }
+    );
+  },
+  viewport: null,
+});
+
 test.describe('diagram - header background', () => {
   let projectId: string;
 
@@ -40,9 +53,11 @@ test.describe('diagram - header background', () => {
     { type: 'FreeForm', name: 'Node' },
     { type: 'List', name: 'List header' },
   ]) {
-    test(`when a ${type} node only contains a header, then its background fills the node interior`, async ({
+    test(`when a ${type} node only contains a header at 150% display scale, then its background fills the node interior`, async ({
       page,
     }) => {
+      expect(await page.evaluate(() => window.devicePixelRatio)).toBeCloseTo(1.5, 2);
+
       const node = new PlaywrightNode(page, name, type);
       const header = node.nodeStyleLocator.locator('div[aria-hidden="true"]');
       const background = header.locator(':scope > div');
@@ -52,16 +67,39 @@ test.describe('diagram - header background', () => {
       await expect(background).toHaveCSS('left', '0px');
       await expect(background).toHaveCSS('right', '0px');
       await expect(header).toHaveCSS('overflow', 'hidden');
-      await expect(header).toHaveCSS('border-top-left-radius', '11px');
-      await expect(header).toHaveCSS('border-bottom-right-radius', '11px');
 
       const nodeInterior = await node.nodeStyleLocator.evaluate((element) => {
         const style = getComputedStyle(element);
+        const borderTop = parseFloat(style.borderTopWidth);
+        const borderBottom = parseFloat(style.borderBottomWidth);
+        const borderLeft = parseFloat(style.borderLeftWidth);
+        const borderRight = parseFloat(style.borderRightWidth);
         return {
-          width: parseFloat(style.width) - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth),
-          height: parseFloat(style.height) - parseFloat(style.borderTopWidth) - parseFloat(style.borderBottomWidth),
+          borderTop,
+          borderBottom,
+          width: parseFloat(style.width) - borderLeft - borderRight,
+          height: parseFloat(style.height) - borderTop - borderBottom,
+          topLeftRadius: Math.max(0, parseFloat(style.borderTopLeftRadius) - borderLeft),
+          bottomRightRadius: Math.max(0, parseFloat(style.borderBottomRightRadius) - borderRight),
         };
       });
+
+      // The fixture declares a 1px border. Check that the browser actually rounded it.
+      expect(nodeInterior.borderTop).toBeGreaterThan(0);
+      expect(nodeInterior.borderTop).not.toBe(1);
+      expect(nodeInterior.borderBottom).toBeGreaterThan(0);
+      expect(nodeInterior.borderBottom).not.toBe(1);
+
+      const headerRadii = await header.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          topLeft: parseFloat(style.borderTopLeftRadius),
+          bottomRight: parseFloat(style.borderBottomRightRadius),
+        };
+      });
+      expect(headerRadii.topLeft).toBeCloseTo(nodeInterior.topLeftRadius, 2);
+      expect(headerRadii.bottomRight).toBeCloseTo(nodeInterior.bottomRightRadius, 2);
+
       const backgroundSize = await background.evaluate((element) => {
         const style = getComputedStyle(element);
         return { width: parseFloat(style.width), height: parseFloat(style.height) };

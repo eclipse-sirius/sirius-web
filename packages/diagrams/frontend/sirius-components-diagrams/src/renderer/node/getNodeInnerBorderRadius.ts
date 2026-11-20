@@ -12,22 +12,26 @@
  *******************************************************************************/
 
 import { CSSProperties } from 'react';
+import { NodeBorderWidths } from '../DiagramRenderer.types';
 import { BorderRadius } from './getNodeInnerBorderRadius.types';
 
 const innerRadius = (radius: string | number | undefined, borderWidth: string | number | undefined): number => {
   return Math.max(0, Number.parseFloat(String(radius ?? 0)) - Number.parseFloat(String(borderWidth ?? 0)));
 };
 
-export const getNodeInnerBorderRadius = (style: CSSProperties): BorderRadius => {
+export const getNodeInnerBorderRadius = (
+  style: CSSProperties,
+  nodeBorderWidths: NodeBorderWidths | null
+): BorderRadius => {
   const topLeft = style.borderTopLeftRadius ?? style.borderRadius;
   const topRight = style.borderTopRightRadius ?? style.borderRadius;
   const bottomRight = style.borderBottomRightRadius ?? style.borderRadius;
   const bottomLeft = style.borderBottomLeftRadius ?? style.borderRadius;
   // The background fills the padding box, inside the node's borders.
-  const topWidth = style.borderTopWidth ?? style.borderWidth;
-  const rightWidth = style.borderRightWidth ?? style.borderWidth;
-  const bottomWidth = style.borderBottomWidth ?? style.borderWidth;
-  const leftWidth = style.borderLeftWidth ?? style.borderWidth;
+  const topWidth = nodeBorderWidths?.top ?? style.borderTopWidth ?? style.borderWidth;
+  const rightWidth = nodeBorderWidths?.right ?? style.borderRightWidth ?? style.borderWidth;
+  const bottomWidth = nodeBorderWidths?.bottom ?? style.borderBottomWidth ?? style.borderWidth;
+  const leftWidth = nodeBorderWidths?.left ?? style.borderLeftWidth ?? style.borderWidth;
   return {
     borderTopLeftRadius: `${innerRadius(topLeft, leftWidth)}px ${innerRadius(topLeft, topWidth)}px`,
     borderTopRightRadius: `${innerRadius(topRight, rightWidth)}px ${innerRadius(topRight, topWidth)}px`,

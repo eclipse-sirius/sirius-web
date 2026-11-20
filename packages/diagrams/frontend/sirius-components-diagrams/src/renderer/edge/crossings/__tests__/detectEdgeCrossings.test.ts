@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025 Obeo.
+ * Copyright (c) 2025, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -88,6 +88,7 @@ const buildNode = (id: string, x: number, y: number, width = 40, height = 40): T
     borderNodePosition: null,
     labelEditable: false,
     style: {},
+    nodeBorderWidths: null,
     connectionHandles: [],
     isNew: false,
     resizedByUser: false,

@@ -82,7 +82,10 @@ export const ListNode: NodeComponentsMap['listNode'] = memo(
       () => listNodeStyle(theme, data.style, !!selected, data.isHovered, data.faded),
       [data.style, selected, data.isHovered, data.faded]
     );
-    const innerBorderRadius = useMemo(() => getNodeInnerBorderRadius(data.style), [data.style]);
+    const innerBorderRadius = useMemo(
+      () => getNodeInnerBorderRadius(data.style, data.nodeBorderWidths),
+      [data.style, data.nodeBorderWidths]
+    );
 
     const handleOnDrop = (event: React.DragEvent) => {
       onDrop(event, id);

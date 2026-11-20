@@ -136,7 +136,10 @@ export const FreeFormNode: NodeComponentsMap['freeFormNode'] = memo(
       () => backgroundNodeStyle(theme, data.style, rotation, imageURL),
       [data.style, rotation, imageURL]
     );
-    const innerBorderRadius = useMemo(() => getNodeInnerBorderRadius(data.style), [data.style]);
+    const innerBorderRadius = useMemo(
+      () => getNodeInnerBorderRadius(data.style, data.nodeBorderWidths),
+      [data.style, data.nodeBorderWidths]
+    );
 
     const handleOnDrop = (event: React.DragEvent) => {
       onDrop(event, id);

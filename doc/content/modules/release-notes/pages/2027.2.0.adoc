@@ -2,7 +2,9 @@
 
 == Key highlights
 
-
+* The background color of an inside label configured as a header now fills the entire node header, following the node’s rounded corners.
++
+image::inside-label-background-color-propagation.png[Two nodes one with children the other without, width=85%,height=85%]
 
 
 == Dependency updates
@@ -35,6 +37,7 @@
 - New diagram descriptions in studios now include their required default style.
 - Fix an issue where creation handles were not aligned with their node or edge owner when an Arrange All action was triggered.
 - When the branch currently open in a project is deleted, the workbench automatically switches to `main`.
+- Fix the small gap appearing when an inside labels used as headers had defined a background color different from its node.
 
 
 == New features
