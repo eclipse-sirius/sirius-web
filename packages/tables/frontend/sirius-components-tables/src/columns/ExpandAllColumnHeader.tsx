@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025 Obeo.
+ * Copyright (c) 2025, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -18,7 +18,11 @@ import { ExpandAllColumnHeaderProps } from './ExpandAllColumnHeader.types';
 
 export const ExpandAllColumnHeader = ({ expandAll, onExpandAllChange }: ExpandAllColumnHeaderProps) => {
   return (
-    <IconButton disableRipple={true} onClick={() => onExpandAllChange()}>
+    <IconButton
+      data-testid="table-expand-all-button"
+      aria-expanded={expandAll}
+      disableRipple={true}
+      onClick={() => onExpandAllChange()}>
       {expandAll ? <KeyboardDoubleArrowDownIcon /> : <KeyboardDoubleArrowRightIcon />}
     </IconButton>
   );
