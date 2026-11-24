@@ -95,6 +95,7 @@ A new `configuration-properties` page has been added in the `getting-module`.
 - https://github.com/eclipse-sirius/sirius-web/issues/7283[#7283] [sirius-web] Allow applications to specify the default expanded depth of the _Views_ view with `ViewsExplorerViewConfiguration`.
 - https://github.com/eclipse-sirius/sirius-web/issues/7153[#7153] [diagram] Propagate inside label header backgrounds across the full header area of list and free-form nodes, following the rounded corners of the node.
 It now uses the pre-layout measured border widths to size these nodes, including when the header fills the entire interior.
+- [doc] Document how to contribute project style customizations
 
 
 == 2026.12.0
