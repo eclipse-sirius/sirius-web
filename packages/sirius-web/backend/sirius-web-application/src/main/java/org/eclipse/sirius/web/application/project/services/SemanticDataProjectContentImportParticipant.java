@@ -34,7 +34,6 @@ import org.eclipse.sirius.components.events.ICause;
 import org.eclipse.sirius.components.graphql.api.UploadFile;
 import org.eclipse.sirius.web.application.UUIDParser;
 import org.eclipse.sirius.web.application.document.services.api.IProxyValidator;
-import org.eclipse.sirius.web.application.document.services.api.IUploadDocumentReportProvider;
 import org.eclipse.sirius.web.application.document.services.api.IUploadFileLoader;
 import org.eclipse.sirius.web.application.document.services.api.UploadedResource;
 import org.eclipse.sirius.web.application.project.services.api.IProjectContentImportParticipant;
@@ -46,6 +45,9 @@ import org.eclipse.sirius.web.core.domain.results.Success;
 import org.eclipse.sirius.web.domain.boundedcontexts.semanticdata.SemanticData;
 import org.eclipse.sirius.web.domain.boundedcontexts.semanticdata.events.SemanticDataCreatedEvent;
 import org.eclipse.sirius.web.domain.boundedcontexts.semanticdata.services.api.ISemanticDataUpdateService;
+import org.eclipse.sirius.web.library.domain.Library;
+import org.eclipse.sirius.web.library.domain.LibraryId;
+import org.eclipse.sirius.web.library.domain.services.api.ILibrarySearchService;
 import org.eclipse.sirius.web.projects.domain.events.ProjectCreatedEvent;
 import org.eclipse.sirius.web.projects.semanticdata.domain.events.ProjectSemanticDataCreatedEvent;
 import org.slf4j.Logger;
@@ -77,17 +79,20 @@ public class SemanticDataProjectContentImportParticipant implements IProjectCont
 
     private final IProxyValidator proxyValidator;
 
+    private final ILibrarySearchService librarySearchService;
+
     private final Logger logger = LoggerFactory.getLogger(SemanticDataProjectContentImportParticipant.class);
 
     public SemanticDataProjectContentImportParticipant(
-            IEditingContextSearchService editingContextSearchService, IUploadFileLoader uploadDocumentLoader, List<IUploadDocumentReportProvider> uploadDocumentReportProviders, ISemanticDataUpdateService semanticDataUpdateService,
-            IEditingContextPersistenceService editingContextPersistenceService, IRewriteProxiesService rewriteProxiesService, IProxyValidator proxyValidator) {
+            IEditingContextSearchService editingContextSearchService, IUploadFileLoader uploadDocumentLoader, ISemanticDataUpdateService semanticDataUpdateService,
+            IEditingContextPersistenceService editingContextPersistenceService, IRewriteProxiesService rewriteProxiesService, IProxyValidator proxyValidator, ILibrarySearchService librarySearchService) {
         this.editingContextSearchService = Objects.requireNonNull(editingContextSearchService);
         this.uploadDocumentLoader = Objects.requireNonNull(uploadDocumentLoader);
         this.semanticDataUpdateService = Objects.requireNonNull(semanticDataUpdateService);
         this.editingContextPersistenceService = Objects.requireNonNull(editingContextPersistenceService);
         this.rewriteProxiesService = Objects.requireNonNull(rewriteProxiesService);
         this.proxyValidator = Objects.requireNonNull(proxyValidator);
+        this.librarySearchService = Objects.requireNonNull(librarySearchService);
     }
 
     @Override
@@ -106,13 +111,26 @@ public class SemanticDataProjectContentImportParticipant implements IProjectCont
                 && projectCreatedEvent.causedBy() instanceof InitializeProjectInput initializeProjectInput) {
             var dependenciesEntry = initializeProjectInput.projectContent().manifest().get(ProjectZipContent.DEPENDENCIES);
             if (dependenciesEntry instanceof List<?> list) {
-                var dependencies = list.stream()
-                        .filter(String.class::isInstance)
-                        .map(String.class::cast)
-                        .map(new UUIDParser()::parse)
-                        .flatMap(Optional::stream)
-                        .map(AggregateReference::<SemanticData, UUID> to)
-                        .toList();
+                List<AggregateReference<SemanticData, UUID>> dependencies = new ArrayList<>();
+                List<LibraryId> libraryIds = new ArrayList<>();
+                for (Object dependencyEntry : list) {
+                    if (dependencyEntry instanceof String dependencyEntryString) {
+                        Optional<LibraryId> optionalLibraryId = LibraryId.fromString(dependencyEntryString);
+                        if (optionalLibraryId.isPresent()) {
+                            // Store the libraryIds to load them with a single database access.
+                            libraryIds.add(optionalLibraryId.get());
+                        } else {
+                            // Try to load the dependency as a semantic data dependency.
+                            new UUIDParser().parse(dependencyEntryString)
+                                    .map(AggregateReference:: <SemanticData, UUID> to)
+                                    .ifPresent(dependencies::add);
+                        }
+                    }
+                }
+
+                dependencies.addAll(this.librarySearchService.findAllById(libraryIds).stream()
+                        .map(Library::getSemanticData)
+                        .toList());
 
                 this.semanticDataUpdateService.addDependencies(event, AggregateReference.to(semanticDataCreatedEvent.semanticData().getId()), dependencies);
             }

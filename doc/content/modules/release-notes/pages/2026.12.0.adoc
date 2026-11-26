@@ -34,6 +34,9 @@ Adopting this refactoring is optional.
 - Move `IDomainEvent` from `org.eclipse.sirius.web.domain.events` in `sirius-web-domain` to `org.eclipse.sirius.web.core.domain.events` in `sirius-web-core-domain` to make it easier for downstream applications to implement their own domain events without having a dependency to specific Sirius Web domain concepts and services.
 - The `DeleteObjectTreeItemEventHandler` constructor now requires an `IFeedbackMessageService` as its third argument.
 It allows to display the messages added during the delete operation.
+- Exported project manifests now identify library dependencies as `namespace:name@version`, allowing projects to be exchanged between instances where the same libraries are published.
+Older manifests using semantic data UUIDs remain supported on import when those UUIDs exist in the target instance.
+Projects exported with the new dependency format cannot be imported into older versions of {product}.
 
 
 == Bug fixes
