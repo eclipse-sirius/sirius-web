@@ -58,6 +58,10 @@ It allows reducing the selected tree item and all its children recursively.
 - The table column provides an action to resize a column width to fit the cell contents.
 - Expanded table rows and the "Expand all" mode are now saved in your browser for each table and restored when you reopen the table or reload the page.
 Expanded rows are also preserved when navigating between table pages.
+- Applications can decorate items in the default Explorer with icons and optional short labels to show information such as validation status.
+Papaya tasks show a priority flag with a label such as P2, and completed tasks also show a checkmark.
+
+image::explorer-item-decorators.png[Explorer decorators]
 
 == Improvements
 
