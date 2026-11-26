@@ -23,7 +23,7 @@
 
 == Improvements
 
-
+- Add documentation on impact analysis configuration on View DSL.
 
 
 == Technical details
