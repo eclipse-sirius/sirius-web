@@ -14,3 +14,26 @@ Sirius Components provides various core services which are used to interact with
 - `IIdentityService`: Computes a stable identifier for semantic objects
 - `IObjectSearchService`: Finds a semantic object from its identifier, the inverse partnership of `IIdentityService`
 - `ILabelService`: Provides a label and image for semantic objects.
+
+== Lifecycle of the editing context
+
+The `IEditingContextEventProcessorRegistry` manages the in-memory editing contexts used by collaborative operations.
+It lazily creates an `IEditingContextEventProcessor` when an event, query, mutation, or subscription requires an editing context.
+
+To create a processor, the registry uses `IEditingContextSearchService` to validate the editing context identifier and load the matching semantic data.
+The search service creates an empty editing context and delegates its population to `IEditingContextLoader`.
+
+The editing context loader will leverage the various `IEditingContextProcessor` to configure the editing context.
+First it will call all the `IEditingContextProcessor#preProcess` methods with the empty editing context.
+This will give a chance to these processors to populate the editing context with new metamodels or view descriptions.
+After that, the loader will recursively find all the dependencies of the editing context and load them.
+Once this is done, it will load the semantic data.
+
+Once this is done, all the `IEditingContextRepresentationDescriptionProvider` will be called to provide the representation descriptions for the editing context.
+Finally, all the `IEditingContextProcessor#postProcess` methods will be called to give a chance to these processors to finalize the editing context configuration.
+
+`ViewBasedRepresentationDescriptionConverter`` is one `IEditingContextProcessor`` implementation. During the post process step, it converts the View based models present in the editing context into programmatic representation descriptions.
+Because processor ordering is unspecified, other processors must not rely on this conversion having already run.
+
+The registry disposes an editing context event processor after it reports that it can be disposed, after the configured disposal delay, and only when no representation event processor remains for the editing context.
+An application can also dispose it explicitly, for example when deleting a project.
