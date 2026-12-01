@@ -58,6 +58,9 @@ See `EllipseNodeLayoutHandler` for an updated example.
 - [releng] Switch to react-draggable 4.7.1
 - [releng] Switch to https://github.com/ObeoNetwork/react-trello/releases/tag/v2.5.2[@obeonetwork/react-trello 2.5.2]
 - [releng] Switch to https://github.com/ObeoNetwork/gantt-task-react/releases/tag/v0.7.2[@obeonetwork/gantt-task-react 0.7.2]
+- [releng] Switch to https://github.com/spring-projects/spring-boot/releases/tag/v4.1.3[Spring Boot 4.1.3].
+- [releng] Switch to https://github.com/eclipse-sirius/sirius-emf-json[EMFJson 2.5.6].
+
 
 
 === Bug fixes
