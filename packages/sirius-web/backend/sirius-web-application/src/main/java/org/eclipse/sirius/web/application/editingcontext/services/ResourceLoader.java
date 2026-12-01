@@ -39,6 +39,11 @@ import org.springframework.stereotype.Service;
 @Service
 public class ResourceLoader implements IResourceLoader {
 
+    /**
+     * The nesting limit of JSON objects supported in a resource.
+     */
+    private static final int NESTING_LIMIT = 500;
+
     private final Logger logger = LoggerFactory.getLogger(ResourceLoader.class);
 
     private final List<IMigrationParticipant> migrationParticipants;
@@ -52,6 +57,8 @@ public class ResourceLoader implements IResourceLoader {
         Optional<Resource> optionalResource = Optional.empty();
 
         HashMap<Object, Object> options = new HashMap<>();
+        options.put(JsonResource.OPTION_JSON_NESTING_LIMIT, NESTING_LIMIT);
+
         if (applyMigrationParticipants) {
             var migrationExtendedMetaData = new MigrationService(this.migrationParticipants);
             options.put(JsonResource.OPTION_EXTENDED_META_DATA, migrationExtendedMetaData);
