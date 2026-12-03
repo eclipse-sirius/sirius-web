@@ -32,6 +32,9 @@ Downstream applications with custom nodes can follow the same structure in their
 Adopting this refactoring is optional.
 - Extract the capability APIs such as `ICapabilityVoter`, `CapabilityVote`, `IDefaultCapabilityEvaluator` or `ICapabilityEvaluator` from the module `sirius-web-application` and its package `org.eclipse.sirius.web.application.capability.services` to the module `sirius-components-capabilities` and the package `org.eclipse.sirius.components.capabilities`.
 - Move `IDomainEvent` from `org.eclipse.sirius.web.domain.events` in `sirius-web-domain` to `org.eclipse.sirius.web.core.domain.events` in `sirius-web-core-domain` to make it easier for downstream applications to implement their own domain events without having a dependency to specific Sirius Web domain concepts and services.
+- Exported project manifests now identify library dependencies as `namespace:name@version`, allowing projects to be exchanged between instances where the same libraries are published.
+Older manifests using semantic data UUIDs remain supported on import when those UUIDs exist in the target instance.
+Projects exported with the new dependency format cannot be imported into older versions of {product}.
 
 
 == Bug fixes

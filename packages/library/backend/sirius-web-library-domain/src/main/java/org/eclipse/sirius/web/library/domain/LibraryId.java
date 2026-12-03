@@ -13,6 +13,7 @@
 package org.eclipse.sirius.web.library.domain;
 
 import java.util.Objects;
+import java.util.Optional;
 
 /**
  * Identifies a library by its namespace, name, and version.
@@ -25,6 +26,16 @@ public record LibraryId(String namespace, String name, String version) {
         Objects.requireNonNull(namespace);
         Objects.requireNonNull(name);
         Objects.requireNonNull(version);
+    }
+
+    public static Optional<LibraryId> fromString(String value) {
+        Optional<LibraryId> result = Optional.empty();
+        int versionSeparator = value.lastIndexOf('@');
+        int nameSeparator = value.indexOf(':');
+        if (nameSeparator > 0 && versionSeparator > nameSeparator) {
+            result = Optional.of(new LibraryId(value.substring(0, nameSeparator), value.substring(nameSeparator + 1, versionSeparator), value.substring(versionSeparator + 1)));
+        }
+        return result;
     }
 
     @Override

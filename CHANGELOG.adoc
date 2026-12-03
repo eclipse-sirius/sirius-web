@@ -48,6 +48,9 @@ The exported `setBorderNodesPosition`, `getNorthBorderNodeFootprintWidth`, `getS
 See `EllipseNodeLayoutHandler` for an updated example.
 - https://github.com/eclipse-sirius/sirius-web/issues/7204[#7204] [sirius-web] Extract the capability APIs such as `ICapabilityVoter`, `CapabilityVote`, `IDefaultCapabilityEvaluator` or `ICapabilityEvaluator` from the module `sirius-web-application` and its package `org.eclipse.sirius.web.application.capability.services` to the module `sirius-components-capabilities` and the package `org.eclipse.sirius.components.capabilities`.
 - https://github.com/eclipse-sirius/sirius-web/issues/7204[#7204] [sirius-web] Move `IDomainEvent` from `org.eclipse.sirius.web.domain.events` in `sirius-web-domain` to `org.eclipse.sirius.web.core.domain.events` in `sirius-web-core-domain` to make it easier for downstream applications to implement their own domain events without having a dependency to specific Sirius Web domain concepts and services.
+- https://github.com/eclipse-sirius/sirius-web/issues/6453[#6453] [sirius-web] Exported project manifests now contain namespace:name@version dependencies instead of non-portable UUID.
+Manifest created from this version onwards are not compatible with previous versions of Sirius Web.
+Note that older manifests can still be imported in the current version of Sirius Web.
 
 
 === Dependency update
@@ -105,7 +108,8 @@ Introduce the shared context and hook for edge geometry interactions, initializi
 At least 10 to 25 lines of documentation must be added in every pull request depending on the size of the changes.
 - [releng] Run end-to-end tests at the end of the main build job so that their failures do not prevent Docker images from being published.
 - https://github.com/eclipse-sirius/sirius-web/issues/7198[#7198] [diagram] Render inside labels and node actions separately
-
+- https://github.com/eclipse-sirius/sirius-web/issues/6453[#6453] [sirius-web] Exported project manifests now contain namespace:name@version dependencies instead of non-portable UUID.
+This makes dependencies portable across Sirius Web instances, as long as the same library (with the same namespace, name, version) is available.
 
 
 == 2026.11.0

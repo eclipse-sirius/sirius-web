@@ -67,6 +67,15 @@ public class LibrarySearchService implements ILibrarySearchService {
     }
 
     @Override
+    public List<Library> findAllBySemanticData(List<AggregateReference<SemanticData, UUID>> semanticData) {
+        List<Library> result = List.of();
+        if (!semanticData.isEmpty()) {
+            result = this.libraryRepository.findAllBySemanticDataId(semanticData.stream().map(AggregateReference::getId).toList());
+        }
+        return result;
+    }
+
+    @Override
     public Page<Library> findAllByNamespaceAndName(String namespace, String name, Pageable pageable) {
         return this.libraryRepository.findAllByNamespaceAndName(namespace, name, pageable);
     }
