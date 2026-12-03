@@ -32,8 +32,102 @@ Once this is done, it will load the semantic data.
 Once this is done, all the `IEditingContextRepresentationDescriptionProvider` will be called to provide the representation descriptions for the editing context.
 Finally, all the `IEditingContextProcessor#postProcess` methods will be called to give a chance to these processors to finalize the editing context configuration.
 
-`ViewBasedRepresentationDescriptionConverter`` is one `IEditingContextProcessor`` implementation. During the post process step, it converts the View based models present in the editing context into programmatic representation descriptions.
+`ViewBasedRepresentationDescriptionConverter` is one `IEditingContextProcessor` implementation. During the post process step, it converts the View based models present in the editing context into programmatic representation descriptions.
 Because processor ordering is unspecified, other processors must not rely on this conversion having already run.
 
 The registry disposes an editing context event processor after it reports that it can be disposed, after the configured disposal delay, and only when no representation event processor remains for the editing context.
 An application can also dispose it explicitly, for example when deleting a project.
+
+== Interacting with the editing context
+
+In order to query or manipulate the semantic data accessible through the `IEditingContext`, an input can be sent to the `IEditingContextDispatcher`.
+This input will be dispatched to the relevant `IEditingContextEventHandler` which will be able to perform the requested operation on the semantic data.
+The event handler will thus be able to use the core services to find and manipulate the semantic data.
+
+As a result, the event handler will return a payload to the dispatcher which will be sent back to the client.
+
+=== Dispatch an input
+
+Inject `IEditingContextDispatcher` in the component receiving the request, such as a GraphQL data fetcher.
+Create an `IInput` with a new correlation identifier and dispatch it with the identifier of the editing context.
+Use `dispatchQuery` for an operation which does not modify semantic data and `dispatchMutation` for one which does.
+
+The following data fetcher dispatches a query and converts its specific payload to the value returned by GraphQL:
+
+[source,java]
+----
+@QueryDataFetcher(type = "EditingContext", field = "task")
+public class EditingContextTaskDataFetcher implements IDataFetcherWithFieldCoordinates<CompletableFuture<Task>> {
+
+    private final IEditingContextDispatcher editingContextDispatcher;
+
+    public EditingContextTaskDataFetcher(IEditingContextDispatcher editingContextDispatcher) {
+        this.editingContextDispatcher = Objects.requireNonNull(editingContextDispatcher);
+    }
+
+    @Override
+    public CompletableFuture<Task> get(DataFetchingEnvironment environment) {
+        String editingContextId = environment.getSource();
+        String taskId = environment.getArgument("taskId");
+        var input = new GetTaskInput(UUID.randomUUID(), taskId);
+
+        return this.editingContextDispatcher.dispatchQuery(editingContextId, input)
+                .filter(GetTaskPayload.class::isInstance)
+                .map(GetTaskPayload.class::cast)
+                .map(GetTaskPayload::task)
+                .toFuture();
+    }
+}
+----
+
+The dispatcher serializes the operation with the other operations on the editing context and delegates it to the first `IEditingContextEventHandler` which accepts the input.
+
+=== Handle a custom input
+
+To add a domain-specific operation, define an `IInput` and register an `IEditingContextEventHandler` as a Spring service.
+`canHandle` must accept only that input type.
+The handler must always emit one payload whose identifier is the identifier of the input.
+When it modifies semantic data, it must also emit a `ChangeDescription` with `ChangeKind.SEMANTIC_CHANGE` so that affected representations can refresh.
+
+This example renames a `Task` domain object. `Task` represents an application-specific type; replace it with a type from the integrated domain.
+
+[source,java]
+----
+public record RenameTaskInput(UUID id, String taskId, String newName) implements IInput {
+}
+
+@Service
+public class RenameTaskEventHandler implements IEditingContextEventHandler {
+
+    private final IObjectSearchService objectSearchService;
+
+    public RenameTaskEventHandler(IObjectSearchService objectSearchService) {
+        this.objectSearchService = Objects.requireNonNull(objectSearchService);
+    }
+
+    @Override
+    public boolean canHandle(IEditingContext editingContext, IInput input) {
+        return input instanceof RenameTaskInput;
+    }
+
+    @Override
+    public void handle(One<IPayload> payloadSink, Many<ChangeDescription> changeDescriptionSink, IEditingContext editingContext, IInput input) {
+        IPayload payload = new ErrorPayload(input.id(), "The task could not be renamed");
+        ChangeDescription changeDescription = new ChangeDescription(ChangeKind.NOTHING, editingContext.getId(), input);
+
+        if (input instanceof RenameTaskInput renameTaskInput) {
+            var object = this.objectSearchService.getObject(editingContext, renameTaskInput.taskId()).orElse(null);
+            if (object instanceof Task task) {
+                task.setName(renameTaskInput.newName());
+                payload = new SuccessPayload(input.id());
+                changeDescription = new ChangeDescription(ChangeKind.SEMANTIC_CHANGE, editingContext.getId(), input);
+            }
+        }
+
+        payloadSink.tryEmitValue(payload);
+        changeDescriptionSink.tryEmitNext(changeDescription);
+    }
+}
+----
+
+Dispatch this input with `dispatchMutation` from the component handling the mutation.
