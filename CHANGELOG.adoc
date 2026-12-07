@@ -53,6 +53,8 @@ See `EllipseNodeLayoutHandler` for an updated example.
 - https://github.com/eclipse-sirius/sirius-web/issues/7200[#7200] [tree] Add `TreeItem.decorators: [TreeItemDecorator!]!` to the GraphQL schema and the corresponding field to the frontend `GQLTreeItem` type.
 Contribute a `IExplorerDecoratorServiceDelegate` service to provide custom _Explorer_ tree item decorator(s).
 See `PapayaTaskCompletionDecoratorServiceDelegate` for an example.
+- https://github.com/eclipse-sirius/sirius-web/issues/7222[#7222] [tree] The `DeleteObjectTreeItemEventHandler` constructor now requires an `IFeedbackMessageService` as its third argument.
+
 
 === Dependency update
 
@@ -82,6 +84,7 @@ See `PapayaTaskCompletionDecoratorServiceDelegate` for an example.
 - [releng] Restore Java 21 compatibility for the Sirius View Builder Generator.
 - https://github.com/eclipse-sirius/sirius-web/issues/7223[#7223] [diagram] Preserve feedback messages returned by semantic delete handlers.
 Messages from all selected elements are returned in deletion order for both successful and failed operations.
+- https://github.com/eclipse-sirius/sirius-web/issues/7222[#7222] [tree] Preserve feedback messages emitted by the edit service when deleting semantic objects from the explorer.
 
 
 === New Features

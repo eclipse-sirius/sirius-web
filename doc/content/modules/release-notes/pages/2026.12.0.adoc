@@ -32,6 +32,8 @@ Downstream applications with custom nodes can follow the same structure in their
 Adopting this refactoring is optional.
 - Extract the capability APIs such as `ICapabilityVoter`, `CapabilityVote`, `IDefaultCapabilityEvaluator` or `ICapabilityEvaluator` from the module `sirius-web-application` and its package `org.eclipse.sirius.web.application.capability.services` to the module `sirius-components-capabilities` and the package `org.eclipse.sirius.components.capabilities`.
 - Move `IDomainEvent` from `org.eclipse.sirius.web.domain.events` in `sirius-web-domain` to `org.eclipse.sirius.web.core.domain.events` in `sirius-web-core-domain` to make it easier for downstream applications to implement their own domain events without having a dependency to specific Sirius Web domain concepts and services.
+- The `DeleteObjectTreeItemEventHandler` constructor now requires an `IFeedbackMessageService` as its third argument.
+It allows to display the messages added during the delete operation.
 
 
 == Bug fixes
@@ -50,6 +52,7 @@ Undo and redo restore the edge type and its path together.
 - Deleting elements from the model through a diagram now preserves all feedback messages.
 This applies when deleting a single element or several selected elements.
 Messages from successful deletions are also preserved when another selected element cannot be deleted.
+- Warnings and other feedback messages emitted when deleting an element from the explorer are now displayed, including after confirming deletion with impact analysis.
 
 
 == New features

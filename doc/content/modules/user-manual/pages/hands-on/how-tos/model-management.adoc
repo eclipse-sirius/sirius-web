@@ -227,6 +227,9 @@ To delete an element, follow these steps:
 
 image::hands-on-delete-element-from-explorer.png[Delete element from explorer]
 
+After the operation, notifications display any feedback messages provided by the application, including when deletion is confirmed after an impact analysis.
+These messages can explain the result, for example when application-specific rules preserve the selected element instead of removing it.
+
 === From a representation
 
 . Select the element in the representation.
