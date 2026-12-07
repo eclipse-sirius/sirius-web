@@ -88,6 +88,10 @@ See `EllipseNodeLayoutHandler` for an updated example.
 
 === Improvements
 
+- https://github.com/eclipse-sirius/sirius-web/issues/6515[#6515] [sirius-web]
+**Before:** JSON detection reads the entire first line.
+**After:** JSON detection checks only the first byte.
+**Benefit:** Avoids unnecessary reading of long JSON lines.
 - [diagram] Update creation-handle positions while resizing parent within node changes.
 - https://github.com/eclipse-sirius/sirius-web/issues/7139[7139] [diagram] Share edge endpoint clearance and prepare handle alignment for diagram geometry.
 Extract reusable bending-point and segment calculations.

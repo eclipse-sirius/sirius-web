@@ -61,6 +61,9 @@ Expanded rows are also preserved when navigating between table pages.
 
 == Improvements
 
+- **Before:** JSON detection reads the entire first line.
+- **After:** JSON detection checks only the first byte.
+- **Benefit:** Avoids unnecessary reading of long JSON lines.
 - Support Select cells in View-based tables
 - Improve the internationalization of the style customization support with a dedicated infrastructure module
 - Applications can contribute diagram layout configurations from the backend to populate the Arrange All menu and configure automatic layout.
