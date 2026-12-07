@@ -79,6 +79,7 @@ See `PapayaTaskCompletionDecoratorServiceDelegate` for an example.
 - https://github.com/eclipse-sirius/sirius-web/issues/7190[#7190] [tree] Fix an issue where the loading indicator of the explorer view was not rendered during the whole loading phase.
 - [diagram] Fix experimental svg typescript imports
 - https://github.com/eclipse-sirius/sirius-web/issues/7194[#7194] [diagram] Reset edge bending points together with edge type appearance changes, preventing concurrent layout updates from restoring the previous path.
+- [releng] Restore Java 21 compatibility for the Sirius View Builder Generator.
 
 
 
