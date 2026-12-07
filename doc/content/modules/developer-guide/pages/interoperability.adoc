@@ -12,3 +12,13 @@ This feature enhances interoperability, allowing users to seamlessly exchange pr
 
 For detailed instructions on xref:user-manual:hands-on/how-tos/project-management.adoc#download-project[downloading projects], xref:user-manual:hands-on/how-tos/model-management.adoc#download-model[downloading models], xref:user-manual:hands-on/how-tos/project-management.adoc#upload-project[uploading projects], and xref:user-manual:hands-on/how-tos/model-management.adoc#upload-model[uploading models], please refer to the respective sections in the documentation.
 These sections provide step-by-step guidance on how to perform these actions within the {product} environment.
+
+=== JSON model detection
+
+JSON detection checks only the first byte of the input.
+An opening curly brace indicates a potential JSON object.
+Long single-line files no longer require reading the entire first line.
+Empty input is not recognized as JSON.
+Leading whitespace is not skipped during detection.
+Input starting with another character is not recognized as JSON.
+UTF-8 BOM support is tracked separately in issue #6514.
