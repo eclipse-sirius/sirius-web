@@ -47,6 +47,9 @@ Adopting this refactoring is optional.
 - Fix an issue where the loading indicator of the explorer view was not rendered during the whole loading phase.
 - Changing or resetting an edge type now clears its custom bending points in the same operation.
 Undo and redo restore the edge type and its path together.
+- Deleting elements from the model through a diagram now preserves all feedback messages.
+This applies when deleting a single element or several selected elements.
+Messages from successful deletions are also preserved when another selected element cannot be deleted.
 
 
 == New features
