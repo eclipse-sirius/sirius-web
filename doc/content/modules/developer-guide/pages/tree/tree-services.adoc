@@ -39,6 +39,13 @@ new TreeFilter("hide-color-palettes", "Hide In-Memory Studio Color Palettes", tr
 If the initial Explorer view configuration supplies an `activeTreeFilters` entry with the same ID, the entry's `state` takes precedence over `defaultState`.
 This lets a shared configuration restore a filter that the user enabled or disabled.
 
+== Feedback messages during explorer deletion
+
+An `IEditServiceDelegate` can emit feedback messages through `IFeedbackMessageService` during `IEditService.delete` to explain the outcome of an operation.
+For semantic objects deleted from the explorer, `DeleteObjectTreeItemEventHandler` includes these messages in its `Success` status.
+The tree deletion event handlers forward them to `SuccessPayload.messages`, including when deletion is confirmed after an impact analysis.
+This allows an application to explain, for example, why its deletion rules preserve an element instead of removing it.
+
 == Palette
 
 The palette computed in a tree for a tree item can be customized by using a service implementing `o.e.s.c.collaborative.trees.palette.api.ITreeItemPaletteCustomizer`.

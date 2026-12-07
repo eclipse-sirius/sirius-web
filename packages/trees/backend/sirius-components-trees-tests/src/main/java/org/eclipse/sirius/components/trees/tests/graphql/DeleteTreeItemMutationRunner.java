@@ -32,6 +32,12 @@ public class DeleteTreeItemMutationRunner implements IMutationRunner<DeleteTreeI
             mutation deleteTreeItem($input: DeleteTreeItemInput!) {
               deleteTreeItem(input: $input) {
                 __typename
+                ... on SuccessPayload {
+                  messages {
+                    level
+                    body
+                  }
+                }
                 ... on ErrorPayload {
                   messages {
                     level
