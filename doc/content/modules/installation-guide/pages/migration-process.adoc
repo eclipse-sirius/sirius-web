@@ -1,7 +1,19 @@
-= Migration process
+= Migration Process
 
-If you're upgrading from an older version of {product} to the latest release, this section provides step-by-step guidance on migrating your existing data and settings to the new version.
+Unless specifically mentioned below, the migration process is the same for all versions of {product}.
 
-== 2026.7.0
+If you deploy {product} _as is_ without any customizations:
 
-Adopting the version 2026.7.0 doesn't require a migration process.
+1. Stop the current installation server.
+2. Back up your existing data (for example using `pg_dump`).
+3. Install the new version of {product} (e.g. the main JAR).
+4. Start the new version of {product}.
+
+{product} will automatically migrate the existing data to the new version as needed.
+
+Note that once you upgrade to a new version, you cannot revert to an older version on the same database without restoring from a backup.
+For example, once you have started {product} 2026.7.0, you cannot revert to 2026.6.0 on the same database without restoring from a backup.
+
+If you have made any customizations to your {product} installation (e.g. custom Java code exploiting {product}'s APIs), make sure to read all the _Breaking Changes_ sections in the release notes for the versions you are upgrading to.
+They may require additional steps to migrate your customizations.
+Test your new application on a staging environment before deploying it to production.
