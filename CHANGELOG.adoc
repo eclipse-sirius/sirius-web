@@ -82,6 +82,7 @@ See `PapayaTaskCompletionDecoratorServiceDelegate` for an example.
 - [releng] Restore Java 21 compatibility for the Sirius View Builder Generator.
 - https://github.com/eclipse-sirius/sirius-web/issues/7223[#7223] [diagram] Preserve feedback messages returned by semantic delete handlers.
 Messages from all selected elements are returned in deletion order for both successful and failed operations.
+- https://github.com/eclipse-sirius/sirius-web/issues/7187[#7187] [diagram] Fix an issue where creation handles were not aligned with their node or edge owner when an Arrange All action was triggered.
 
 
 === New Features
@@ -116,6 +117,8 @@ Introduce the shared context and hook for edge geometry interactions, initializi
 At least 10 to 25 lines of documentation must be added in every pull request depending on the size of the changes.
 - [releng] Run end-to-end tests at the end of the main build job so that their failures do not prevent Docker images from being published.
 - https://github.com/eclipse-sirius/sirius-web/issues/7198[#7198] [diagram] Render inside labels and node actions separately
+- [doc] Add documentation on impact analysis configuration on View DSL
+- [cleanup] [diagram] Centralize XYFlow change predicates.
 
 
 
