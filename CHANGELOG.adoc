@@ -16,6 +16,7 @@
 - [ADR-244] Compute select cell options on demand
 - [ADR-245] Use library ID in manifest dependencies
 - [ADR-246] Add support for Explorer tree item decorators
+- [ADR-247] Notify clients when project semantic data is deleted
 
 
 === Deprecation warning
