@@ -14,3 +14,11 @@ Editing scalar values, toggling flags, or selecting referenced elements updates 
 ====
 It's important to note that any changes made in the {details-view} have a direct and immediate effect on the underlying model, making these modifications instantly available to everyone accessing the model.
 ====
+
+== Selection synchronization and pinning
+
+By default, the {details-view} automatically updates to reflect the currently selected element in the workbench.
+You can _pin_ the {details-view} to the currently displayed element using the pin icon in the view's toolbar.
+When pinned, the {details-view} will continue to display the properties of the pinned element, even if you select a different element in the workbench (e.g. in the {explorer-view} or a diagram).
+
+Event when the view is pinnned, other views like the {explorer-view} and representations (e.g., diagrams) can still explicitly "push" their own selection to the {details-view} using the _Show in_ context menu but this requires an explicit action.
