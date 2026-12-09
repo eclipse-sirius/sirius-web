@@ -85,6 +85,7 @@ See `PapayaTaskCompletionDecoratorServiceDelegate` for an example.
 - https://github.com/eclipse-sirius/sirius-web/issues/7223[#7223] [diagram] Preserve feedback messages returned by semantic delete handlers.
 Messages from all selected elements are returned in deletion order for both successful and failed operations.
 - https://github.com/eclipse-sirius/sirius-web/issues/7222[#7222] [tree] Preserve feedback messages emitted by the edit service when deleting semantic objects from the explorer.
+- [doc] Use Alpine 3.25 to build the documentation
 
 
 === New Features
