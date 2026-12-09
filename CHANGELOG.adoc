@@ -11,6 +11,7 @@
 === Architectural decision records
 
 
+- [ADR-247] Notify clients when project semantic data is deleted
 
 
 === Deprecation warning

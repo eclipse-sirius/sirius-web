@@ -1,0 +1,89 @@
+:author: Florian ROUËNÉ
+:date: 2026-12-09
+:status: proposed
+:consulted: Stéphane Bégaudeau
+:informed: Stéphane Bégaudeau, Michaël Charfadi
+:deciders: Stéphane Bégaudeau
+:issue: https://github.com/eclipse-sirius/sirius-web/issues/7230
+
+= ADR-247 - Notify clients when project semantic data is deleted
+
+== Context and Problem Statement
+
+A project can expose several named semantic data sets, each associated with an editing context.
+When a semantic data set is deleted, connected clients may continue to display its contents.
+The mutation response alone cannot inform other clients, or cover deletion initiated through another application service.
+
+Clients editing the deleted data set must switch to the project's `main` semantic data set, clear their selection and close any open representations.
+
+== Decision Drivers
+
+- Notify connected clients after the deletion commits, regardless of which service initiated it.
+- Reuse an existing subscription and keep project navigation in the Sirius Web application.
+- Keep clients working on other semantic data sets in their current editing contexts.
+- Preserve the existing behavior when the entire project is deleted.
+
+== Considered Options
+
+=== Publish the deletion through the project subscription
+
+The existing `projectEvent` subscription already delivers project changes to connected clients.
+It can carry the identifier of the deleted editing context so each client can decide whether to navigate away.
+
+=== Publish the deletion through the editing context subscription
+
+The `editingContextEvent` subscription would target only clients editing the deleted semantic data set.
+This option requires an active editing context processor and coordination with its executor, which may itself have initiated the deletion.
+It also requires the generic workbench to expose the event to the hosting application.
+
+=== Redirect only after the deletion mutation succeeds
+
+Only the client that initiated the mutation would return to `main`.
+Other clients could still display the deleted semantic data, and deletions through other entry points would go unnoticed.
+
+=== Poll for semantic data availability or introduce a separate subscription
+
+Polling adds requests and delays recovery.
+A dedicated subscription would duplicate lifecycle management already provided by `projectEvent`.
+
+== Decision Outcome
+
+We decided to publish project semantic data deletion events through `projectEvent` and let `EditProjectView` determine whether each event affects the current editing context.
+This keeps delivery independent of the editing context processor at the cost of filtering events in each subscribed client.
+
+=== Backend and GraphQL
+
+`ProjectSemanticDataChangeDescriptionPublisher` listens for `ProjectSemanticDataDeletedEvent` after transaction commit.
+It ignores events whose causality chain contains a `ProjectDeletedEvent` because deleting a project already completes its subscription.
+For other deletions, the publisher calls `IProjectSubscriptions.emit` directly with the project identifier and a `ProjectSemanticDataDeletionEventPayload`.
+
+The GraphQL `ProjectEventPayload` union includes this payload.
+Its `id` field identifies the domain event and its `editingContextId` field identifies the editing context associated with the deleted semantic data set.
+
+=== Frontend
+
+`EditProjectView` owns the project's single `projectEvent` subscription through `useProjectSubscription`.
+On a project rename, the view updates the project name in `ProjectContext`, which `EditProjectNavbar` reads to display the title.
+
+When the view receives a `ProjectSemanticDataDeletionEventPayload`, it compares the payload's `editingContextId` with the current editing context identifier.
+If they match, it replaces the current history entry with `/projects/{projectId}/edit`, which opens `main` without a representation or selection in the URL.
+The view uses the full `projectId` route parameter, including the optional semantic data set name, as its React key.
+Switching to another semantic data set therefore resets the workbench's local state.
+
+== Consequences
+
+=== Advantages
+
+- Clients viewing the deleted semantic data set return to `main` even when another client or service initiated the deletion.
+- A transaction rollback cannot trigger navigation.
+- The generic `Workbench` API and the `editingContextEvent` subscription remain unchanged.
+
+=== Drawbacks
+
+- All project subscribers receive each deletion event, including clients working on other semantic data sets.
+- Delivery is asynchronous.
+A successful deletion does not guarantee that every client has received the event or returned to `main`.
+
+=== References
+
+- https://github.com/eclipse-sirius/sirius-web/issues/7230[Issue #7230]
