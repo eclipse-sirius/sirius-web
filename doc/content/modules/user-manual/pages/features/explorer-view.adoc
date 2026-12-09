@@ -41,6 +41,16 @@ Users can select any item in the {explorer-view}:
 * Selecting a *Semantic Element*: Displays its properties in the xref:features/details-view.adoc[Details] view.
 * Selecting a *Representation*: Opens it in a new tab or focuses on an existing tab where it was already open.
 
+== Selection synchronization
+
+Selecting an element from inside a representation (for example, a diagram) does not automatically select it in the {explorer-view}.
+To apply the selection to the {explorer-view}, click on the _Select_ button in the {explorer-view} toolbar (the "target" icon).
+If any selected elements are hidden, the {explorer-view} expands the tree to reveal and select them.
+
+Conversely, selecting an element in the {explorer-view} does not automatically select it in the current representation.
+To apply the selection to the current representation, open the context menu of the selected element in the _{explorer-view}_, open the _Show in_ section and select the representation.
+This can also be used to "push" the {explorer-view}'s selection to e.g. the {details-view} when it is pinned (and thus does not automatically update when the selection changes).
+
 == {explorer-menu}
 
 The *{explorer-menu}* (three-dots More menu) offers a set of relevant actions depending on the nature of the selected item.
