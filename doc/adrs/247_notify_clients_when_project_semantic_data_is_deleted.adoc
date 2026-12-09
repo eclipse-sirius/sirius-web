@@ -1,0 +1,77 @@
+:author: Florian ROUËNÉ
+:date: 2026-12-09
+:status: proposed
+:consulted: Stéphane Bégaudeau
+:informed: Stéphane Bégaudeau, Michaël Charfadi
+:deciders: Stéphane Bégaudeau
+:issue: https://github.com/eclipse-sirius/sirius-web/issues/7230
+
+= ADR-247 - Notify clients when project semantic data is deleted
+
+== Context and Problem Statement
+
+A project can expose several named semantic data sets, each associated with an editing context.
+Deleting one of these semantic data sets can leave connected clients displaying a branch whose data no longer exists.
+The mutation response alone cannot inform other clients, or cover deletion initiated through another application service.
+
+Clients editing the deleted branch must return to the project's `main` branch without retaining its selection or open representations.
+
+== Decision Drivers
+
+- Notify all clients subscribed to the affected editing context, regardless of how deletion was initiated.
+- Preserve the editing context's serialized event processing without blocking the thread that initiated deletion.
+- Reuse the existing subscription and keep project navigation in the application layer.
+- Leave other editing contexts and whole-project deletion behavior unaffected.
+
+== Considered Options
+
+=== Publish a deletion event through the editing context subscription
+
+Translate the committed domain event into an internal editing context input, then publish a dedicated payload through `editingContextEvent`.
+This reuses the existing delivery path and reaches other subscribed clients.
+
+=== Redirect only after the deletion mutation succeeds
+
+This keeps the change local to the initiating client, but leaves other clients on the deleted branch and misses deletion performed through other entry points.
+
+=== Poll for branch availability or introduce a separate subscription
+
+Polling could detect missing data without a new event payload, but adds requests and delays recovery.
+A dedicated subscription could carry the same notification, but would duplicate connection and lifecycle management already provided by `editingContextEvent`.
+
+== Decision Outcome
+
+In the context of clients editing a project's semantic data, facing deletion outside the current client, we decided to publish a dedicated event through the existing editing context subscription to restore a valid workbench.
+
+The application listens to `ProjectSemanticDataDeletedEvent` after transaction commit.
+It ignores events whose causality chain contains a `ProjectDeletedEvent`, then looks up the existing processor associated with the deleted semantic data.
+
+The listener defers submission of `NotifyProjectSemanticDataDeletionInput` to a bounded elastic scheduler.
+Calling the processor synchronously could wait for the editing context executor while that same executor is completing the deletion that triggered the listener.
+The handler runs through normal editing context processing and emits a `PROJECT_SEMANTIC_DATA_DELETION` change description.
+`ChangeDescriptionPublisher` translates it into `ProjectSemanticDataDeletionEventPayload`.
+
+The GraphQL `EditingContextEventPayload` union gains this payload, with non-null `id`, `projectId`, and `projectSemanticDataName` fields.
+`Workbench` forwards received events through an optional `onEditingContextEvent` callback, allowing the hosting application to decide how to react.
+
+`EditProjectView` checks that the project identifier and branch name match the current route.
+It clears its project and representation state, then replaces the URL with `/projects/{projectId}/edit`.
+This reloads `main`, removes the deleted branch's representation and selection from the URL.
+
+== Consequences
+
+=== Advantages
+
+- Other subscribed clients recover when a branch is deleted, including when deletion originates outside their UI.
+- Transaction rollback cannot trigger navigation to another branch.
+- Existing subscription infrastructure and editing context event ordering are reused.
+
+=== Drawbacks
+
+- Notification is asynchronous, deletion success does not guarantee that each client has already navigated away.
+Notification failures are logged and do not roll back the committed deletion.
+
+
+=== References
+
+- https://github.com/eclipse-sirius/sirius-web/issues/7230[Issue #7230]
