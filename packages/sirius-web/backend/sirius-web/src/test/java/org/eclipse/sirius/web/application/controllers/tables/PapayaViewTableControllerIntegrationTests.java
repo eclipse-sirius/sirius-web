@@ -122,6 +122,22 @@ public class PapayaViewTableControllerIntegrationTests extends AbstractIntegrati
 
     @Test
     @GivenSiriusWebServer
+    @DisplayName("Given a view table, row expressions can access the row and the table target")
+    public void givenViewTableWhenRowsAreRenderedThenRowExpressionsCanAccessTableTarget() {
+        var flux = this.givenSubscriptionToMinimalViewTableRepresentation();
+        Consumer<Object> tableContentConsumer = assertRefreshedTableThat(table -> {
+            assertThat(table.getLines()).isNotEmpty();
+            assertThat(table.getLines().get(0).getHeaderLabel()).isEqualTo("services / Success");
+        });
+
+        StepVerifier.create(flux)
+                .consumeNextWith(tableContentConsumer)
+                .thenCancel()
+                .verify(Duration.ofSeconds(10));
+    }
+
+    @Test
+    @GivenSiriusWebServer
     @DisplayName("Given a simple view table description, when a subscription is created, then the table is render")
     public void givenSimpleViewTableDescriptionWhenSubscriptionIsCreatedThenTableIsRender() {
         var flux = this.givenSubscriptionToViewTableRepresentation();

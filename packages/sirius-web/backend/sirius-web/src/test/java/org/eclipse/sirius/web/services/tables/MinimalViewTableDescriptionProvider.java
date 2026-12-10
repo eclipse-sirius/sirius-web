@@ -91,6 +91,7 @@ public class MinimalViewTableDescriptionProvider implements IEditingContextProce
         var rowDescription = new TableBuilders().newRowDescription()
                 .semanticCandidatesExpression(
                         "aql:self.eAllContents()->toPaginatedData(cursor,direction,size)")
+                .headerLabelExpression("aql:tableTargetObject.name + ' / ' + self.name")
                 .depthLevelExpression("0")
                 .build();
 

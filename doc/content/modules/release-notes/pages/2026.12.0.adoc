@@ -60,6 +60,8 @@ Messages from successful deletions are also preserved when another selected elem
 
 == New features
 
+- [table] `tableTargetObject`: The object associated with the entire table.
+`self`: The object represented by the current row of the table.
 - A "Collapse All" action has been added in the explorer.
 It allows reducing the selected tree item and all its children recursively.
 - The selected explorer description and expanded items are now saved in your browser and restored when you refresh the page or reopen the project.

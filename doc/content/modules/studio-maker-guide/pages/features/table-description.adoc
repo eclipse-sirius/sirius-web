@@ -86,6 +86,11 @@ When authoring the `semanticCandidatesExpression` remember that pagination and f
 * `activeRowFilterIds` — identifiers of row filters toggled on in the toolbar.
 * `expandedIds` — semantic identifiers of rows currently expanded when hierarchical sub rows are enabled.
 
+=== Row rendering
+
+* `tableTargetObject`: The object associated with the entire table.
+* `self`: The object represented by the current row of the table.
+
 == Cell descriptions and widgets
 
 `CellDescription` binds a row, a column, and a widget so end users can view or edit data inline.

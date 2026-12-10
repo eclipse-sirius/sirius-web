@@ -38,6 +38,11 @@ public final class TableDescription implements IRepresentationDescription {
      */
     public static final String TABLE = "table";
 
+    /**
+     * The semantic target of the table, available when evaluating row expressions.
+     */
+    public static final String TABLE_TARGET_OBJECT = "tableTargetObject";
+
     private String id;
 
     private String label;
