@@ -15,6 +15,8 @@
 - [ADR-243] Allow to contribute query result actions
 - [ADR-244] Compute select cell options on demand
 - [ADR-245] Use library ID in manifest dependencies
+- [ADR-246] Add support for Explorer tree item decorators
+
 
 === Deprecation warning
 
@@ -48,6 +50,13 @@ The exported `setBorderNodesPosition`, `getNorthBorderNodeFootprintWidth`, `getS
 See `EllipseNodeLayoutHandler` for an updated example.
 - https://github.com/eclipse-sirius/sirius-web/issues/7204[#7204] [sirius-web] Extract the capability APIs such as `ICapabilityVoter`, `CapabilityVote`, `IDefaultCapabilityEvaluator` or `ICapabilityEvaluator` from the module `sirius-web-application` and its package `org.eclipse.sirius.web.application.capability.services` to the module `sirius-components-capabilities` and the package `org.eclipse.sirius.components.capabilities`.
 - https://github.com/eclipse-sirius/sirius-web/issues/7204[#7204] [sirius-web] Move `IDomainEvent` from `org.eclipse.sirius.web.domain.events` in `sirius-web-domain` to `org.eclipse.sirius.web.core.domain.events` in `sirius-web-core-domain` to make it easier for downstream applications to implement their own domain events without having a dependency to specific Sirius Web domain concepts and services.
+- https://github.com/eclipse-sirius/sirius-web/issues/7200[#7200] [tree] Add `TreeItem.decorators: [TreeItemDecorator!]!` to the GraphQL schema and the corresponding field to the frontend `GQLTreeItem` type.
+Contribute a `IExplorerDecoratorServiceDelegate` service to provide custom _Explorer_ tree item decorator(s).
+See `PapayaTaskCompletionDecoratorServiceDelegate` for an example.
+- https://github.com/eclipse-sirius/sirius-web/issues/7222[#7222] [tree] The `DeleteObjectTreeItemEventHandler` constructor now requires an `IFeedbackMessageService` as its third argument.
+- https://github.com/eclipse-sirius/sirius-web/issues/6453[#6453] [sirius-web] Exported project manifests now contain namespace:name@version dependencies instead of non-portable UUID.
+Manifest created from this version onwards are not compatible with previous versions of Sirius Web.
+Note that older manifests can still be imported in the current version of Sirius Web.
 
 
 === Dependency update
@@ -75,7 +84,11 @@ See `EllipseNodeLayoutHandler` for an updated example.
 - https://github.com/eclipse-sirius/sirius-web/issues/7190[#7190] [tree] Fix an issue where the loading indicator of the explorer view was not rendered during the whole loading phase.
 - [diagram] Fix experimental svg typescript imports
 - https://github.com/eclipse-sirius/sirius-web/issues/7194[#7194] [diagram] Reset edge bending points together with edge type appearance changes, preventing concurrent layout updates from restoring the previous path.
-
+- [releng] Restore Java 21 compatibility for the Sirius View Builder Generator.
+- https://github.com/eclipse-sirius/sirius-web/issues/7223[#7223] [diagram] Preserve feedback messages returned by semantic delete handlers.
+Messages from all selected elements are returned in deletion order for both successful and failed operations.
+- https://github.com/eclipse-sirius/sirius-web/issues/7222[#7222] [tree] Preserve feedback messages emitted by the edit service when deleting semantic objects from the explorer.
+- [doc] Use Alpine 3.25 to build the documentation
 
 
 === New Features
@@ -84,6 +97,11 @@ See `EllipseNodeLayoutHandler` for an updated example.
 - https://github.com/eclipse-sirius/sirius-web/issues/7088[#7088] [table] Add the ability to adjust table row heights and table column width to fit the cell contents.
 - https://github.com/eclipse-sirius/sirius-web/issues/7198[#7198] [diagram] Add support for NodeInsideLabel
 - https://github.com/eclipse-sirius/sirius-web/issues/7101[#7101] [table] Persist expanded rows and the expand-all mode per table in browser local storage across pagination, reopening and page reloads.
+- https://github.com/eclipse-sirius/sirius-web/issues/7200[#7200] [tree] Allow applications to contribute icons with optional labels to items in tree representations configured programmatically using the new `TreeDescription.Builder.treeItemDecoratorsProvider()`.
+The default _Explorer_ view definition now leverages this and can be extended by defining custom `IExplorerDecoratorServiceDelegate`.
+See `PapayaTaskPriorityDecoratorServiceDelegate` for an example.
+- https://github.com/eclipse-sirius/sirius-web/issues/7200[#7200] [tree] Show Papaya task priority and completion in the Explorer.
+
 
 
 === Improvements
@@ -109,7 +127,8 @@ Introduce the shared context and hook for edge geometry interactions, initializi
 At least 10 to 25 lines of documentation must be added in every pull request depending on the size of the changes.
 - [releng] Run end-to-end tests at the end of the main build job so that their failures do not prevent Docker images from being published.
 - https://github.com/eclipse-sirius/sirius-web/issues/7198[#7198] [diagram] Render inside labels and node actions separately
-
+- https://github.com/eclipse-sirius/sirius-web/issues/6453[#6453] [sirius-web] Exported project manifests now contain namespace:name@version dependencies instead of non-portable UUID.
+This makes dependencies portable across Sirius Web instances, as long as the same library (with the same namespace, name, version) is available.
 
 
 == 2026.11.0

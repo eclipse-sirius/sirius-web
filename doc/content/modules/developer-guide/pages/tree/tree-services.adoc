@@ -1,5 +1,17 @@
 = Tree Services
 
+== Explorer tree item decorators
+
+Register a Spring bean implementing `org.eclipse.sirius.web.application.views.explorer.services.api.IExplorerDecoratorServiceDelegate` to decorate items in the default Explorer.
+Use `canHandle(editingContext, object, variableManager)` to select the contexts and source objects that the contribution supports.
+This check runs for each rendered item, so keep it inexpensive.
+
+Return a list of `org.eclipse.sirius.components.trees.TreeItemDecorator` values from `getDecorators(editingContext, object, variableManager)`.
+Each decorator requires a static image path or an absolute HTTP(S) image URL and accepts a nullable text label.
+Use an empty list when an item has no decorators.
+The Explorer preserves the order of each list and combines the lists in Spring bean order.
+Use Spring's `@Order` when contributions need an explicit relative order.
+
 == Explorer tree filters
 
 Register a Spring service implementing `org.eclipse.sirius.components.collaborative.trees.api.ITreeFilterProvider` to contribute filters to the Explorer toolbar.
@@ -26,6 +38,13 @@ new TreeFilter("hide-color-palettes", "Hide In-Memory Studio Color Palettes", tr
 
 If the initial Explorer view configuration supplies an `activeTreeFilters` entry with the same ID, the entry's `state` takes precedence over `defaultState`.
 This lets a shared configuration restore a filter that the user enabled or disabled.
+
+== Feedback messages during explorer deletion
+
+An `IEditServiceDelegate` can emit feedback messages through `IFeedbackMessageService` during `IEditService.delete` to explain the outcome of an operation.
+For semantic objects deleted from the explorer, `DeleteObjectTreeItemEventHandler` includes these messages in its `Success` status.
+The tree deletion event handlers forward them to `SuccessPayload.messages`, including when deletion is confirmed after an impact analysis.
+This allows an application to explain, for example, why its deletion rules preserve an element instead of removing it.
 
 == Palette
 

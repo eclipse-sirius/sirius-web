@@ -32,6 +32,11 @@ Downstream applications with custom nodes can follow the same structure in their
 Adopting this refactoring is optional.
 - Extract the capability APIs such as `ICapabilityVoter`, `CapabilityVote`, `IDefaultCapabilityEvaluator` or `ICapabilityEvaluator` from the module `sirius-web-application` and its package `org.eclipse.sirius.web.application.capability.services` to the module `sirius-components-capabilities` and the package `org.eclipse.sirius.components.capabilities`.
 - Move `IDomainEvent` from `org.eclipse.sirius.web.domain.events` in `sirius-web-domain` to `org.eclipse.sirius.web.core.domain.events` in `sirius-web-core-domain` to make it easier for downstream applications to implement their own domain events without having a dependency to specific Sirius Web domain concepts and services.
+- The `DeleteObjectTreeItemEventHandler` constructor now requires an `IFeedbackMessageService` as its third argument.
+It allows to display the messages added during the delete operation.
+- Exported project manifests now identify library dependencies as `namespace:name@version`, allowing projects to be exchanged between instances where the same libraries are published.
+Older manifests using semantic data UUIDs remain supported on import when those UUIDs exist in the target instance.
+Projects exported with the new dependency format cannot be imported into older versions of {product}.
 
 
 == Bug fixes
@@ -47,6 +52,10 @@ Adopting this refactoring is optional.
 - Fix an issue where the loading indicator of the explorer view was not rendered during the whole loading phase.
 - Changing or resetting an edge type now clears its custom bending points in the same operation.
 Undo and redo restore the edge type and its path together.
+- Deleting elements from the model through a diagram now preserves all feedback messages.
+This applies when deleting a single element or several selected elements.
+Messages from successful deletions are also preserved when another selected element cannot be deleted.
+- Warnings and other feedback messages emitted when deleting an element from the explorer are now displayed, including after confirming deletion with impact analysis.
 
 
 == New features
@@ -58,6 +67,10 @@ It allows reducing the selected tree item and all its children recursively.
 - The table column provides an action to resize a column width to fit the cell contents.
 - Expanded table rows and the "Expand all" mode are now saved in your browser for each table and restored when you reopen the table or reload the page.
 Expanded rows are also preserved when navigating between table pages.
+- Applications can decorate items in the default Explorer with icons and optional short labels to show information such as validation status.
+Papaya tasks show a priority flag with a label such as P2, and completed tasks also show a checkmark.
+
+image::explorer-item-decorators.png[Explorer decorators]
 
 == Improvements
 

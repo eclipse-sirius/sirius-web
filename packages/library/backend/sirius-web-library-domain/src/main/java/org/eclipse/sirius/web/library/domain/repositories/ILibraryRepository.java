@@ -12,6 +12,7 @@
  *******************************************************************************/
 package org.eclipse.sirius.web.library.domain.repositories;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -39,4 +40,10 @@ public interface ILibraryRepository extends ListPagingAndSortingRepository<Libra
         WHERE library.semantic_data_id = :semanticDataId
         """)
     Optional<Library> findBySemanticDataId(UUID semanticDataId);
+
+    @Query("""
+        SELECT * FROM library
+        WHERE library.semantic_data_id IN (:semanticDataIds)
+        """)
+    List<Library> findAllBySemanticDataId(List<UUID> semanticDataIds);
 }

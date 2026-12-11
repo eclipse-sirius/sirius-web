@@ -31,10 +31,13 @@ import org.eclipse.sirius.components.representations.RepresentationVariables;
 import org.eclipse.sirius.components.representations.VariableManager;
 import org.eclipse.sirius.components.trees.Tree;
 import org.eclipse.sirius.components.trees.TreeItem;
+import org.eclipse.sirius.components.trees.TreeItemDecorator;
 import org.eclipse.sirius.components.trees.description.TreeDescription;
 import org.eclipse.sirius.components.trees.renderer.TreeRenderer;
 import org.eclipse.sirius.web.application.views.explorer.ExplorerEventProcessorFactory;
+import org.eclipse.sirius.web.application.views.explorer.services.api.ExplorerDescriptionProviderParameters;
 import org.eclipse.sirius.web.application.views.explorer.services.api.IExplorerChildrenProvider;
+import org.eclipse.sirius.web.application.views.explorer.services.api.IExplorerDecoratorService;
 import org.eclipse.sirius.web.application.views.explorer.services.api.IExplorerElementsProvider;
 import org.eclipse.sirius.web.application.views.explorer.services.api.IExplorerLabelService;
 import org.eclipse.sirius.web.application.views.explorer.services.api.IExplorerServices;
@@ -72,16 +75,18 @@ public class ExplorerDescriptionProvider implements IEditingContextRepresentatio
 
     private final IExplorerLabelService explorerLabelService;
 
-    public ExplorerDescriptionProvider(ILabelService labelService, IExplorerElementsProvider explorerElementsProvider, IExplorerChildrenProvider explorerChildrenProvider, List<IRenameTreeItemHandler> renameTreeItemHandlers, List<IDeleteTreeItemHandler> deleteTreeItemHandlers, IExplorerServices explorerServices, IExplorerLabelService explorerLabelService) {
-        this.labelService = Objects.requireNonNull(labelService);
-        this.explorerElementsProvider = Objects.requireNonNull(explorerElementsProvider);
-        this.explorerChildrenProvider = Objects.requireNonNull(explorerChildrenProvider);
-        this.renameTreeItemHandlers = Objects.requireNonNull(renameTreeItemHandlers);
-        this.deleteTreeItemHandlers = Objects.requireNonNull(deleteTreeItemHandlers);
-        this.explorerServices = Objects.requireNonNull(explorerServices);
-        this.explorerLabelService = Objects.requireNonNull(explorerLabelService);
-    }
+    private final IExplorerDecoratorService explorerDecoratorService;
 
+    public ExplorerDescriptionProvider(ExplorerDescriptionProviderParameters parameters) {
+        this.labelService = Objects.requireNonNull(parameters.labelService());
+        this.explorerElementsProvider = Objects.requireNonNull(parameters.explorerElementsProvider());
+        this.explorerChildrenProvider = Objects.requireNonNull(parameters.explorerChildrenProvider());
+        this.renameTreeItemHandlers = Objects.requireNonNull(parameters.renameTreeItemHandlers());
+        this.deleteTreeItemHandlers = Objects.requireNonNull(parameters.deleteTreeItemHandlers());
+        this.explorerServices = Objects.requireNonNull(parameters.explorerServices());
+        this.explorerLabelService = Objects.requireNonNull(parameters.explorerLabelService());
+        this.explorerDecoratorService = Objects.requireNonNull(parameters.explorerDecoratorService());
+    }
 
     @Override
     public List<IRepresentationDescription> getRepresentationDescriptions(IEditingContext editingContext) {
@@ -94,6 +99,7 @@ public class ExplorerDescriptionProvider implements IEditingContextRepresentatio
                 .targetObjectIdProvider(variableManager -> variableManager.get(CoreVariables.EDITING_CONTEXT.name(), IEditingContext.class).map(IEditingContext::getId).orElse(null))
                 .parentObjectProvider(this::getParentObject)
                 .treeItemIconURLsProvider(this::getImageURL)
+                .treeItemDecoratorsProvider(variableManager -> this.getDecorators(editingContext, variableManager))
                 .editableProvider(this::isEditable)
                 .deletableProvider(this::isDeletable)
                 .selectableProvider(this::isSelectable)
@@ -167,6 +173,14 @@ public class ExplorerDescriptionProvider implements IEditingContextRepresentatio
     private List<String> getImageURL(VariableManager variableManager) {
         Object self = variableManager.getVariables().get(RepresentationVariables.SELF.name());
         return this.labelService.getImagePaths(self);
+    }
+
+    private List<TreeItemDecorator> getDecorators(IEditingContext editingContext, VariableManager variableManager) {
+        var optionalSelf = variableManager.get(RepresentationVariables.SELF.name(), Object.class);
+        if (optionalSelf.isEmpty()) {
+            return List.of();
+        }
+        return this.explorerDecoratorService.getDecorators(editingContext, optionalSelf.get(), variableManager);
     }
 
     private IStatus getDeleteHandler(VariableManager variableManager) {

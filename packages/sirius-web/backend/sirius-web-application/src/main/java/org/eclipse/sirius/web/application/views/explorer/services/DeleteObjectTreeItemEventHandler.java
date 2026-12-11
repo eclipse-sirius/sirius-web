@@ -19,6 +19,7 @@ import org.eclipse.sirius.components.collaborative.api.ChangeKind;
 import org.eclipse.sirius.components.collaborative.trees.api.IDeleteTreeItemHandler;
 import org.eclipse.sirius.components.core.api.IEditService;
 import org.eclipse.sirius.components.core.api.IEditingContext;
+import org.eclipse.sirius.components.core.api.IFeedbackMessageService;
 import org.eclipse.sirius.components.core.api.IRepresentationDescriptionSearchService;
 import org.eclipse.sirius.components.core.api.SemanticKindConstants;
 import org.eclipse.sirius.components.core.api.variables.CoreVariables;
@@ -47,9 +48,12 @@ public class DeleteObjectTreeItemEventHandler implements IDeleteTreeItemHandler 
 
     private final IRepresentationDescriptionSearchService representationDescriptionSearchService;
 
-    public DeleteObjectTreeItemEventHandler(IEditService editService, IRepresentationDescriptionSearchService representationDescriptionSearchService) {
+    private final IFeedbackMessageService feedbackMessageService;
+
+    public DeleteObjectTreeItemEventHandler(IEditService editService, IRepresentationDescriptionSearchService representationDescriptionSearchService, IFeedbackMessageService feedbackMessageService) {
         this.editService = Objects.requireNonNull(editService);
         this.representationDescriptionSearchService = Objects.requireNonNull(representationDescriptionSearchService);
+        this.feedbackMessageService = Objects.requireNonNull(feedbackMessageService);
     }
 
     @Override
@@ -72,7 +76,7 @@ public class DeleteObjectTreeItemEventHandler implements IDeleteTreeItemHandler 
             var object = optionalTreeDescription.get().getTreeItemObjectProvider().apply(variableManager);
             if (object != null) {
                 this.editService.delete(object);
-                result = new Success(ChangeKind.SEMANTIC_CHANGE, Map.of());
+                result = new Success(ChangeKind.SEMANTIC_CHANGE, Map.of(), this.feedbackMessageService.getFeedbackMessages());
             } else {
                 this.logger.atWarn()
                         .setMessage("The object with the id {} does not exist")
