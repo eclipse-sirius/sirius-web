@@ -188,51 +188,27 @@ export const Workbench = forwardRef<WorkbenchHandle | null, WorkbenchProps>(
       }
     }, [editingContextEventPayload]);
 
-    const onClose = (representationToHide: RepresentationMetadata) => {
-      const previousIndex = state.representationsMetadata.findIndex(
-        (representation) =>
-          state.displayedRepresentationMetadata && representation.id === state.displayedRepresentationMetadata.id
-      );
-      const newRepresentationsMetadata = state.representationsMetadata.filter(
-        (representation) => representation.id !== representationToHide.id
-      );
-
-      if (newRepresentationsMetadata.length === 0) {
-        // There are no representations anymore
-        setState((prevState) => ({
-          ...prevState,
-          displayedRepresentationMetadata: null,
-          representationsMetadata: [],
-        }));
-      } else {
-        const newIndex = newRepresentationsMetadata.findIndex(
-          (representation) =>
-            state.displayedRepresentationMetadata && representation.id === state.displayedRepresentationMetadata.id
+    const onClose = (representationsToHide: RepresentationMetadata[]): void => {
+      const closedIds = new Set(representationsToHide.map((representation) => representation.id));
+      setState((prevState) => {
+        const representationsMetadata = prevState.representationsMetadata.filter(
+          (representation) => !closedIds.has(representation.id)
         );
-
-        if (newIndex !== -1) {
-          // The previously displayed representation has not been closed
-          setState((prevState) => ({
-            ...prevState,
-            representationsMetadata: newRepresentationsMetadata,
-          }));
-        } else if (newRepresentationsMetadata.length === previousIndex) {
-          // The previous representation has been closed and it was the last one
-          const displayedRepresentationMetadata = newRepresentationsMetadata[previousIndex - 1];
-          setState((prevState) => ({
-            ...prevState,
-            displayedRepresentationMetadata: displayedRepresentationMetadata ? displayedRepresentationMetadata : null,
-            representationsMetadata: newRepresentationsMetadata,
-          }));
-        } else {
-          const displayedRepresentationMetadata = newRepresentationsMetadata[previousIndex];
-          setState((prevState) => ({
-            ...prevState,
-            displayedRepresentationMetadata: displayedRepresentationMetadata ? displayedRepresentationMetadata : null,
-            representationsMetadata: newRepresentationsMetadata,
-          }));
+        const displayedRepresentation = prevState.displayedRepresentationMetadata;
+        let displayedRepresentationMetadata = displayedRepresentation;
+        if (displayedRepresentation && closedIds.has(displayedRepresentation.id)) {
+          const previousIndex = prevState.representationsMetadata.findIndex(
+            (representation) => representation.id === displayedRepresentation.id
+          );
+          displayedRepresentationMetadata =
+            prevState.representationsMetadata
+              .slice(previousIndex + 1)
+              .find((representation) => !closedIds.has(representation.id)) ??
+            representationsMetadata[representationsMetadata.length - 1] ??
+            null;
         }
-      }
+        return { ...prevState, representationsMetadata, displayedRepresentationMetadata };
+      });
     };
 
     useEffect(() => {
@@ -297,7 +273,7 @@ export const Workbench = forwardRef<WorkbenchHandle | null, WorkbenchProps>(
         editingContextId,
         readOnly,
         representationId: displayedRepresentationMetadata.id,
-        onRepresentationUnavailable: () => onClose(displayedRepresentationMetadata),
+        onRepresentationUnavailable: () => onClose([displayedRepresentationMetadata]),
       };
       if (RepresentationComponent) {
         main = (
