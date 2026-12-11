@@ -56,6 +56,7 @@ Undo and redo restore the edge type and its path together.
 This applies when deleting a single element or several selected elements.
 Messages from successful deletions are also preserved when another selected element cannot be deleted.
 - Warnings and other feedback messages emitted when deleting an element from the explorer are now displayed, including after confirming deletion with impact analysis.
+- When the branch currently open in a project is deleted, the workbench automatically switches to `main`.
 
 
 == New features

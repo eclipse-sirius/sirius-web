@@ -117,6 +117,11 @@ This allows you to compute the available values dynamically.
 `ReferenceWidgetDescription` displays the reference identified by `referenceNameExpression` on the object evaluated by `referenceOwnerExpression`.
 See xref:features/reference-widget-description.adoc[Reference Widget Description] for its properties, actions, styles, and expression variables.
 
+== Table widgets
+
+`TableWidgetDescription` embeds a table in a form.
+See xref:features/table-widget-description.adoc[Table Widget Description] for its properties.
+
 == Custom widgets
 
 If a use case requires a bespoke widget, developers can extend the catalog:
