@@ -12,7 +12,11 @@
  *******************************************************************************/
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createInstance } from 'i18next';
+import { I18nextProvider } from 'react-i18next';
 import { afterEach, expect, test, vi } from 'vitest';
+import en from '../../../../../backend/sirius-components-collaborative/src/main/resources/i18n/en/sirius-components-core.json';
+import fr from '../../../../../backend/sirius-components-collaborative/src/main/resources/i18n/fr/sirius-components-core.json';
 import { Workbench } from '../Workbench';
 import { RepresentationMetadata, WorkbenchConfiguration } from '../Workbench.types';
 import { WorkbenchTestEnvironment } from './WorkbenchTestEnvironment';
@@ -170,29 +174,53 @@ test('given a workbench, when ask for data across workbench views, then we can r
   expect(screen.getByTestId('details-view-content').textContent).toContain('Value from the explorer');
 });
 
-const renderThreeRepresentations = async (): Promise<void> => {
+const renderThreeRepresentations = async (language: string = 'en'): Promise<void> => {
+  const i18n = createInstance();
+  await i18n.init({
+    lng: language,
+    resources: {
+      en: { 'sirius-components-core': en },
+      fr: { 'sirius-components-core': fr },
+    },
+  });
   render(
-    <WorkbenchTestEnvironment initialSelection={null}>
-      <Workbench
-        editingContextId="editing-context-id"
-        initialRepresentationSelected={{
-          id: 'third-representation',
-          label: 'Third representation',
-          kind: 'kind',
-          iconURLs: [],
-          description: { id: 'representation-description-id' },
-        }}
-        initialWorkbenchConfiguration={defaultWorkbenchConfiguration}
-        onRepresentationSelected={() => {}}
-        readOnly={false}
-      />
-    </WorkbenchTestEnvironment>
+    <I18nextProvider i18n={i18n}>
+      <WorkbenchTestEnvironment initialSelection={null}>
+        <Workbench
+          editingContextId="editing-context-id"
+          initialRepresentationSelected={{
+            id: 'third-representation',
+            label: 'Third representation',
+            kind: 'kind',
+            iconURLs: [],
+            description: { id: 'representation-description-id' },
+          }}
+          initialWorkbenchConfiguration={defaultWorkbenchConfiguration}
+          onRepresentationSelected={() => {}}
+          readOnly={false}
+        />
+      </WorkbenchTestEnvironment>
+    </I18nextProvider>
   );
   await userEvent.click(screen.getByTestId('explorer-first-representation'));
   await screen.findByTestId('first-representation');
   await userEvent.click(screen.getByTestId('explorer-second-representation'));
   await screen.findByTestId('second-representation');
 };
+
+test('given a French workbench, when opening a tab menu, then its actions are translated', async () => {
+  await renderThreeRepresentations('fr');
+  fireEvent.contextMenu(screen.getByTestId('representation-tab-Representation first-representation'));
+  expect(screen.getAllByRole('menuitem').map((item) => item.textContent)).toEqual([
+    'Fermer',
+    'Fermer les autres',
+    'Fermer les onglets après',
+    'Fermer tout',
+  ]);
+  await userEvent.click(screen.getByRole('menuitem', { name: 'Fermer les autres' }));
+  expect(screen.queryAllByRole('tab').filter((tab) => tab.hasAttribute('data-representationid'))).toHaveLength(1);
+  expect(screen.getByTestId('first-representation')).not.toBeNull();
+});
 
 test.each([
   { action: 'Close', remaining: ['third-representation', 'second-representation'], active: 'second-representation' },

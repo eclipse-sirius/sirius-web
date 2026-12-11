@@ -14,6 +14,7 @@ import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import Tab from '@mui/material/Tab';
 import { KeyboardEvent, MouseEvent, useId, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   RepresentationNavigationTabProps,
   RepresentationNavigationTabState,
@@ -26,6 +27,7 @@ export const RepresentationNavigationTab = ({
   onCloseRepresentations,
   ...tabProps
 }: RepresentationNavigationTabProps) => {
+  const { t } = useTranslation('sirius-components-core', { keyPrefix: 'representationNavigationTab' });
   const [state, setState] = useState<RepresentationNavigationTabState>({ anchor: null, position: null });
   const menuId = useId();
   const open = state.anchor !== null;
@@ -74,14 +76,14 @@ export const RepresentationNavigationTab = ({
         anchorPosition={state.position ?? undefined}
         open={open}
         onClose={onClose}>
-        <MenuItem onClick={() => closeRepresentations([representation])}>Close</MenuItem>
+        <MenuItem onClick={() => closeRepresentations([representation])}>{t('close')}</MenuItem>
         <MenuItem disabled={others.length === 0} onClick={() => closeRepresentations(others)}>
-          Close Others
+          {t('closeOthers')}
         </MenuItem>
         <MenuItem disabled={after.length === 0} onClick={() => closeRepresentations(after)}>
-          Close Tabs After
+          {t('closeTabsAfter')}
         </MenuItem>
-        <MenuItem onClick={() => closeRepresentations(representations)}>Close All</MenuItem>
+        <MenuItem onClick={() => closeRepresentations(representations)}>{t('closeAll')}</MenuItem>
       </Menu>
     </>
   );

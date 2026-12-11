@@ -1,4 +1,10 @@
 {
+  "representationNavigationTab": {
+    "close": "Close",
+    "closeOthers": "Close Others",
+    "closeTabsAfter": "Close Tabs After",
+    "closeAll": "Close All"
+  },
   "filterBar": {
     "typeToFilter": "Type to filter"
   },

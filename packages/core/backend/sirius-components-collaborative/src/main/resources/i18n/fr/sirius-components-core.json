@@ -1,4 +1,10 @@
 {
+  "representationNavigationTab": {
+    "close": "Fermer",
+    "closeOthers": "Fermer les autres",
+    "closeTabsAfter": "Fermer les onglets après",
+    "closeAll": "Fermer tout"
+  },
   "filterBar": {
     "typeToFilter": "Tapez pour filtrer"
   },

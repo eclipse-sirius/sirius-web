@@ -99,6 +99,9 @@ The actions apply relative to the tab whose menu you opened:
 *Close Tabs After* is disabled on the last tab.
 Closing tabs keeps the representations in the project; you can open them again from the explorer.
 If the displayed representation remains open, it stays displayed.
+If it is closed, the next remaining tab after it becomes the displayed editor.
+If no tab remains after it, the last remaining tab before it is displayed instead.
+Opening the menu on another tab does not switch the displayed editor.
 When all tabs are closed, the main area displays the available representations again.
 
 image::editor-editor.png[{workbench} Main Editor]
