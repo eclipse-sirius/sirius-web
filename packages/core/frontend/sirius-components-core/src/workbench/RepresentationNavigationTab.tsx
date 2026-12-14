@@ -31,9 +31,6 @@ export const RepresentationNavigationTab = ({
   const [state, setState] = useState<RepresentationNavigationTabState>({ anchor: null, position: null });
   const menuId = useId();
   const open = state.anchor !== null;
-  const index = representations.findIndex((entry) => entry.id === representation.id);
-  const others = representations.filter((entry) => entry.id !== representation.id);
-  const after = index === -1 ? [] : representations.slice(index + 1);
 
   const onContextMenu = (event: MouseEvent<HTMLElement>): void => {
     event.preventDefault();
@@ -77,10 +74,17 @@ export const RepresentationNavigationTab = ({
         open={open}
         onClose={onClose}>
         <MenuItem onClick={() => closeRepresentations([representation])}>{t('close')}</MenuItem>
-        <MenuItem disabled={others.length === 0} onClick={() => closeRepresentations(others)}>
+        <MenuItem
+          disabled={representations.length <= 1}
+          onClick={() => closeRepresentations(representations.filter((entry) => entry.id !== representation.id))}>
           {t('closeOthers')}
         </MenuItem>
-        <MenuItem disabled={after.length === 0} onClick={() => closeRepresentations(after)}>
+        <MenuItem
+          disabled={representations[representations.length - 1]?.id === representation.id}
+          onClick={() => {
+            const index = representations.findIndex((entry) => entry.id === representation.id);
+            closeRepresentations(index === -1 ? [] : representations.slice(index + 1));
+          }}>
           {t('closeTabsAfter')}
         </MenuItem>
         <MenuItem onClick={() => closeRepresentations(representations)}>{t('closeAll')}</MenuItem>

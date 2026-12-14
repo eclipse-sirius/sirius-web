@@ -103,6 +103,9 @@ If it is closed, the next remaining tab after it becomes the displayed editor.
 If no tab remains after it, the last remaining tab before it is displayed instead.
 Opening the menu on another tab does not switch the displayed editor.
 When all tabs are closed, the main area displays the available representations again.
+After *Close All*, keyboard focus moves to this empty main area.
+This also applies when closing the last remaining tab from its menu.
+Press *Tab* to continue navigating the workbench with the keyboard.
 
 image::editor-editor.png[{workbench} Main Editor]
 

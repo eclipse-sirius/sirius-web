@@ -288,3 +288,13 @@ test('given a keyboard-opened tab menu, when closing its tab, then focus moves t
   expect(screen.queryByTestId('second-representation')).toBeNull();
   expect(document.activeElement).toBe(screen.getByTestId('representation-tab-Representation first-representation'));
 });
+
+test('given a keyboard-opened tab menu, when closing all tabs, then focus moves to the empty main area', async () => {
+  await renderThreeRepresentations();
+  const tab = screen.getByTestId('representation-tab-Representation second-representation');
+  tab.focus();
+  fireEvent.keyDown(tab, { key: 'F10', shiftKey: true });
+  await userEvent.keyboard('{End}{Enter}');
+  expect(screen.queryAllByRole('tab').filter((entry) => entry.hasAttribute('data-representationid'))).toHaveLength(0);
+  expect(document.activeElement).toBe(screen.getByTestId('main-area').parentElement);
+});
