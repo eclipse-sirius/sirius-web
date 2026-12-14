@@ -54,7 +54,8 @@ The composed service concatenates every matching delegate's results in Spring be
 The default result is an empty list.
 
 The tree renderer evaluates the Explorer provider only for items it renders.
-The GraphQL `TreeItem.decorators` field is a non-null list of non-null entries with a mandatory `iconURL` (which can contain multiple URLs, as for plain item icons) and nullable `label`.
+The GraphQL `TreeItem.decorators` field returns a non-null list of non-null entries.
+Each entry has an `iconURLs` list that can contain multiple URLs and a non-null `label` that is empty for icon-only decorators.
 The frontend displays the decorators side by side on the right of the tree row as passive icons and text.
 The built-in provider is configured only on the default Explorer and is available through the Java API.
 

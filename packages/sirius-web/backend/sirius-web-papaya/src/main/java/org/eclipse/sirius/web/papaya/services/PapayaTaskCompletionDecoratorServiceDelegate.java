@@ -31,7 +31,7 @@ import org.springframework.stereotype.Service;
 @Order(1)
 public class PapayaTaskCompletionDecoratorServiceDelegate implements IExplorerDecoratorServiceDelegate {
 
-    private static final List<TreeItemDecorator> COMPLETION_DECORATORS = List.of(new TreeItemDecorator(List.of("/icons/papaya/task-completed.svg"), null));
+    private static final List<TreeItemDecorator> COMPLETION_DECORATORS = List.of(new TreeItemDecorator(List.of("/icons/papaya/task-completed.svg"), ""));
 
     @Override
     public boolean canHandle(IEditingContext editingContext, Object object, VariableManager variableManager) {

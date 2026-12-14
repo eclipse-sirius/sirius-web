@@ -46,8 +46,8 @@ type TreeItem {
 }
 
 type TreeItemDecorator {
-  iconURL: [String!]!
-  label: String
+  iconURLs: [String!]!
+  label: String!
 }
 
 type StyledString {

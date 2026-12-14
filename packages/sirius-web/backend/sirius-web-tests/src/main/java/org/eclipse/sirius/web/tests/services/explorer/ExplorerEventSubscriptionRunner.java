@@ -53,7 +53,7 @@ public class ExplorerEventSubscriptionRunner implements ISubscriptionRunner<Expl
               id
               hasChildren
               decorators {
-                iconURL
+                iconURLs
                 label
               }
             }
