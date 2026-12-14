@@ -13,6 +13,7 @@
 == Bug fixes
 
 
+- New diagram descriptions in studios now include their required default style.
 
 
 == New features
