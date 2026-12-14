@@ -65,6 +65,7 @@ public class TableCreationService {
         variableManager.put(TableRenderer.PAGINATION_CURSOR, null);
         variableManager.put(TableRenderer.PAGINATION_SIZE, 0);
         variableManager.put(TableRenderer.PAGINATION_DIRECTION, "NEXT");
+        variableManager.put(TableRenderer.GLOBAL_FILTER_DATA, "");
         variableManager.put(TableRenderer.EXPANDED_IDS, List.of());
         variableManager.put(TableRenderer.ACTIVE_ROW_FILTER_IDS, List.of());
         variableManager.put(TableRenderer.CUSTOM_CELL_DESCRIPTORS, this.customCellDescriptors);
