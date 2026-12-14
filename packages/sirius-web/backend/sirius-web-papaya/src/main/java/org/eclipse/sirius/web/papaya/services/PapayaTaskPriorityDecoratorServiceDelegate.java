@@ -13,6 +13,7 @@
 package org.eclipse.sirius.web.papaya.services;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.eclipse.sirius.components.core.api.IEditingContext;
 import org.eclipse.sirius.components.papaya.Task;
@@ -38,7 +39,11 @@ public class PapayaTaskPriorityDecoratorServiceDelegate implements IExplorerDeco
 
     @Override
     public List<TreeItemDecorator> getDecorators(IEditingContext editingContext, Object object, VariableManager variableManager) {
-        var task = (Task) object;
-        return List.of(new TreeItemDecorator(List.of("/icons/papaya/task-priority.svg"), task.getPriority().getLiteral()));
+        return Optional.ofNullable(object)
+                .filter(Task.class::isInstance)
+                .map(Task.class::cast)
+                .map(task -> new TreeItemDecorator(List.of("/icons/papaya/task-priority.svg"), task.getPriority().getLiteral()))
+                .map(List::of)
+                .orElse(List.of());
     }
 }
