@@ -31,6 +31,7 @@
 === Bug fixes
 
 
+- https://github.com/eclipse-sirius/sirius-web/issues/7240[#7240] [diagram] Automatically create the required diagram style when creating a diagram description in a studio.
 
 
 === New Features
