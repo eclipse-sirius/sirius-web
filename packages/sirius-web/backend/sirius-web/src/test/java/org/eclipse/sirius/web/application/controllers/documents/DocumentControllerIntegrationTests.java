@@ -38,6 +38,8 @@ import org.eclipse.sirius.components.graphql.api.UploadFile;
 import org.eclipse.sirius.components.graphql.tests.ExecuteEditingContextFunctionInput;
 import org.eclipse.sirius.components.graphql.tests.ExecuteEditingContextFunctionRunner;
 import org.eclipse.sirius.components.graphql.tests.ExecuteEditingContextFunctionSuccessPayload;
+import org.eclipse.sirius.components.view.View;
+import org.eclipse.sirius.components.view.diagram.DiagramDescription;
 import org.eclipse.sirius.web.AbstractIntegrationTests;
 import org.eclipse.sirius.web.application.document.dto.CreateDocumentInput;
 import org.eclipse.sirius.web.application.document.dto.CreateDocumentSuccessPayload;
@@ -107,14 +109,21 @@ public class DocumentControllerIntegrationTests extends AbstractIntegrationTests
     @GivenSiriusWebServer
     @DisplayName("Given a studio, when the creation of a new view document is requested, then the view is created")
     public void givenStudioWhenTheCreationOfViewDocumentIsRequestedThenTheViewIsCreated() {
-        this.createDocument(StudioIdentifiers.EMPTY_STUDIO_EDITING_CONTEXT_ID.toString(), StudioStereotypeProvider.DOMAIN_STEREOTYPE, "Domain");
+        var editingContextId = StudioIdentifiers.EMPTY_STUDIO_EDITING_CONTEXT_ID.toString();
+        this.createDocument(editingContextId, StudioStereotypeProvider.VIEW_STEREOTYPE, "View");
+        this.validateDocument(editingContextId, "View", resource -> {
+            assertThat(resource.getContents()).singleElement().isInstanceOfSatisfying(View.class, view ->
+                    assertThat(view.getDescriptions()).singleElement().isInstanceOfSatisfying(DiagramDescription.class,
+                            diagramDescription -> assertThat(diagramDescription.getStyle()).isNotNull()));
+            return true;
+        });
     }
 
     @Test
     @GivenSiriusWebServer
     @DisplayName("Given a studio, when the creation of a new domain document is requested, then the domain is created")
     public void givenStudioWhenTheCreationOfDomainDocumentIsRequestedThenTheDomainIsCreated() {
-        this.createDocument(StudioIdentifiers.EMPTY_STUDIO_EDITING_CONTEXT_ID.toString(), StudioStereotypeProvider.VIEW_STEREOTYPE, "View");
+        this.createDocument(StudioIdentifiers.EMPTY_STUDIO_EDITING_CONTEXT_ID.toString(), StudioStereotypeProvider.DOMAIN_STEREOTYPE, "Domain");
     }
 
     @Test

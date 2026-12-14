@@ -32,7 +32,7 @@ These elements describe the top level nodes and the edges that can be displayed 
 
 The diagram description itself can contain styling information.
 
-* `style: DiagramStyleDescription` The default style of the diagram
+* `style: DiagramStyleDescription` The required default style of the diagram
 * `conditionalStyles: ConditionalDiagramStyle` A list of conditional styles that can be applied to the diagram based on its state
 * `decoratorDescriptions: DecoratorDescription` A list of decorators that can be applied to some diagram elements.
 Decorators are used to add additional information or visual cues to the diagram elements thanks to icons and labels

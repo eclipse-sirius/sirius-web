@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2025 Obeo.
+ * Copyright (c) 2024, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -106,6 +106,7 @@ public class StudioStereotypeHandler implements IStereotypeHandler {
         View view = ViewFactory.eINSTANCE.createView();
         DiagramDescription diagramDescription = DiagramFactory.eINSTANCE.createDiagramDescription();
         diagramDescription.setName("New Diagram Description");
+        diagramDescription.setStyle(DiagramFactory.eINSTANCE.createDiagramStyleDescription());
         view.getDescriptions().add(diagramDescription);
 
         resource.getContents().add(view);

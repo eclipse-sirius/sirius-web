@@ -98,6 +98,7 @@ public class StudioEditingContextActionHandler implements IEditingContextActionH
             View newView = ViewFactory.eINSTANCE.createView();
             DiagramDescription diagramDescription = DiagramFactory.eINSTANCE.createDiagramDescription();
             diagramDescription.setName("New Diagram Description");
+            diagramDescription.setStyle(DiagramFactory.eINSTANCE.createDiagramStyleDescription());
             newView.getDescriptions().add(diagramDescription);
 
             JsonResource resource = new JSONResourceFactory().createResourceFromPath(UUID.randomUUID().toString());
