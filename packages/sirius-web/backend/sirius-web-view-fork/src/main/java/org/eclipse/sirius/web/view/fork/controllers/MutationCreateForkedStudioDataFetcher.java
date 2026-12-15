@@ -31,7 +31,7 @@ import tools.jackson.databind.ObjectMapper;
  * @author mcharfadi
  */
 @MutationDataFetcher(type = "Mutation", field = "createForkedStudio")
-public class MutationCreateForkedStudio implements IDataFetcherWithFieldCoordinates<CompletableFuture<IPayload>> {
+public class MutationCreateForkedStudioDataFetcher implements IDataFetcherWithFieldCoordinates<CompletableFuture<IPayload>> {
 
     private static final String INPUT_ARGUMENT = "input";
 
@@ -41,7 +41,7 @@ public class MutationCreateForkedStudio implements IDataFetcherWithFieldCoordina
 
     private final IEditingContextDispatcher editingContextDispatcher;
 
-    public MutationCreateForkedStudio(ObjectMapper objectMapper, IExceptionWrapper exceptionWrapper, IEditingContextDispatcher editingContextDispatcher) {
+    public MutationCreateForkedStudioDataFetcher(ObjectMapper objectMapper, IExceptionWrapper exceptionWrapper, IEditingContextDispatcher editingContextDispatcher) {
         this.objectMapper = Objects.requireNonNull(objectMapper);
         this.exceptionWrapper = Objects.requireNonNull(exceptionWrapper);
         this.editingContextDispatcher = Objects.requireNonNull(editingContextDispatcher);

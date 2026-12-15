@@ -10,7 +10,7 @@
  * Contributors:
  *     Obeo - initial API and implementation
  *******************************************************************************/
-package org.eclipse.sirius.web.projects.images.domain.event;
+package org.eclipse.sirius.web.projects.images.domain.events;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -21,14 +21,13 @@ import org.eclipse.sirius.web.projects.images.domain.ProjectImage;
 import jakarta.validation.constraints.NotNull;
 
 /**
- * Event fired when project images are deleted.
+ * Event fired when the label of a project image is updated.
  *
  * @author sbegaudeau
  */
-public record ProjectImageDeletedEvent(
+public record ProjectImageLabelUpdatedEvent(
         @NotNull UUID id,
         @NotNull Instant createdOn,
         @NotNull ICause causedBy,
         @NotNull ProjectImage projectImage) implements IProjectImageEvent {
 }
-

@@ -55,6 +55,7 @@ import org.eclipse.sirius.web.application.project.services.RewriteProxiesInput;
 import org.eclipse.sirius.web.application.project.services.RewriteProxiesService;
 import org.eclipse.sirius.web.application.project.services.api.IRewriteProxiesResourceFilter;
 import org.eclipse.sirius.web.domain.services.api.IMessageService;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import reactor.core.publisher.Sinks;
@@ -77,7 +78,8 @@ public class RewriteProxiesEventHandlerTests {
     private static final String FLOW2_NEW = "c2adc096-32af-4314-816f-2b41c8d3fa91";
 
     @Test
-    void testRewriteProxies() {
+    @DisplayName("Given an editing context with proxies to rewrite, when the handler is called, then proxies have been resolved")
+    public void givenAnEditingContextWithProxiesToRewriteWhenTheHandlerIsCalledThenProxiesHaveBeenResolved() {
         IMessageService messageService = new IMessageService.NoOp();
 
         List<IRewriteProxiesResourceFilter> rewriteProxiesResourceFilters = new ArrayList<>();
@@ -123,7 +125,8 @@ public class RewriteProxiesEventHandlerTests {
 
 
     @Test
-    void testRewriteProxiesWithFilteredResources() {
+    @DisplayName("Given an editing context with proxies to rewrite with filtered resources, when the handler is called, then some proxies have been ignored")
+    public void givenAnEditingContextWithProxiesToRewriteWithFilteredResourcesWhenTheHandlerIsCalledThenSomeProxiesHaveBeenIgnored() {
         IMessageService messageService = new IMessageService.NoOp();
 
         List<IRewriteProxiesResourceFilter> rewriteProxiesResourceFilters = new ArrayList<>();
