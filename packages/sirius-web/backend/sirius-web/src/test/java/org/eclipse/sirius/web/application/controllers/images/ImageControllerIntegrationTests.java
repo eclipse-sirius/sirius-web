@@ -36,7 +36,7 @@ import org.eclipse.sirius.web.data.TestIdentifiers;
 import org.eclipse.sirius.web.projects.domain.events.ProjectDeletedEvent;
 import org.eclipse.sirius.web.projects.domain.services.api.IProjectDeletionService;
 import org.eclipse.sirius.web.projects.domain.services.api.IProjectSearchService;
-import org.eclipse.sirius.web.projects.images.domain.event.ProjectImageDeletedEvent;
+import org.eclipse.sirius.web.projects.images.domain.events.ProjectImageDeletedEvent;
 import org.eclipse.sirius.web.projects.images.domain.services.api.IProjectImageSearchService;
 import org.eclipse.sirius.web.services.api.IDomainEventCollector;
 import org.eclipse.sirius.web.tests.data.GivenSiriusWebServer;

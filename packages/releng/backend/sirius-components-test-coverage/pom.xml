@@ -526,6 +526,11 @@
 			<artifactId>sirius-web</artifactId>
 			<version>2026.11.4</version>
 		</dependency>
+		<dependency>
+			<groupId>org.eclipse.sirius</groupId>
+			<artifactId>sirius-web-architecture-tests</artifactId>
+			<version>2026.11.4</version>
+		</dependency>
 	</dependencies>
 
 	<build>

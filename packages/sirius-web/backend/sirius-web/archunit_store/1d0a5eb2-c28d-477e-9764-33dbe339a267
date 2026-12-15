@@ -1,0 +1,6 @@
+The data fetcher class org.eclipse.sirius.web.application.omnibox.controllers.ViewerProjectsOmniboxSearchDataFetcher should not depend on org.eclipse.sirius.web.projects.domain.services.api.IProjectSearchService
+The data fetcher class org.eclipse.sirius.web.application.omnibox.controllers.ViewerProjectsOmniboxSearchDataFetcher should not depend on org.eclipse.sirius.web.projects.domain.services.api.IProjectSearchService
+The data fetcher class org.eclipse.sirius.web.application.omnibox.controllers.ViewerProjectsOmniboxSearchDataFetcher should not depend on org.eclipse.sirius.web.projects.domain.services.api.IProjectSearchService
+The data fetcher class org.eclipse.sirius.web.application.omnibox.controllers.ViewerProjectsOmniboxSearchDataFetcher should not depend on org.eclipse.sirius.web.projects.semanticdata.domain.services.api.IProjectSemanticDataSearchService
+The data fetcher class org.eclipse.sirius.web.application.omnibox.controllers.ViewerProjectsOmniboxSearchDataFetcher should not depend on org.eclipse.sirius.web.projects.semanticdata.domain.services.api.IProjectSemanticDataSearchService
+The data fetcher class org.eclipse.sirius.web.application.omnibox.controllers.ViewerProjectsOmniboxSearchDataFetcher should not depend on org.eclipse.sirius.web.projects.semanticdata.domain.services.api.IProjectSemanticDataSearchService
