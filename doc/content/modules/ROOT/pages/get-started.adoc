@@ -20,12 +20,12 @@ Covers installation of {product}
 
 xref:installation-guide:index.adoc[Install {product}]
 
-a|image::sprint.svg[xref=studio-maker-guide:hands-on/tutorials/studio-tutorial.adoc]
+a|image::sprint.svg[xref=how-tos-tutorials:tutorials/studio-tutorial.adoc]
 
 *Follow a quick start guide for new users ?*
 
 Create your first studio in 5 minutes.
 
-xref:studio-maker-guide:hands-on/tutorials/studio-tutorial.adoc[Ready to start]
+xref:how-tos-tutorials:tutorials/studio-tutorial.adoc[Ready to start]
 
 |===

@@ -12,7 +12,7 @@ Integration between {product} and the modeling ecosystem.
 
 xref:developer-guide:interoperability.adoc[Integrate with {product}]
 
-a|image::tap_app.svg[xref=user-manual:key-features.adoc]
+a|image::tap_app.svg[xref=features-capabilities:key-features.adoc]
 
 **What APIs exist and how do you use them?**
 

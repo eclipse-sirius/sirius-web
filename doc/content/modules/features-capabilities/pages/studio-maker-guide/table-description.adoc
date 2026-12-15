@@ -1,0 +1,535 @@
+= Table Description
+
+include::ROOT:partial$before-you-start-experimental-studio-maker.adoc[]
+
+This page explains how the table description can be configured in {product}.
+
+== Introduction
+
+`TableDescription` extends the shared `RepresentationDescription`, so tables inherit the same naming, icon, title, and domain-type conventions as other representations.
+The table descriptions is organized around columns, rows, and cells.
+Every setting uses the same expression editor and palette pickers you already know.
+This allows you to expose hierarchical data with inline editing, contextual commands, and controllable pagination.
+
+== Configuring tables step by step
+
+image::representations/table-overview.png[Table overview]
+
+image::representations/table-table-description.png[Table description view model,500,align=center]
+
+When you create a `TableDescription` inside your view file you will typically configure it in three stages:
+
+1. **Table-level options** such as page sizes, striped rows, or row filters.
+2. **RowDescription** to determine which semantic elements appear and how they behave (height, header, context menu, sub rows).
+3. **Column/Cell descriptions** so each column renders the right widget and exposes inline editing where needed.
+
+You can reuse the shared operation language, AQL expressions, and Java services.
+The variables available to an expression depend on its evaluation context, as described below.
+
+== Table Description
+
+include::partial$studio-maker-common-representation.adoc[]
+
+`TableDescription` aggregates the global behavior of the representation.
+
+* [.interpreted-expression]#useStripedRowsExpression: InterpretedExpression# returns a boolean to alternate row backgrounds for readability.
+  - `self: Object` The semantic element represented by the table.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+* `columnDescriptions`: ordered containment of `ColumnDescription` elements keyed by `name`.
+* `rowDescription`: single `RowDescription` that provides the root collection of semantic elements.
+* `cellDescriptions`: collection of `CellDescription` entries defining which widget is rendered for each row and column pair through their preconditions.
+* `enableSubRows`: boolean toggling nested rows so you can expand hierarchical data.
+* `rowFilters`: optional `RowFilterDescription` entries that appear above the table for quick filtering.
+* [.interpreted-expression]#pageSizeOptionsExpression: InterpretedExpression# expression returning the list of page sizes (for example `aql:{10,25,50}`).
+  - `self: Object` The semantic element represented by the table.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+* [.interpreted-expression]#defaultPageSizeIndexExpression: InterpretedExpression# expression returning the zero-based index of the default page size among the options.
+  - `self: Object` The semantic element represented by the table.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+
+Together, these attributes determine how many rows are loaded.
+They also control how rows can be grouped, and which interactive controls appear in the toolbar and footer.
+
+== Column descriptions
+
+`ColumnDescription` configures the header and behavioral aspects of a column.
+
+* `name`: unique identifier referenced by cells.
+* `domainType`: semantic class handled by the column when it differs from the row element.
+* [.interpreted-expression]#semanticCandidatesExpression: InterpretedExpression# overrides the semantic element used by the column, which is useful when the column targets a related object.
+  - `self: Object` The semantic element of the table.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+* [.interpreted-expression]#preconditionExpression: InterpretedExpression# hides the column when the condition evaluates to `false`.
+  - `self: Object` The candidate semantic element of the column.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+* [.interpreted-expression]#headerIndexLabelExpression: InterpretedExpression# optional expression used when the header displays an index or numbering scheme.
+  - `self: Object` The semantic element of the column.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+  - `columnIndex: int`
+* [.interpreted-expression]#headerLabelExpression: InterpretedExpression# main column title displayed to end users.
+  - `self: Object` The semantic element of the column.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+  - `columnIndex: int`
+* [.interpreted-expression]#headerIconExpression: InterpretedExpression# optional icon shown next to the header label.
+  - `self: Object` The semantic element of the column.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+  - `columnIndex: int`
+* [.interpreted-expression]#initialWidthExpression: InterpretedExpression# numeric expression defining the default width in pixels.
+  - `self: Object` The semantic element of the column.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+  - `columnIndex: int`
+* [.interpreted-expression]#isResizableExpression: InterpretedExpression# expression evaluated to decide whether end users can resize the column.
+  - `self: Object` The semantic element of the column.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+  - `columnIndex: int`
+* [.interpreted-expression]#filterWidgetExpression: InterpretedExpression# selects the widget type used by column-level filters (text field, select, etc.).
+  - `self: Object` The semantic element of the column.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+  - `columnIndex: int`
+* [.interpreted-expression]#isSortableExpression: InterpretedExpression# expression indicating whether the runtime exposes sorting affordances for this column.
+  - `self: Object` The semantic element of the column.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+  - `columnIndex: int`
+
+Columns act as anchors for cell descriptions.
+This allows multiple rows to reuse the same presentation and editing capabilities.
+
+== Row description
+
+`RowDescription` describes how semantic elements are retrieved and how each row behaves visually.
+
+* `name`: identifier used when referencing the row description from cells.
+* [.interpreted-expression]#semanticCandidatesExpression: InterpretedExpression# expression returning a `PaginatedData` containing the rows to display, whether previous and next pages exist, and the total row count.
+  - `self: Object` The semantic element of the table.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+* [.interpreted-expression]#headerLabelExpression: InterpretedExpression# optional text displayed in the row header (leftmost gutter).
+  - `self: Object` The semantic element of the row.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+  - `rowIndex: int`
+* [.interpreted-expression]#headerIconExpression: InterpretedExpression# optional icon placed near the row header label.
+  - `self: Object` The semantic element of the row.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+  - `rowIndex: int`
+* [.interpreted-expression]#headerIndexLabelExpression: InterpretedExpression# expression used when displaying row numbers.
+  - `self: Object` The semantic element of the row.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+  - `rowIndex: int`
+* [.interpreted-expression]#initialHeightExpression: InterpretedExpression# expression controlling the default row height.
+  - `self: Object` The semantic element of the row.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+  - `rowIndex: int`
+* [.interpreted-expression]#isResizableExpression: InterpretedExpression# expression allowing or forbidding manual row resizing.
+  - `self: Object` The semantic element of the row.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+  - `rowIndex: int`
+* `contextMenuEntries`: containment list of `RowContextMenuEntry` actions rendered when a user opens the context menu on a row.
+* [.interpreted-expression]#depthLevelExpression: InterpretedExpression# expression evaluated per row when `enableSubRows` is true to compute the indent level of nested rows.
+  - `self: Object` The semantic element of the row.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+  - `rowIndex: int`
+* [.interpreted-expression]#hasChildrenExpression: InterpretedExpression# expression indicating whether the row has children that can be expanded.
+  - `self: Object` The semantic element of the row.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+  - `rowIndex: int`
+
+Rows stay synchronized with the semantic model.
+When the candidate expression changes, the table updates to reflect additions, deletions, or reordered elements automatically.
+
+`columnFilters` contains column filters, each containing an `id` and a string `value`.
+The `id` is the semantic target identifier of the column.
+`columnSort` contains sort criteria, each containing an `id` (the semantic target identifier of the column) and a `desc` boolean indicating descending order.
+Both lists are empty when there is no previous table from which to resolve the columns.
+The candidate expression must apply filtering, sorting, expansion, and pagination to its result using these variables.
+
+`rowIndex` is the zero-based index in the current page's row collection.
+For example, `aql:rowIndex + 1` can be used as `headerIndexLabelExpression` to number the rows on the current page.
+
+== Cell descriptions and widgets
+
+`CellDescription` binds a row, a column, and a widget so end users can view or edit data inline.
+For each row and column pair, the first cell description whose precondition matches is used.
+
+* `name`: identifier used during debugging or reuse.
+* [.interpreted-expression]#preconditionExpression: InterpretedExpression# governs whether the cell is rendered for a given row.
+  - `self: Object` The semantic element of the row.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+  - `rowIndex: int` The zero-based row index in the current page.
+  - `columnTargetObject: Object` The semantic element of the column being rendered.
+* [.interpreted-expression]#selectedTargetObjectExpression: InterpretedExpression# expression returning the semantic element selected when the cell is selected.
+  - `self: Object` The semantic element of the row.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+  - `rowIndex: int` The zero-based row index in the current page.
+  - `columnTargetObject: Object` The semantic element of the column being rendered.
+* [.interpreted-expression]#valueExpression: InterpretedExpression# interpreted expression that returns the value displayed or edited in the cell.
+  - `self: Object` The semantic element of the row.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+  - `rowIndex: int` The zero-based row index in the current page.
+  - `columnTargetObject: Object` The semantic element of the column being rendered.
+* [.interpreted-expression]#tooltipExpression: InterpretedExpression# optional expression whose result appears when hovering the cell.
+  - `self: Object` The semantic element of the row.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+  - `rowIndex: int` The zero-based row index in the current page.
+  - `columnTargetObject: Object` The semantic element of the column being rendered.
+* `cellWidgetDescription`: containment reference to a `CellWidgetDescription` instance.
+
+`CellWidgetDescription` is the shared base description implemented by the following widgets.
+
+* `CellLabelWidgetDescription`: read-only cell that displays text and an optional `iconExpression`.
+* `CellTextfieldWidgetDescription`: inline text field that can execute operations (`body`) when the user commits a change.
+* `CellTextareaWidgetDescription`: multi-line editor that also exposes an operation `body` for custom persistence logic.
+* `CellSelectWidgetDescription`: drop-down editor that displays candidate elements and executes an operation `body` when the selection changes.
+
+The operation bodies reuse the shared operation language (`ChangeContext`, `SetValue`, `CreateInstance`, etc.).
+Editing a cell can trigger complex semantic updates beyond simple attribute assignment.
+
+
+=== Label cells
+
+* [.interpreted-expression]#iconExpression: InterpretedExpression# optional icon displayed next to the cell label.
+  - `self: Object` The semantic element of the row.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+  - `rowIndex: int` The zero-based row index in the current page.
+  - `columnTargetObject: Object` The semantic element of the column being rendered.
+
+=== Text field and text area cells
+
+`CellTextfieldWidgetDescription` and `CellTextareaWidgetDescription` each define the following property:
+
+* `body: List<Operation>` operations executed when the user commits a change.
+  - `self: Object` The semantic element of the edited row.
+  - `editingContext: IEditingContext`
+  - `cell: ICell` The edited cell.
+  - `row: Line` The row containing the cell.
+  - `column: Column` The column containing the cell.
+  - `newValue: Object` The submitted value.
+
+For both widgets, `newValue` contains the submitted text.
+
+=== Select cells
+
+To configure a select cell, add a `CellSelectWidgetDescription` as the `cellWidgetDescription` of a `CellDescription`.
+Configure the following properties:
+
+* [.interpreted-expression]#candidatesExpression: InterpretedExpression# expression returning the collection of available values.
+  - `self: Object` The semantic element of the row.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+  - `rowIndex: int` The zero-based row index in the current page.
+  - `columnTargetObject: Object` The semantic element of the column being rendered.
+* [.interpreted-expression]#candidateLabelExpression: InterpretedExpression# expression returning the label of each option, with the current candidate available as `candidate`.
+  - `self: Object` The semantic element of the row.
+  - `editingContext: IEditingContext`
+  - `cursor: Object`
+  - `direction: String`
+  - `size: int`
+  - `expandedIds: List<String>`
+  - `expandAll: boolean`
+  - `activeRowFilterIds: List<String>`
+  - `globalFilterData: String`
+  - `columnFilters: List<ColumnFilter>`
+  - `columnSort: List<ColumnSort>`
+  - `rowIndex: int` The zero-based row index in the current page.
+  - `columnTargetObject: Object` The semantic element of the column being rendered.
+  - `candidate: Object` The candidate whose label is being computed.
+* `body: List<Operation>` operations executed when the user selects a value.
+  - `self: Object` The semantic element of the edited row.
+  - `editingContext: IEditingContext`
+  - `cell: ICell` The edited cell.
+  - `row: Line` The row containing the cell.
+  - `column: Column` The column containing the cell.
+  - `newValue: Object` The submitted value.
+
+Set the parent `CellDescription.valueExpression` to return the currently selected candidate, rather than its label.
+The selected value and the candidates are converted to identifiers to determine which option is selected.
+The `newValue` variable contains the selected object resolved from its identifier, or the selected string if no object is found.
+It is `null` when the selection is cleared.
+
+For example, to edit the `visibility` of a Papaya type, configure:
+
+* `CellDescription.valueExpression`: `aql:papaya::Visibility.getEEnumLiteralByLiteral(self.visibility.toString())`.
+* `CellSelectWidgetDescription.candidatesExpression`: `aql:papaya::Visibility.eLiterals`.
+* `CellSelectWidgetDescription.candidateLabelExpression`: `aql:candidate.name`.
+* A `SetValue` operation in the `body`, with `featureName` set to `visibility` and `valueExpression` set to `aql:newValue.instance`.
+
+Here, the candidates are EMF enumeration literals.
+The operation uses `newValue.instance` to assign the corresponding enumeration value to the semantic feature.
+
+== Row actions and context menus
+Row-level actions are modeled with `RowContextMenuEntry` and attached to the `contextMenuEntries` reference of the row description.
+Each entry defines a `labelExpression`, an optional `iconURLExpression`, a `preconditionExpression`, and a `body` containing the operations to execute.
+
+* `name`: unique identifier of the entry.
+* [.interpreted-expression]#labelExpression: InterpretedExpression# text displayed in the menu.
+  - `self: Object` The semantic element of the selected row, when it can be resolved.
+  - `editingContext: IEditingContext`
+  - `table: Table` The current table representation.
+  - `selectedRow: Line` The selected graphical row.
+* [.interpreted-expression]#iconURLExpression: InterpretedExpression# optional icon path shown next to the label.
+  - `self: Object` The semantic element of the selected row, when it can be resolved.
+  - `editingContext: IEditingContext`
+  - `table: Table` The current table representation.
+  - `selectedRow: Line` The selected graphical row.
+* [.interpreted-expression]#preconditionExpression: InterpretedExpression# expression evaluated before rendering the entry, allowing you to hide actions on specific rows.
+  - `self: Object` The semantic element of the selected row, when it can be resolved.
+  - `editingContext: IEditingContext`
+  - `table: Table` The current table representation.
+  - `selectedRow: Line` The selected graphical row.
+* `body: List<Operation>` ordered list of operations executed when the entry is selected.
+  - `self: Object` The semantic element of the selected row, when it can be resolved.
+  - `editingContext: IEditingContext`
+  - `table: Table` The current table representation.
+  - `selectedRow: Line` The selected graphical row.
+
+These contexts do not inherit the rendering variables.
+Use `selectedRow` to access the graphical row here; `row` is available only in cell editing operations.
+
+== Styles
+
+Table styling is controlled through expressions on the `TableDescription` and its children.
+For example, `useStripedRowsExpression` alternates row backgrounds.
+
+== Row filters and pagination
+
+`RowFilterDescription` instances define the quick filters available above the table.
+
+* `id`: identifier used to store user preferences.
+* [.interpreted-expression]#labelExpression: InterpretedExpression# label displayed next to the filter control.
+  - `editingContext: IEditingContext` The current editing context.
+  - `descriptionId: String` The identifier of the converted table description.
+  - `representationId: String` The identifier of the table representation.
+* [.interpreted-expression]#initialStateExpression: InterpretedExpression# expression returning the initial enabled or disabled state.
+  - `editingContext: IEditingContext` The current editing context.
+  - `descriptionId: String` The identifier of the converted table description.
+  - `representationId: String` The identifier of the table representation.
+
+These expressions do not receive `self` or the rendering variables.
+
+Use multiple filter descriptions to expose facets such as status, owner, or type.
+Combine them with `ColumnDescription.filterWidgetExpression` for per-column filtering.

@@ -12,32 +12,20 @@ include::installation-guide:partial$nav.adoc[]
 --
 +
 
-* xref:user-manual:user-interface-overview.adoc[]
+* xref:how-tos-tutorials:index.adoc[]
 +
 --
-include::user-manual:partial$nav-ui.adoc[]
---
-+
-
-* xref:user-manual:hands-on/hands-on.adoc[]
-+
---
-include::user-manual:partial$nav-hands-on.adoc[]
+include::how-tos-tutorials:partial$nav-how-tos-tutorials.adoc[]
 --
 +
 
-* xref:user-manual:features/features.adoc[]
-** xref:user-manual:key-features.adoc[]
+* xref:features-capabilities:index.adoc[]
 
 +
 --
-include::user-manual:partial$nav-features.adoc[]
-include::studio-maker-guide:partial$nav-features.adoc[]
+include::features-capabilities:partial$features-capabilities-nav.adoc[]
 --
 +
-
-** xref:user-manual:features/scaling-limits.adoc[]
-** xref:user-manual:features/security.adoc[]
 
 * xref:developer-guide:index.adoc[]
 +

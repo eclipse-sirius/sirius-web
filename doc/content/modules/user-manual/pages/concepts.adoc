@@ -61,7 +61,7 @@ They configure:
 
 Representations can also include *conditional styles*, *visibility rules*, and *computed labels* based on model attributes.
 
-xref:user-manual:features/features.adoc[Explore features...]
+xref:features-capabilities:index.adoc[Explore features...]
 
 Examples of representations include:
 

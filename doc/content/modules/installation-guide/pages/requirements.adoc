@@ -34,7 +34,7 @@ a|* For a small number of projects, less or equal to 10, and about 10-30 users, 
 In scenarios where your system anticipates a large volume of concurrent requests, deploying {product} applications on a multi-core CPU machine becomes helpful.
 This strategy increases the concurrency of processing requests, leading to improved response times for your users.
 Adjusting memory allocation and leveraging multi-core capabilities contribute to optimizing the all system responsiveness.
-For more information, you can also see xref:user-manual:features/scaling-limits.adoc[Scaling {product}].
+For more information, you can also see xref:features-capabilities:scaling-limits.adoc[Scaling {product}].
 
 |*Operating system*
 a|{product} operates purely on Java and should function on any supported operating system, given that it meets the JDK / JRE requirements.

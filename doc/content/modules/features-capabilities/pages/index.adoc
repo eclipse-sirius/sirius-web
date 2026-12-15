@@ -1,0 +1,3 @@
+= Features and capabilities
+
+include::partial$features-capabilities-nav.adoc[]
