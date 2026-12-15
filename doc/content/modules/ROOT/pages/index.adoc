@@ -8,8 +8,6 @@ include::ROOT:introduction.adoc[leveloffset=+1]
 
 include::ROOT:get-started.adoc[leveloffset=+1]
 
-include::ROOT:user-interface-overview.adoc[leveloffset=+1]
-
 include::ROOT:features.adoc[leveloffset=+1]
 
 include::ROOT:integration.adoc[leveloffset=+1]
