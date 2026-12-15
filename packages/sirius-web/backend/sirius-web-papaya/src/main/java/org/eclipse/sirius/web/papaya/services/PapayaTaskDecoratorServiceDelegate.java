@@ -13,24 +13,23 @@
 package org.eclipse.sirius.web.papaya.services;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.eclipse.sirius.components.core.api.IEditingContext;
 import org.eclipse.sirius.components.papaya.Task;
 import org.eclipse.sirius.components.representations.VariableManager;
 import org.eclipse.sirius.components.trees.TreeItemDecorator;
 import org.eclipse.sirius.web.application.views.explorer.services.api.IExplorerDecoratorServiceDelegate;
-import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Service;
 
 /**
- * Shows Papaya task priorities in the Explorer.
+ * Shows completion and priority for Papaya tasks in the Explorer.
  *
  * @author pcdavid
  */
 @Service
-@Order(2)
-public class PapayaTaskPriorityDecoratorServiceDelegate implements IExplorerDecoratorServiceDelegate {
+public class PapayaTaskDecoratorServiceDelegate implements IExplorerDecoratorServiceDelegate {
+
+    private static final TreeItemDecorator COMPLETION_DECORATOR = new TreeItemDecorator(List.of("/icons/papaya/task-completed.svg"), "");
 
     @Override
     public boolean canHandle(IEditingContext editingContext, Object object, VariableManager variableManager) {
@@ -39,11 +38,15 @@ public class PapayaTaskPriorityDecoratorServiceDelegate implements IExplorerDeco
 
     @Override
     public List<TreeItemDecorator> getDecorators(IEditingContext editingContext, Object object, VariableManager variableManager) {
-        return Optional.ofNullable(object)
-                .filter(Task.class::isInstance)
-                .map(Task.class::cast)
-                .map(task -> new TreeItemDecorator(List.of("/icons/papaya/task-priority.svg"), task.getPriority().getLiteral()))
-                .map(List::of)
-                .orElse(List.of());
+        List<TreeItemDecorator> decorators = List.of();
+        if (object instanceof Task task) {
+            var priorityDecorator = new TreeItemDecorator(List.of("/icons/papaya/task-priority.svg"), task.getPriority().getLiteral());
+            if (task.isDone()) {
+                decorators = List.of(COMPLETION_DECORATOR, priorityDecorator);
+            } else {
+                decorators = List.of(priorityDecorator);
+            }
+        }
+        return decorators;
     }
 }

@@ -94,6 +94,7 @@ test.describe('table - local storage', () => {
   });
 
   test('when the page is reloaded, then the expand all and collapse all states are restored', async ({ page }) => {
+    test.slow(); //page is reload three times
     const table = new PlaywrightTable(page);
     const expandAllButton = table.tableLocator.getByTestId('table-expand-all-button');
     await expandAllButton.click();
