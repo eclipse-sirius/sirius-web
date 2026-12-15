@@ -1,0 +1,4 @@
+Method <org.eclipse.sirius.components.graphql.tests.AbstractGraphQLCodingRulesTests.dataFetcherShouldRespectNamingConventions()> is not annotated with @DisplayName in (AbstractGraphQLCodingRulesTests.java:59)
+Method <org.eclipse.sirius.components.graphql.tests.AbstractGraphQLCodingRulesTests.dataFetcherWithFieldCoordinatesShouldHaveDataFetcherAnnotation()> is not annotated with @DisplayName in (AbstractGraphQLCodingRulesTests.java:47)
+Method <org.eclipse.sirius.web.application.services.DetailsViewFormDescriptionAggregatorTests.testAggregatorWithMatchingPages()> is not annotated with @DisplayName in (DetailsViewFormDescriptionAggregatorTests.java:42)
+Method <org.eclipse.sirius.web.application.services.DetailsViewFormDescriptionAggregatorTests.testAggregatorWithNoMatchingPages()> is not annotated with @DisplayName in (DetailsViewFormDescriptionAggregatorTests.java:60)

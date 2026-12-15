@@ -33,7 +33,7 @@ public class AbstractValidatingAggregateRoot<AGGREGATE_ROOT_TYPE extends Abstrac
     private final Logger logger = LoggerFactory.getLogger(AbstractValidatingAggregateRoot.class);
 
     @Override
-    protected <EVENT_TYPE> EVENT_TYPE registerEvent(EVENT_TYPE event) {
+    public <EVENT_TYPE> EVENT_TYPE registerEvent(EVENT_TYPE event) {
         try (var factory = Validation.buildDefaultValidatorFactory()) {
             var violations = factory.getValidator().validate(event);
             if (!violations.isEmpty()) {

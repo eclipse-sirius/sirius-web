@@ -72,7 +72,7 @@ public class RepresentationContentUpdateService implements IRepresentationConten
         if (optionalRepresentationContent.isPresent()) {
             var representationContent = optionalRepresentationContent.get();
             representationContent.updateContent(cause, content);
-            representationContent.updateMigrationData(lastMigrationPerformed, migrationVersion);
+            representationContent.updateMigrationData(cause, lastMigrationPerformed, migrationVersion);
             this.representationContentRepository.save(representationContent);
 
             result = new Success<>(null);

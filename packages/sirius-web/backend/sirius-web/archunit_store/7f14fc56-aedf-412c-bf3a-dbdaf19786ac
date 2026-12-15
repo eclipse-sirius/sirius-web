@@ -1,0 +1,7 @@
+The class org.eclipse.sirius.web.infrastructure.elasticsearch.services.IndexInitializer declares @Transactional methods but is not in an application package
+The class org.eclipse.sirius.web.infrastructure.elasticsearch.services.IndexLifecycleManager declares @Transactional methods but is not in an application package
+The class org.eclipse.sirius.web.papaya.services.library.StandardLibraryInitializer declares @Transactional methods but is not in an application package
+The class org.eclipse.sirius.web.view.fork.listeners.ForkedStudioRepresentationMetadataUpdater declares @Transactional methods but is not in an application package
+The class org.eclipse.sirius.web.view.fork.listeners.ForkedStudioSemanticDataCreationService declares @Transactional methods but is not in an application package
+The class org.eclipse.sirius.web.view.fork.listeners.ForkedStudioSemanticDataUpdater declares @Transactional methods but is not in an application package
+The class org.eclipse.sirius.web.view.fork.services.ForkedStudioCreationService declares @Transactional methods but is not in an application package

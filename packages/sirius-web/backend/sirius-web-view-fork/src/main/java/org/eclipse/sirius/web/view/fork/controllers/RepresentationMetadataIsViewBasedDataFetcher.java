@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025 Obeo.
+ * Copyright (c) 2025, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -34,11 +34,11 @@ import reactor.core.publisher.Mono;
  * @author mcharfadi
  */
 @QueryDataFetcher(type = "RepresentationMetadata", field = "isViewBased")
-public class RepresentationMetadataIsVewBasedDataFetcher implements IDataFetcherWithFieldCoordinates<CompletableFuture<Boolean>> {
+public class RepresentationMetadataIsViewBasedDataFetcher implements IDataFetcherWithFieldCoordinates<CompletableFuture<Boolean>> {
 
     private final IEditingContextDispatcher editingContextDispatcher;
 
-    public RepresentationMetadataIsVewBasedDataFetcher(IEditingContextDispatcher editingContextDispatcher) {
+    public RepresentationMetadataIsViewBasedDataFetcher(IEditingContextDispatcher editingContextDispatcher) {
         this.editingContextDispatcher = Objects.requireNonNull(editingContextDispatcher);
     }
 

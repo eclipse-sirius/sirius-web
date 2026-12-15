@@ -20,6 +20,7 @@ import java.util.UUID;
 import org.eclipse.sirius.components.events.ICause;
 import org.eclipse.sirius.web.core.domain.AbstractValidatingAggregateRoot;
 import org.eclipse.sirius.web.domain.boundedcontexts.representationdata.events.RepresentationContentCreatedEvent;
+import org.eclipse.sirius.web.domain.boundedcontexts.representationdata.events.RepresentationContentMigrationDataUpdatedEvent;
 import org.eclipse.sirius.web.domain.boundedcontexts.representationdata.events.RepresentationContentUpdatedEvent;
 import org.eclipse.sirius.web.domain.boundedcontexts.semanticdata.SemanticData;
 import org.springframework.data.annotation.Id;
@@ -114,11 +115,15 @@ public class RepresentationContent extends AbstractValidatingAggregateRoot<Repre
         }
     }
 
-    public void updateMigrationData(String newLastMigrationPerformed, String newMigrationVersion) {
+    public void updateMigrationData(ICause cause, String newLastMigrationPerformed, String newMigrationVersion) {
         if (!Objects.equals(this.migrationVersion, newMigrationVersion) || !Objects.equals(this.lastMigrationPerformed, newLastMigrationPerformed)) {
             this.lastMigrationPerformed = Objects.requireNonNull(newLastMigrationPerformed);
             this.migrationVersion = Objects.requireNonNull(newMigrationVersion);
-            this.lastModifiedOn = Instant.now();
+
+            var now = Instant.now();
+            this.lastModifiedOn = now;
+
+            this.registerEvent(new RepresentationContentMigrationDataUpdatedEvent(UUID.randomUUID(), now, cause, this));
         }
     }
 

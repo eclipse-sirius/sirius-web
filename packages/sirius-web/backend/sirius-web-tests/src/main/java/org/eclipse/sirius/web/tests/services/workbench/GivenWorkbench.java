@@ -12,13 +12,14 @@
  *******************************************************************************/
 package org.eclipse.sirius.web.tests.services.workbench;
 
+import java.util.Objects;
+
 import org.eclipse.sirius.components.graphql.tests.EditingContextEventSubscriptionRunner;
 import org.eclipse.sirius.web.tests.graphql.DetailsEventSubscriptionRunner;
 import org.eclipse.sirius.web.tests.graphql.RelatedElementsEventSubscriptionRunner;
 import org.eclipse.sirius.web.tests.graphql.RelatedViewsEventSubscriptionRunner;
 import org.eclipse.sirius.web.tests.graphql.ValidationEventSubscriptionRunner;
 import org.eclipse.sirius.web.tests.services.explorer.ExplorerEventSubscriptionRunner;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 /**
@@ -29,23 +30,33 @@ import org.springframework.stereotype.Service;
 @Service
 public class GivenWorkbench {
 
-    @Autowired
-    private EditingContextEventSubscriptionRunner editingContextEventSubscriptionRunner;
+    private final EditingContextEventSubscriptionRunner editingContextEventSubscriptionRunner;
 
-    @Autowired
-    private ExplorerEventSubscriptionRunner explorerEventSubscriptionRunner;
+    private final ExplorerEventSubscriptionRunner explorerEventSubscriptionRunner;
 
-    @Autowired
-    private ValidationEventSubscriptionRunner validationEventSubscriptionRunner;
+    private final ValidationEventSubscriptionRunner validationEventSubscriptionRunner;
 
-    @Autowired
-    private DetailsEventSubscriptionRunner detailsEventSubscriptionRunner;
+    private final DetailsEventSubscriptionRunner detailsEventSubscriptionRunner;
 
-    @Autowired
-    private RelatedElementsEventSubscriptionRunner relatedElementsEventSubscriptionRunner;
+    private final RelatedElementsEventSubscriptionRunner relatedElementsEventSubscriptionRunner;
 
-    @Autowired
-    private RelatedViewsEventSubscriptionRunner relatedViewsEventSubscriptionRunner;
+    private final RelatedViewsEventSubscriptionRunner relatedViewsEventSubscriptionRunner;
+
+    public GivenWorkbench(
+            EditingContextEventSubscriptionRunner editingContextEventSubscriptionRunner,
+            ExplorerEventSubscriptionRunner explorerEventSubscriptionRunner,
+            ValidationEventSubscriptionRunner validationEventSubscriptionRunner,
+            DetailsEventSubscriptionRunner detailsEventSubscriptionRunner,
+            RelatedElementsEventSubscriptionRunner relatedElementsEventSubscriptionRunner,
+            RelatedViewsEventSubscriptionRunner relatedViewsEventSubscriptionRunner
+    ) {
+        this.editingContextEventSubscriptionRunner = Objects.requireNonNull(editingContextEventSubscriptionRunner);
+        this.explorerEventSubscriptionRunner = Objects.requireNonNull(explorerEventSubscriptionRunner);
+        this.validationEventSubscriptionRunner = Objects.requireNonNull(validationEventSubscriptionRunner);
+        this.detailsEventSubscriptionRunner = Objects.requireNonNull(detailsEventSubscriptionRunner);
+        this.relatedElementsEventSubscriptionRunner = Objects.requireNonNull(relatedElementsEventSubscriptionRunner);
+        this.relatedViewsEventSubscriptionRunner = Objects.requireNonNull(relatedViewsEventSubscriptionRunner);
+    }
 
     public Workbench.Builder onEditingContext(String editingContextId) {
         return new Workbench.Builder(editingContextId)

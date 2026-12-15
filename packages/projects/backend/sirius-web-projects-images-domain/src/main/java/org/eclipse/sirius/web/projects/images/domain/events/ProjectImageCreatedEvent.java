@@ -10,14 +10,24 @@
  * Contributors:
  *     Obeo - initial API and implementation
  *******************************************************************************/
-package org.eclipse.sirius.web.projects.images.domain.event;
+package org.eclipse.sirius.web.projects.images.domain.events;
 
-import org.eclipse.sirius.web.core.domain.events.IDomainEvent;
+import java.time.Instant;
+import java.util.UUID;
+
+import org.eclipse.sirius.components.events.ICause;
+import org.eclipse.sirius.web.projects.images.domain.ProjectImage;
+
+import jakarta.validation.constraints.NotNull;
 
 /**
- * Interface implemented by all the domain events of the project image bounded context.
+ * Event fired when project images are updated.
  *
  * @author sbegaudeau
  */
-public interface IProjectImageEvent extends IDomainEvent {
+public record ProjectImageCreatedEvent(
+        @NotNull UUID id,
+        @NotNull Instant createdOn,
+        @NotNull ICause causedBy,
+        @NotNull ProjectImage projectImage) implements IProjectImageEvent {
 }
