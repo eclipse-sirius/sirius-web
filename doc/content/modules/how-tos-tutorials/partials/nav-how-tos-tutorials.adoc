@@ -1,0 +1,14 @@
+// Reference all the files defined in the how-tos folder
+** How-Tos
+*** xref:how-tos-tutorials:how-tos/project-management.adoc[]
+*** xref:how-tos-tutorials:how-tos/model-management.adoc[]
+*** xref:how-tos-tutorials:how-tos/representation-operations.adoc[]
+*** xref:how-tos-tutorials:how-tos/user-interface-navigation.adoc[]
+*** xref:how-tos-tutorials:how-tos/explorer-view.adoc[]
+*** xref:how-tos-tutorials:how-tos/representations-view.adoc[]
+** Tutorials
+*** Studio makers
+**** xref:how-tos-tutorials:tutorials/studio-tutorial.adoc[]
+**** xref:how-tos-tutorials:tutorials/domain-tutorial.adoc[]
+**** xref:how-tos-tutorials:tutorials/view-description-tutorial.adoc[]
+**** xref:how-tos-tutorials:tutorials/aql-tutorial.adoc[]

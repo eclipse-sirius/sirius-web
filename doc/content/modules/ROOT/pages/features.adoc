@@ -4,13 +4,13 @@ Uncover the capabilities of {product} through an exploration of its features and
 
 [cols="2*^", %noheader, frame=none, grid=none]
 |===
-a|image::overview.svg[xref=user-manual:features/features.adoc]
+a|image::overview.svg[xref=features-capabilities:index.adoc]
 
 *{product} features*
 
 Explore the {product} features in details.
 
-xref:user-manual:features/features.adoc[Explore]
+xref:features-capabilities:index.adoc[Explore]
 
 a|image::settings_heart.svg[xref=user-manual:concepts.adoc]
 

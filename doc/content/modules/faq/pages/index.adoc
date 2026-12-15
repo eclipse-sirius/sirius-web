@@ -33,7 +33,7 @@ To understand the intent of {product}, see the xref:user-manual:overview.adoc[ov
 .*What are the key features of {product}?*
 [%collapsible%open]
 ====
-To discover the {product} features, see the xref:user-manual:key-features.adoc[Key features] section in the user manual.
+To discover the {product} features, see the xref:features-capabilities:key-features.adoc[Key features] section in the user manual.
 ====
 
 .*What is your licensing model for your {product}?*
@@ -54,7 +54,7 @@ For those requiring professional support, we recommend referring to the xref:use
 .*How do I create a new model?*
 [%collapsible%open]
 ====
-To create a new model, read the xref:user-manual:hands-on/how-tos/model-management.adoc#create-model[Create a new model] section in the user manual.
+To create a new model, read the xref:how-tos-tutorials:how-tos/model-management.adoc#create-model[Create a new model] section in the user manual.
 ====
 
 .*Will you have a beta version for customers to try? If yes, when will it be available?*
@@ -77,7 +77,7 @@ For those requiring professional support, we recommend referring to the xref:use
 [%collapsible%open]
 ====
 Join the xref:user-manual:help.adoc[{product} online community], and consider attending webinars and industry conferences.
-For hands-on learning, check out the xref:user-manual:hands-on/hands-on.adoc[{product} tutorials] and for more detailed guidance, refer to xref:user-manual:support.adoc[professional support options].
+For hands-on learning, check out the xref:how-tos-tutorials:index.adoc[{product} tutorials] and for more detailed guidance, refer to xref:user-manual:support.adoc[professional support options].
 ====
 
 == Features and capabilities
@@ -93,13 +93,13 @@ See xref:installation-guide:requirements.adoc[Prerequisites] for more details.
 [%collapsible%open]
 ====
 {product} doesn't include built-in version control, allowing users to integrate their preferred solutions.
-For more details, see xref:user-manual:features/versioning.adoc[Version control and change management].
+For more details, see xref:features-capabilities:features/versioning.adoc[Version control and change management].
 ====
 
 .*Is there a limit to the number of projects or models I can create in {product}?*
 [%collapsible%open]
 ====
-Yes, see the xref:user-manual:features/scaling-limits.adoc[scaling limits] page for more details.
+Yes, see the xref:features-capabilities:scaling-limits.adoc[scaling limits] page for more details.
 ====
 
 .*How do I import and export models in {product}?*
@@ -111,7 +111,7 @@ Read the xref:developer-guide:interoperability.adoc#import-export[Import and Exp
 .*What collaboration features are available in {product}?*
 [%collapsible%open]
 ====
-Read the xref:user-manual:features/collaboration.adoc[Collaborative modeling] page of the documentation.
+Read the xref:features-capabilities:features/collaboration.adoc[Collaborative modeling] page of the documentation.
 ====
 
 == Integration with other tools
@@ -125,7 +125,7 @@ To import or export models, read the xref:developer-guide:interoperability.adoc[
 .*How do I collaborate with others on models?*
 [%collapsible%open]
 ====
-Read the xref:user-manual:features/collaboration.adoc[Collaborative modeling] section to learn more about how to work together by using {product}.
+Read the xref:features-capabilities:features/collaboration.adoc[Collaborative modeling] section to learn more about how to work together by using {product}.
 ====
 
 
@@ -171,6 +171,6 @@ Refer to the xref:developer-guide:extend.adoc[] page or xref:user-manual:help.ad
 
 * xref:ROOT:index.adoc[{product} documentation]
 * xref:user-manual:help.adoc[Community forums and support channels]
-* xref:user-manual:hands-on/hands-on.adoc[Tutorials and training resources]
+* xref:how-tos-tutorials:index.adoc[Tutorials and training resources]
 * xref:user-manual:support.adoc[]
 * xref:installation-guide:how-tos/install.adoc[]

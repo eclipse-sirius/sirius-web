@@ -12,11 +12,11 @@ a|image::123.svg[xref=user-manual:overview.adoc]
 
 xref:user-manual:overview.adoc[Meet {product}]
 
-a|image::key-features.svg[xref=user-manual:key-features.adoc]
+a|image::key-features.svg[xref=features-capabilities:key-features.adoc]
 
 **Key features in {product}**
 
 Explore {product} key features and benefits.
 
-xref:user-manual:key-features.adoc[Discover more]
+xref:features-capabilities:key-features.adoc[Discover more]
 |===

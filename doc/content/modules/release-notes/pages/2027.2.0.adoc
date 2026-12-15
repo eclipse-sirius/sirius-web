@@ -25,7 +25,12 @@
 == Improvements
 
 - Add documentation on impact analysis configuration on View DSL.
+- Start improving the structure and organization of the documentation.
 
+* New `features-capabilities` module to group feature pages from `user-manual` and studio descriptions from `studio-maker-guide`.
+* New `how-tos-tutorials` module to group how-tos from `user-manual` and tutorials from `studio-maker-guide`.
+* `studio-maker-guide` deleted.
+* `user-interface-overview` section deleted.
 
 == Technical details
 
