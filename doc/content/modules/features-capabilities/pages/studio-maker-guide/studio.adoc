@@ -19,7 +19,7 @@ This page explains when to use each option, how to enable the in-browser studio 
 
 |Custom code (Java APIs)
 |You need full control over representations, operations, or integrations with existing backend code (or you are migrating from older Sirius Desktop assets by rewriting the viewpoints in code).
-|Create Spring beans that contribute `IRepresentationDescription` implementations or use the xref:developer-guide:features/view-builder.adoc[].
+|Create Spring beans that contribute `IRepresentationDescription` implementations or use the xref:integration-development:features/view-builder.adoc[].
 |===
 
 Most teams combine these approaches: for example, prototype in the browser, then stabilize the studio by packaging the domain/meta-model in code, rewriting viewpoints in Java, and extending the representations once the DSL matures.
@@ -55,7 +55,7 @@ To minimize data-loss risks while the feature is experimental:
 * To distribute the studio beyond the authoring environment:
 ** Package your server with Maven (`mvn clean package` on the backend aggregator). The resulting fat JAR or Docker image contains the domain/view models that exist on the server.
 ** If you maintain the meta-model in EMF code, register the `EPackage` during backend startup so it is available at runtime (see xref:studio-maker-guide/meta-modeling.adoc#_reusing_an_existing_ecore_meta_model[reusing an existing Ecore meta-model]).
-** Follow the deployment guidance in xref:developer-guide:extend.adoc[] or the packaging section of the training material (fat JAR vs. Docker).
+** Follow the deployment guidance in xref:integration-development:extend.adoc[] or the packaging section of the training material (fat JAR vs. Docker).
 
 == Current limitations (experimental status)
 

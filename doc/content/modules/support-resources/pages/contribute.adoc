@@ -50,7 +50,7 @@ Refer to the developer guide's Documentation section for insights into the docum
 {Product} leverages GitHub for code hosting, enabling straightforward retrieval and source-code builds.
 Clone the repository, make your modifications, align them with {product} requirements, and start a pull request.
 
-Follow the xref:developer-guide:index.adoc[developer guide] to gain insights into setting up your development environment and get started with contributing to the {product} codebase.
+Follow the xref:integration-development:index.adoc[developer guide] to gain insights into setting up your development environment and get started with contributing to the {product} codebase.
 
 Embark on your {product} contribution journey today.
 

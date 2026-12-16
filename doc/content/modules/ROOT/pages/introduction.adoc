@@ -4,13 +4,13 @@ Get to know the basics of {product}.
 
 [cols="2*^", %noheader, frame=none, grid=none]
 |===
-a|image::123.svg[xref=user-manual:overview.adoc]
+a|image::123.svg[xref=introduction:overview.adoc]
 
 **What's {product}?**
 
 {product}'s mission is to simplify the creation and deployment of custom graphical studios on the web.
 
-xref:user-manual:overview.adoc[Meet {product}]
+xref:introduction:overview.adoc[Meet {product}]
 
 a|image::key-features.svg[xref=features-capabilities:key-features.adoc]
 

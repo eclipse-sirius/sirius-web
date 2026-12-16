@@ -1,7 +1,7 @@
-* xref:user-manual:index.adoc[]
+* xref:introduction:index.adoc[]
 +
 --
-include::user-manual:partial$nav-intro.adoc[]
+include::introduction:partial$nav-intro.adoc[]
 --
 +
 
@@ -27,10 +27,10 @@ include::features-capabilities:partial$features-capabilities-nav.adoc[]
 --
 +
 
-* xref:developer-guide:index.adoc[]
+* xref:integration-development:index.adoc[]
 +
 --
-include::developer-guide:partial$nav.adoc[]
+include::integration-development:partial$nav.adoc[]
 --
 +
 
@@ -50,4 +50,4 @@ include::release-notes:partial$nav-updates.adoc[]
 
 * xref:faq:index.adoc[]
 
-* xref:product-legal:index.adoc[]
+* xref:legal-information:index.adoc[]

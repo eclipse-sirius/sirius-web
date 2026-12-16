@@ -37,6 +37,7 @@
   * table description expressions
   * impact analysis configuration on View DSL
   * extension capabilities for the explorer
+- The structure and organization of the documentation has been improved.
 
 
 == Technical details
