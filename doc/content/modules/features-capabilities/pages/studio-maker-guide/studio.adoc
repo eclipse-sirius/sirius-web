@@ -54,7 +54,7 @@ To minimize data-loss risks while the feature is experimental:
 * Instance projects must be created separately from the studio project. End users open those instance projects, create models from your domain, and use the representations defined in your view.
 * To distribute the studio beyond the authoring environment:
 ** Package your server with Maven (`mvn clean package` on the backend aggregator). The resulting fat JAR or Docker image contains the domain/view models that exist on the server.
-** If you maintain the meta-model in EMF code, register the `EPackage` during backend startup so it is available at runtime (see xref:studio-maker-guide/meta-modeling.adoc#_reusing_an_existing_ecore_meta_model[reusing an existing Ecore meta-model]).
+** If you maintain the meta-model in EMF code, register the `EPackage` during backend startup so it is available at runtime (see xref:studio-maker-guide/meta-modeling.adoc#_importing_existing_ecore_models[importing an existing Ecore meta-model]).
 ** Follow the deployment guidance in xref:integration-development:extend.adoc[] or the packaging section of the training material (fat JAR vs. Docker).
 
 == Current limitations (experimental status)

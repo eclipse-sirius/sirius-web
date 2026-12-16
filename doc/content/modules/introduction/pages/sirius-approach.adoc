@@ -78,7 +78,7 @@ At runtime, {product} continuously interprets the specification provided by the 
 * *Representations* expose the data through the view based representation descriptions so users can browse, edit, and analyze it.
 
 This flow is identical to the semantic/view separation documented in Sirius Desktop, but it takes advantage of web technologies so changes can be applied instantly without rebuilding the application.
-Refer to the xref:introduction:concepts.adoc#_domain[Domain], xref:introduction:concepts.adoc#_view[View], xref:introduction:concepts.adoc#_data[Data], and xref:introduction:concepts.adoc#_representation[Representation] sections for detailed examples.
+Refer to the xref:introduction:concepts.adoc#_domain[Domain], xref:features-capabilities:studio-maker-guide/view-description.adoc#[View], xref:introduction:concepts.adoc#_data[Data], and xref:introduction:concepts.adoc#_representation[Representation] sections for detailed examples.
 
 === How Specifications Drive the Runtime
 

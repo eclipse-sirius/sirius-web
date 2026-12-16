@@ -12,7 +12,7 @@ By supporting open standards and offering extensibility at multiple levels, {pro
 [TIP]
 ====
 Not sure whether you should rely on the low-code editor or the programmatic APIs?
-See the xref:introduction:sirius-approach.adoc#_specifier_profiles[Specifier profiles] section to understand the two main specifier personas (UI-only vs. programmatic) and choose the approach that matches your team.
+See the xref:introduction:sirius-approach.adoc#_studio_makers_vs_developers[Specifier profiles] section to understand the two main specifier personas (UI-only vs. programmatic) and choose the approach that matches your team.
 ====
 
 [NOTE]
