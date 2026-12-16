@@ -15,6 +15,7 @@
 
 - New diagram descriptions in studios now include their required default style.
 - Fix an issue where creation handles were not aligned with their node or edge owner when an Arrange All action was triggered.
+- When you confirm a deletion in the explorer, notifications now show any messages returned by the application.
 
 
 == New features

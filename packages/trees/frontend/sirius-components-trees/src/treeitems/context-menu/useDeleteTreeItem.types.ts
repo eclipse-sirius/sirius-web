@@ -11,18 +11,10 @@
  *     Obeo - initial API and implementation
  *******************************************************************************/
 import { GQLErrorPayload, GQLSuccessPayload } from '@eclipse-sirius/sirius-components-core';
-import { GQLTreeItem } from '@eclipse-sirius/sirius-components-trees';
 
-export interface DeleteMenuItemProps {
-  editingContextId: string;
-  treeId: string;
-  item: GQLTreeItem;
-  readOnly: boolean;
-  onClick: () => void;
-}
-
-export interface UseDeleteValue {
-  handleDelete: (editingContextId: string, treeId: string, item: GQLTreeItem) => void;
+export interface UseDeleteTreeItemValue {
+  deleteTreeItem: (editingContextId: string, treeId: string, treeItemId: string, onConfirm: () => void) => void;
+  loading: boolean;
 }
 
 export interface GQLDeleteTreeItemData {

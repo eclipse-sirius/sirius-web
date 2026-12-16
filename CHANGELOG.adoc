@@ -33,6 +33,7 @@
 
 - https://github.com/eclipse-sirius/sirius-web/issues/7240[#7240] [diagram] Automatically create the required diagram style when creating a diagram description in a studio.
 - https://github.com/eclipse-sirius/sirius-web/issues/7187[#7187] [diagram] Fix an issue where creation handles were not aligned with their node or edge owner when an Arrange All action was triggered.
+- https://github.com/eclipse-sirius/sirius-web/issues/7257[#7257] [tree] Display feedback messages returned by the backend after confirming a deletion in the explorer.
 
 
 === New Features

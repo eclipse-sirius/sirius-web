@@ -11,14 +11,13 @@
  *     Obeo - initial API and implementation
  *******************************************************************************/
 import { gql, useMutation } from '@apollo/client';
-import { useDeletionConfirmationDialog, useReporting } from '@eclipse-sirius/sirius-components-core';
-import { GQLTreeItem } from '@eclipse-sirius/sirius-components-trees';
+import { useDeletionConfirmationDialog, useMultiToast } from '@eclipse-sirius/sirius-components-core';
 import {
   GQLDeleteTreeItemData,
   GQLDeleteTreeItemInput,
   GQLDeleteTreeItemVariables,
-  UseDeleteValue,
-} from './useDelete.types';
+  UseDeleteTreeItemValue,
+} from './useDeleteTreeItem.types';
 
 const deleteTreeItemMutation = gql`
   mutation deleteTreeItem($input: DeleteTreeItemInput!) {
@@ -40,28 +39,41 @@ const deleteTreeItemMutation = gql`
   }
 `;
 
-export const useDelete = (): UseDeleteValue => {
-  const [deleteTreeItem, result] = useMutation<GQLDeleteTreeItemData, GQLDeleteTreeItemVariables>(
-    deleteTreeItemMutation
-  );
-  useReporting(result, (payload) => payload.deleteTreeItem);
-
+export const useDeleteTreeItem = (): UseDeleteTreeItemValue => {
   const { showDeletionConfirmation } = useDeletionConfirmationDialog();
-  const handleDelete = (editingContextId: string, treeId: string, item: GQLTreeItem) => {
-    if (item.deletable) {
+  const { addMessages, addErrorMessage } = useMultiToast();
+  // The menu can unmount before confirmation, so report directly from the mutation callbacks.
+  const [rawDeleteTreeItem, { loading }] = useMutation<GQLDeleteTreeItemData, GQLDeleteTreeItemVariables>(
+    deleteTreeItemMutation,
+    {
+      onCompleted: ({ deleteTreeItem }) => {
+        if (deleteTreeItem.messages) {
+          addMessages(deleteTreeItem.messages);
+        }
+      },
+      onError: (error) => {
+        addErrorMessage(error.message);
+      },
+    }
+  );
+
+  const deleteTreeItem = (
+    editingContextId: string,
+    treeId: string,
+    treeItemId: string,
+    onConfirm: () => void
+  ): void => {
+    showDeletionConfirmation(() => {
       const input: GQLDeleteTreeItemInput = {
         id: crypto.randomUUID(),
         editingContextId,
         representationId: treeId,
-        treeItemId: item.id,
+        treeItemId,
       };
-      showDeletionConfirmation(() => {
-        deleteTreeItem({ variables: { input } });
-      });
-    }
+      rawDeleteTreeItem({ variables: { input } });
+      onConfirm();
+    });
   };
 
-  return {
-    handleDelete,
-  };
+  return { deleteTreeItem, loading };
 };

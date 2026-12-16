@@ -10,79 +10,27 @@
  * Contributors:
  *     Obeo - initial API and implementation
  *******************************************************************************/
-import { gql, useMutation } from '@apollo/client';
-import { useDeletionConfirmationDialog, useMultiToast } from '@eclipse-sirius/sirius-components-core';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import MenuItem from '@mui/material/MenuItem';
-import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  DeleteMenuItemProps,
-  GQLDeleteTreeItemData,
-  GQLDeleteTreeItemInput,
-  GQLDeleteTreeItemPayload,
-  GQLDeleteTreeItemVariables,
-  GQLErrorPayload,
-} from './DeleteMenuItem.types';
-
-const deleteTreeItemMutation = gql`
-  mutation deleteTreeItem($input: DeleteTreeItemInput!) {
-    deleteTreeItem(input: $input) {
-      __typename
-      ... on ErrorPayload {
-        messages {
-          body
-          level
-        }
-      }
-    }
-  }
-`;
-
-const isErrorPayload = (payload: GQLDeleteTreeItemPayload): payload is GQLErrorPayload =>
-  payload.__typename === 'ErrorPayload';
+import { DeleteMenuItemProps } from './DeleteMenuItem.types';
+import { useDeleteTreeItem } from './useDeleteTreeItem';
 
 export const DeleteMenuItem = ({ editingContextId, treeId, item, readOnly, onClick }: DeleteMenuItemProps) => {
-  const [deleteTreeItem, { data, error }] = useMutation<GQLDeleteTreeItemData, GQLDeleteTreeItemVariables>(
-    deleteTreeItemMutation
-  );
-  const { showDeletionConfirmation } = useDeletionConfirmationDialog();
-
+  const { deleteTreeItem, loading } = useDeleteTreeItem();
   const { t } = useTranslation('sirius-components-trees', { keyPrefix: 'deleteMenuItem' });
 
-  const handleDelete = () => {
-    const input: GQLDeleteTreeItemInput = {
-      id: crypto.randomUUID(),
-      editingContextId,
-      representationId: treeId,
-      treeItemId: item.id,
-    };
-    showDeletionConfirmation(() => {
-      deleteTreeItem({ variables: { input } });
-      onClick();
-    });
+  const handleDelete = (): void => {
+    deleteTreeItem(editingContextId, treeId, item.id, onClick);
   };
-
-  const { addErrorMessage, addMessages } = useMultiToast();
-  useEffect(() => {
-    if (error) {
-      addErrorMessage('An error has occurred while executing this action, please contact the server administrator');
-    }
-    if (data) {
-      const { deleteTreeItem } = data;
-      if (isErrorPayload(deleteTreeItem)) {
-        addMessages(deleteTreeItem.messages);
-      }
-    }
-  }, [error, data]);
 
   if (!item.deletable) {
     return null;
   }
   return (
-    <MenuItem key="delete-tree-item" onClick={handleDelete} data-testid="delete" disabled={readOnly}>
+    <MenuItem key="delete-tree-item" onClick={handleDelete} data-testid="delete" disabled={readOnly || loading}>
       <ListItemIcon>
         <DeleteIcon fontSize="small" />
       </ListItemIcon>

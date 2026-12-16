@@ -224,10 +224,12 @@ To delete an element, follow these steps:
 
 . Open the {explorer-menu} next to the element.
 . Click `Delete`.
+. If a confirmation dialog appears, confirm the deletion.
 
 image::hands-on-delete-element-from-explorer.png[Delete element from explorer]
 
-After the operation, notifications display any feedback messages provided by the application, including when deletion is confirmed after an impact analysis.
+After the operation, notifications display any feedback messages provided by the application.
+This also applies when you confirm the deletion in the standard dialog or after reviewing an impact analysis.
 These messages can explain the result, for example when application-specific rules preserve the selected element instead of removing it.
 
 === From a representation

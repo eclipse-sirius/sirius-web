@@ -29,6 +29,8 @@ export {
   isFetchTreeItemContextMenuEntry,
   isSingleClickTreeItemContextMenuEntry,
 } from './treeitems/context-menu/useInvokeContextMenuEntry';
+export { useDeleteTreeItem } from './treeitems/context-menu/useDeleteTreeItem';
+export type { UseDeleteTreeItemValue } from './treeitems/context-menu/useDeleteTreeItem.types';
 export * from './treeitems/filterTreeItem';
 export { TreePaletteContext } from './treeitems/palette/contexts/TreePaletteContext';
 export type { TreePaletteContextValue } from './treeitems/palette/contexts/TreePaletteContext.types';

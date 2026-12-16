@@ -15,30 +15,30 @@ import {
   HighlightedLabel,
   PaletteToolContributionComponentProps,
 } from '@eclipse-sirius/sirius-components-palette';
-import { TreePaletteContext, TreePaletteContextValue } from '@eclipse-sirius/sirius-components-trees';
+import {
+  TreePaletteContext,
+  TreePaletteContextValue,
+  useDeleteTreeItem,
+} from '@eclipse-sirius/sirius-components-trees';
 import DeleteIcon from '@mui/icons-material/Delete';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import MenuItem from '@mui/material/MenuItem';
 import { useContext } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useDelete } from './useDelete';
 
 export const DeleteToolContribution = ({ onInvoked, searchedValue }: PaletteToolContributionComponentProps) => {
-  const { handleDelete } = useDelete();
+  const { deleteTreeItem, loading } = useDeleteTreeItem();
   const { editingContextId, item, treeId, readOnly } = useContext<TreePaletteContextValue>(TreePaletteContext);
 
   const { t } = useTranslation('sirius-components-trees', { keyPrefix: 'deleteMenuItem' });
-
-  const deleteTreeItem = () => handleDelete(editingContextId, treeId, item);
 
   if (!item.deletable) {
     return null;
   }
 
   const handleClick = () => {
-    onInvoked();
-    deleteTreeItem();
+    deleteTreeItem(editingContextId, treeId, item.id, onInvoked);
   };
 
   const matchResult = searchedValue ? fuzzyMatch(t('delete'), searchedValue) : null;
@@ -47,7 +47,7 @@ export const DeleteToolContribution = ({ onInvoked, searchedValue }: PaletteTool
   }
 
   return (
-    <MenuItem key="delete-tree-item" onClick={handleClick} data-testid="delete" disabled={readOnly}>
+    <MenuItem key="delete-tree-item" onClick={handleClick} data-testid="delete" disabled={readOnly || loading}>
       <ListItemIcon>
         <DeleteIcon fontSize="small" />
       </ListItemIcon>

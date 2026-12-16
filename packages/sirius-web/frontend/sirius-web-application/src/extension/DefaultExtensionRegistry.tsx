@@ -456,21 +456,6 @@ defaultExtensionRegistry.putData<PaletteToolOverriddenContributionProps[]>(palet
   data: treePaletteOverriddenContributions,
 });
 
-defaultExtensionRegistry.putData<PaletteToolContributionProps[]>(paletteToolExtensionPoint, {
-  identifier: `siriusweb_${paletteToolExtensionPoint.identifier}`,
-  data: [
-    {
-      id: 'direct-edit',
-      canHandle: (representationDescriptionId: string) => representationDescriptionId === TREE_REPRESENTATION_KIND,
-      component: DirectEditToolContribution,
-    },
-    {
-      id: 'semantic-delete',
-      canHandle: (representationDescriptionId: string) => representationDescriptionId === TREE_REPRESENTATION_KIND,
-      component: DeleteToolContribution,
-    },
-  ],
-});
 /*******************************************************************************
  *
  * Explorer palette contributions

@@ -5,9 +5,11 @@ You can customize many aspects of the UI by contributing components to its exten
 
 == Palette tool extension point
 
-Contribute custom tools to the diagram palette by registering React components that accept `PaletteToolComponentProps`.
-Tool components are responsible for deciding whether they should render (for example, only on specific diagram types) and can execute GraphQL queries/mutations.
-Retrieve the `editingContextId` and `representationId` through the router params:
+=== Diagram palette
+
+Contribute custom tools to the diagram palette by registering React components that accept `PaletteToolContributionComponentProps`.
+Tool components decide when to render (for example, only for specific diagram types) and can execute GraphQL queries and mutations.
+For diagram tools, retrieve the `editingContextId` and `representationId` from the router params:
 
 [source,typescript]
 ----
@@ -19,16 +21,43 @@ Register the tool with the `paletteToolExtensionPoint`:
 [source,typescript]
 ----
 const papayaExtensionRegistry = new ExtensionRegistry();
-papayaExtensionRegistry.addComponent(paletteToolExtensionPoint, {
+papayaExtensionRegistry.putData<PaletteToolContributionProps[]>(paletteToolExtensionPoint, {
   identifier: 'papaya_customtool',
-  Component: PapayaOperationActivityLabelDetailToolContribution,
+  data: [
+    {
+      id: 'PapayaComponentDiagramToolContribution',
+      canHandle: (representationKind) => representationKind === DIAGRAM_REPRESENTATION_KIND,
+      component: PapayaComponentDiagramToolContribution,
+    },
+  ],
 });
 ----
 
-If the tool needs the click coordinates (for example to create nodes precisely), implement an `IDiagramInputReferencePositionProvider`.
-The default implementation (`GenericDiagramToolReferencePositionProvider`) reads the palette coordinates from `DiagramPaletteToolContributionComponentProps`.
+If the tool needs click coordinates (for example, to position new nodes), implement `IDiagramInputReferencePositionProvider` for custom inputs.
+The default implementation, `GenericDiagramToolReferencePositionProvider`, reads coordinates from supported diagram inputs.
+
+=== Explorer palette
+
+To add a tool to the _Explorer_ palette, prefer implementing xref:tree/tree-services.adoc#_palette[`ITreeItemPaletteCustomizer`] on the backend.
+If the tool needs frontend behavior, such as opening a dialog, you may need to register a React component through `paletteToolExtensionPoint`.
+
+[source,typescript]
+----
+extensionRegistry.putData<PaletteToolContributionProps[]>(paletteToolExtensionPoint, {
+  identifier: 'myApp_treeTools',
+  data: [
+    {
+      id: 'open-dialog',
+      canHandle: (representationKind) => representationKind === TREE_REPRESENTATION_KIND,
+      component: OpenDialogToolContribution,
+    },
+  ],
+});
+----
 
 == Tree item context menu extension point
+
+In the _Explorer_, this extension point applies only when `sirius.web.tree.new-palette.enabled=false`.
 
 Add custom entries to the tree explorer’s context menu with components that accept `TreeItemContextMenuComponentProps`.
 Components should generally return a `MenuItem` (or similar), and must return `null` when they do not apply to the given tree/tree item.
@@ -61,7 +90,7 @@ export const DocumentTreeItemContextMenuContribution = forwardRef(
           <ListItemText primary="Download" />
         </MenuItem>
       </Fragment>
-    );
+    )
   }
 );
 ----
