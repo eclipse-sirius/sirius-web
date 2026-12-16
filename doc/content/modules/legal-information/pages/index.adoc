@@ -1,0 +1,9 @@
+=  Legal Information
+
+== License
+{product} is made available under the EPL v2 license.
+
+[,txt]
+----
+include::legal-information:example$eplv2-license.txt[]
+----

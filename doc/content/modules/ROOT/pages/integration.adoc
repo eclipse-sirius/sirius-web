@@ -4,13 +4,13 @@ Explore integration possibilities and access APIs for seamless interaction with 
 
 [cols="2*^", %noheader, frame=none, grid=none]
 |===
-a|image::hub.svg[xref=user-manual:overview.adoc]
+a|image::hub.svg[xref=introduction:overview.adoc]
 
 **How does {product} integrate with other tools?**
 
 Integration between {product} and the modeling ecosystem.
 
-xref:developer-guide:interoperability.adoc[Integrate with {product}]
+xref:integration-development:interoperability.adoc[Integrate with {product}]
 
 a|image::tap_app.svg[xref=features-capabilities:key-features.adoc]
 
@@ -18,6 +18,6 @@ a|image::tap_app.svg[xref=features-capabilities:key-features.adoc]
 
 Standard APIs support for seamless connections.
 
-xref:developer-guide:api.adoc[Delve into]
+xref:integration-development:api.adoc[Delve into]
 
 |===

@@ -27,7 +27,7 @@ The toolbar provides quick access to a set of actions, organized into four group
 
 image::editor-toolbar.png[{workbench} Toolbar]
 
-include::user-manual:partial$homepage-action.adoc[leveloffset=+3]
+include::partial$homepage-action.adoc[leveloffset=+3]
 
 [#project-actions]
 ==== Project actions
@@ -55,7 +55,7 @@ For example, you can search for an element by name, even if it is hidden in the 
 
 The omnibox will continue to evolve, with more commands and functionalities planned for future versions to streamline interactions with representations. Studios can contribute their own commands, so the list grows alongside your project’s capabilities.
 
-include::user-manual:partial$help-action.adoc[leveloffset=+3]
+include::partial$help-action.adoc[leveloffset=+3]
 
 === Left panel
 

@@ -8,7 +8,7 @@ If you have a question not addressed here, xref:ROOT:help.adoc[contact us].
 .*What's {product}?*
 [%collapsible%open]
 ====
-To understand the intent of {product}, see the xref:user-manual:overview.adoc[overview] section in the user manual.
+To understand the intent of {product}, see the xref:introduction:overview.adoc[overview] section in the user manual.
 ====
 
 .*Why is the project named {product}?*
@@ -27,7 +27,7 @@ The name reflects its foundation in {sirius}, while emphasizing its transition t
 .*What's the difference between {product} and other meta-modeling tools?*
 [%collapsible%open]
 ====
-To understand the intent of {product}, see the xref:user-manual:overview.adoc[overview] section in the user manual.
+To understand the intent of {product}, see the xref:introduction:overview.adoc[overview] section in the user manual.
 ====
 
 .*What are the key features of {product}?*
@@ -39,7 +39,7 @@ To discover the {product} features, see the xref:features-capabilities:key-featu
 .*What is your licensing model for your {product}?*
 [%collapsible%open]
 ====
-{product} is a free and open source product xref:product-legal:index.adoc[licensed under the Eclipse Public License v2].
+{product} is a free and open source product xref:legal-information:index.adoc[licensed under the Eclipse Public License v2].
 ====
 
 .*To what extent will your tool support collaborative modeling with configuration management?*
@@ -105,7 +105,7 @@ Yes, see the xref:features-capabilities:scaling-limits.adoc[scaling limits] page
 .*How do I import and export models in {product}?*
 [%collapsible%open]
 ====
-Read the xref:developer-guide:interoperability.adoc#import-export[Import and Export] section of the documentation.
+Read the xref:integration-development:interoperability.adoc#import-export[Import and Export] section of the documentation.
 ====
 
 .*What collaboration features are available in {product}?*
@@ -119,7 +119,7 @@ Read the xref:features-capabilities:features/collaboration.adoc[Collaborative mo
 .*How do I import and export models?*
 [%collapsible%open]
 ====
-To import or export models, read the xref:developer-guide:interoperability.adoc[Interoperability] section in the user manual.
+To import or export models, read the xref:integration-development:interoperability.adoc[Interoperability] section in the user manual.
 ====
 
 .*How do I collaborate with others on models?*
@@ -155,7 +155,7 @@ For users seeking professional help or customization services, feel free to xref
 [%collapsible%open]
 ====
 You can extend {product} with custom add-ons or extensions by using its modular architecture.
-Refer to the developer documentation for guidelines on xref:developer-guide:extend.adoc[creating and integrating new modules].
+Refer to the developer documentation for guidelines on xref:integration-development:extend.adoc[creating and integrating new modules].
 For further help, consult the xref:support-resources:forum.adoc[community forum] or consider the xref:support-resources:support.adoc[professional support] options.
 ====
 
@@ -164,7 +164,7 @@ For further help, consult the xref:support-resources:forum.adoc[community forum]
 [%collapsible%open]
 ====
 Yes, {product} can integrate with model-to-text solutions such as https://www.m2doc.org/[M2Doc].
-Refer to the xref:developer-guide:extend.adoc[] page or xref:support-resources:index.adoc[contact us] for help.
+Refer to the xref:integration-development:extend.adoc[] page or xref:support-resources:index.adoc[contact us] for help.
 ====
 
 == Additional resources

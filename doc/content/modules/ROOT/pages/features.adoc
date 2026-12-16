@@ -12,12 +12,12 @@ Explore the {product} features in details.
 
 xref:features-capabilities:index.adoc[Explore]
 
-a|image::settings_heart.svg[xref=user-manual:concepts.adoc]
+a|image::settings_heart.svg[xref=introduction:concepts.adoc]
 
 *Key Concepts*
 
 Addressing pivotal inquiries and offering a comprehensive understanding of the platform's fundamentals
 
-xref:user-manual:concepts.adoc[Learn essentials]
+xref:introduction:concepts.adoc[Learn essentials]
 
 |===
