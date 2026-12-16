@@ -1,3 +1,5 @@
-= Studio maker guide
+= Release notes and updates
 
-This studio maker guide provides ...
+Stay informed about the latest enhancements, bug fixes, and updates with the comprehensive release notes.
+
+include::partial$nav-updates.adoc[]

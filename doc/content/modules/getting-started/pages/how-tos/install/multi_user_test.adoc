@@ -9,11 +9,11 @@ The require to have HTTPS configured on the {product} server.
 
 == Prepare single user deployment
 
-This procedure is an extension of the basic installation procedure xref:installation-guide:how-tos/install/local_test.adoc[single user]
+This procedure is an extension of the basic installation procedure xref:getting-started:how-tos/install/local_test.adoc[single user]
 
 == Prepare certificates
 
-Detailed instructions to generate SSL certificates are explained xref:installation-guide:how-tos/https.adoc[here]
+Detailed instructions to generate SSL certificates are explained xref:getting-started:how-tos/https.adoc[here]
 
 == Share the {product} server access
 

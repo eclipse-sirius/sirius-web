@@ -49,9 +49,11 @@
 
 * New `features-capabilities` module to group feature pages from `user-manual` and studio descriptions from `studio-maker-guide`.
 * New `how-tos-tutorials` module to group how-tos from `user-manual` and tutorials from `studio-maker-guide`.
+* New `support-resources` module to group resources, support and contact pages from `user-manual`.
+* Move release notes pages from `user-manual` to `release-notes`.
+* Renamed `installation-guide` module to `getting-started`.
 * `studio-maker-guide` module deleted.
 * `user-interface-overview` section deleted.
-
 
 
 

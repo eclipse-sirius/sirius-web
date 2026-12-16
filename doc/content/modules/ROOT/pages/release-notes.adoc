@@ -12,11 +12,11 @@ Stay informed about the newest features, enhancements, and bug fixes.
 
 xref:release-notes:index.adoc[Last updates]
 
-a|image::cycle.svg[xref=user-manual:cycle.adoc]
+a|image::cycle.svg[xref=release-notes:cycle.adoc]
 
 **How often does the product receive updates?**
 
 Understand the {product}'s release cycle.
 
-xref:user-manual:cycle.adoc[Learn more]
+xref:release-notes:cycle.adoc[Learn more]
 |===

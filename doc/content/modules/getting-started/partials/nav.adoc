@@ -1,0 +1,14 @@
+// Optional; Reserved
+//
+// A navigation file contains one or more AsciiDoc lists.
+// Each navigation file must be declared in the component descriptor if you want it to be displayed in the component’s navigation menu.
+* xref:getting-started:prerequisites.adoc[]
+* xref:getting-started:anti-virus.adoc[]
+* xref:getting-started:how-tos/install.adoc[]
+** xref:getting-started:how-tos/install/local_test.adoc[Basic Local Test Setup]
+** xref:getting-started:how-tos/install/multi_user_test.adoc[Multi-User Local Test Setup]
+** xref:getting-started:how-tos/install/production_deploy.adoc[Production-Grade Deployment]
+** xref:getting-started:how-tos/install/ecosystem_only.adoc[Ecosystem-Only Deployment]
+** xref:getting-started:how-tos/https.adoc[Enabling HTTPS]
+* xref:getting-started:migration-process.adoc[]
+* xref:getting-started:troubleshooting.adoc[]
