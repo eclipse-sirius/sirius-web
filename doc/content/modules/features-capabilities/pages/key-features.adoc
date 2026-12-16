@@ -65,11 +65,11 @@ a|✅
 |xref:features/collaboration.adoc[Concurrent authoring]
 a|✅
 
-|xref:developer-guide:interoperability.adoc[Download / Upload JSON]
+|xref:integration-development:interoperability.adoc[Download / Upload JSON]
 a|✅
 
 
-|xref:developer-guide:api.adoc[API]
+|xref:integration-development:api.adoc[API]
 a|✅
 |===
 

@@ -49,9 +49,12 @@
 * New `features-capabilities` module to group feature pages from `user-manual` and studio descriptions from `studio-maker-guide`.
 * New `how-tos-tutorials` module to group how-tos from `user-manual` and tutorials from `studio-maker-guide`.
 * New `support-resources` module to group resources, support and contact pages from `user-manual`.
+* New `introduction` module to group introduction pages from `user-manual`.
 * Move release notes pages from `user-manual` to `release-notes`.
 * Renamed `installation-guide` module to `getting-started`.
-* `studio-maker-guide` module deleted.
+* renamed `developer-guide` module to `integration-development`.
+* Renamed `product-legal` module to `legal-information`.
+* `studio-maker-guide` and `user-manual` modules deleted.
 * `user-interface-overview` section deleted.
 - https://github.com/eclipse-sirius/sirius-web/issues/7254[#7254] [test] Add new architectural tests to detect some additional errors
 

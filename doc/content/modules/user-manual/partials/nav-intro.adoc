@@ -1,4 +1,0 @@
-* xref:user-manual:overview.adoc[]
-* xref:user-manual:guided-path.adoc[]
-* xref:user-manual:sirius-approach.adoc[]
-* xref:user-manual:concepts.adoc[]

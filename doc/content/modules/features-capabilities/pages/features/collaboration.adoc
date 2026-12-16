@@ -4,7 +4,7 @@ Various solutions exist for collaborating with {product}.
 Explore different collaboration methods to enhance your teamwork and communication within {product}.
 
 * *Share Projects, Models, Diagrams*: Collaborating in {product} is a breeze with the ability to xref:how-tos-tutorials:how-tos/project-management.adoc#share-project[share projects], models, and xref:how-tos-tutorials:how-tos/representation-operations.adoc#share-representation[diagrams]. Sharing projects and models is as simple as providing a link, similar to the process of sharing diagrams.
-* xref:developer-guide:interoperability.adoc[*Exchange* Projects or Models].
+* xref:integration-development:interoperability.adoc[*Exchange* Projects or Models].
 
 == Sharing links and permissions
 
@@ -24,7 +24,7 @@ Coordinate over voice/video or a chat tool and stay mindful of the shared model:
 
 == Exchanging data with other tools
 
-If teammates do not have access to your environment, export a project archive and share it via your preferred channel. The recipient can upload the archive to their own workspace and continue modeling. See xref:developer-guide:interoperability.adoc[] for workflows that bridge {product} with other systems.
+If teammates do not have access to your environment, export a project archive and share it via your preferred channel. The recipient can upload the archive to their own workspace and continue modeling. See xref:integration-development:interoperability.adoc[] for workflows that bridge {product} with other systems.
 
 == Version control recommendations
 

@@ -29,9 +29,9 @@ Derivative product can use that place to add extra information or actions.
 
 image::homepage-toolbar.png[{project-browser} Toolbar]
 
-include::user-manual:partial$homepage-action.adoc[leveloffset=+3]
+include::partial$homepage-action.adoc[leveloffset=+3]
 
-include::user-manual:partial$help-action.adoc[leveloffset=+3]
+include::partial$help-action.adoc[leveloffset=+3]
 
 === Create a New Project
 
