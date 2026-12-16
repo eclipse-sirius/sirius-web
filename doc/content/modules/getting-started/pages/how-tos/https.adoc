@@ -11,7 +11,7 @@ If you intend to install {product} on a local server or machine and allow severa
 If you don't have a certificate, you can generate one by using https://docs.oracle.com/en/java/javase/11/tools/keytool.html[keytool] for testing purposes only.
 
 This procedure requires installing the `keytool` application.
-The application includes the Java Runtime Environment, as explained in the xref:requirements.adoc[prerequisites] section.
+The application includes the Java Runtime Environment, as explained in the xref:prerequisites.adoc[prerequisites] section.
 
 . Create a self-signed certificate:
 +
@@ -46,7 +46,7 @@ networks:
 ----
 
 . If you have installed {product} manually, place the certificate file next to your `{product-jar}` JAR file
-. Launch your JAR as explained in the xref:installation-guide:how-tos/install.adoc#start-app[start the application section] with the following extra properties:
+. Launch your JAR as explained in the xref:getting-started:how-tos/install.adoc#start-app[start the application section] with the following extra properties:
 +
 [source, bash]
 ----

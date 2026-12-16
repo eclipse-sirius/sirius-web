@@ -12,7 +12,7 @@ Only `YEAR.MONTH.0` versions are stable and suitable for production deployments.
 Other versions, such as intermediate releases, are intended solely for testing purposes.
 They're not recommended for production use due to their potential for further changes and instability.
 Always use the stable `.0` releases for any production environments to ensure reliability and support.
-For more details see xref:user-manual:cycle.adoc[].
+For more details see xref:release-notes:cycle.adoc[].
 ====
 
 == Prepare ecosystem
@@ -22,7 +22,7 @@ Before manually deploying the database, it's recommend to use a managed database
 
 [INFO]
 ====
-Before you proceed with the installation, confirm you have  following the xref:requirements.adoc[prerequisites]
+Before you proceed with the installation, confirm you have  following the xref:prerequisites.adoc[prerequisites]
 ====
 
 It's recommended to provide a dedicated host, such as a server or virtual machine, to serve the {product} application, and no other services.
@@ -67,7 +67,7 @@ This process ensures that you get the most recent version of the {product} appli
 [#secure-app]
 == Secure the application
 
-As explain on this xref:installation-guide:how-tos/https.adoc[guide], the {product} application must be secured to ba available on a network.
+As explain on this xref:getting-started:how-tos/https.adoc[guide], the {product} application must be secured to ba available on a network.
 For a production grade deployment, certificates used to secure the connection must be valid and provided by a valid authority.
 
 Documentation to generate this kind of certificate is provided by dedicated organization, such as https://www.namecheap.com/support/knowledgebase/article.aspx/9422/2290/generating-a-csr-on-tomcat-using-a-keytool/[Namecheap].

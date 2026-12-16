@@ -16,4 +16,4 @@ If you have specific security concerns or need more in-depth support, please con
 
 == Reporting a vulnerability
 
-You can report a vulnerability by contacting us through the xref:user-manual:support.adoc[support] page.
+You can report a vulnerability by contacting us through the xref:support-resources:support.adoc[support] page.

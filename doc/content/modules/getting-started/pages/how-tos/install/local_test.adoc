@@ -1,4 +1,4 @@
-= Quick start with {product}
+= Local installation of {product} for single-user testing purposes
 
 Use this guide to spin up a local {product} instance for evaluation or workshops.
 It relies on Docker to provide the PostgreSQL database and mirrors the steps commonly used in trainings.
@@ -8,13 +8,12 @@ It relies on Docker to provide the PostgreSQL database and mirrors the steps com
 ====
 Only `YEAR.MONTH.0` releases are supported outside of test environments.
 Intermediate versions are meant for experimentation and can change without notice, so always pick the `.0` tag for evaluation or demos you share with others.
-See xref:user-manual:cycle.adoc[] for the release cycle details.
+See xref:release-notes:cycle.adoc[] for the release cycle details.
 ====
-
 
 == Prerequisites
 
-Make sure your workstation satisfies the xref:installation-guide:requirements.adoc[hardware prerequisites] and that the following tools are installed:
+Make sure your workstation satisfies the xref:getting-started:prerequisites.adoc[hardware prerequisites] and that the following tools are installed:
 
 * Java 21 (JDK). Verify with:
 +
@@ -30,7 +29,7 @@ TIP: If you already have PostgreSQL 15 or newer installed locally, you can reuse
 
 [source,bash]
 ----
-docker run -p 5433:5432 --name sirius-web-postgres \
+docker run -p 5432:5432 --name sirius-web-postgres \
   -e POSTGRES_USER=dbuser \
   -e POSTGRES_PASSWORD=dbpwd \
   -e POSTGRES_DB=sirius-web-db \
@@ -39,7 +38,7 @@ docker run -p 5433:5432 --name sirius-web-postgres \
 
 This command:
 
-* Maps container port `5432` to `5433` on your machine.
+* Maps container port `5432` to the port `5432` of your machine.
 * Creates a `dbuser`/`dbpwd` account and a `sirius-web-db` database.
 * Runs PostgreSQL 15 in the background.
 
@@ -53,12 +52,12 @@ docker stop sirius-web-postgres
 
 == Launch the sample application
 
-Download the sample `{product-jar}` from the xref:installation-guide:how-tos/install/production_deploy.adoc#download[packages page], then run:
+Download the sample `{product-jar}` from the xref:getting-started:how-tos/install/production_deploy.adoc#download[packages page], then run:
 
 [source,bash]
 ----
-java -jar sirius-web-sample-application.jar \
-  --spring.datasource.url=jdbc:postgresql://localhost:5433/sirius-web-db \
+java -jar sirius-web-YYY.M.X.jar \
+  --spring.datasource.url=jdbc:postgresql://localhost:5432/sirius-web-db \
   --spring.datasource.username=dbuser \
   --spring.datasource.password=dbpwd
 ----
@@ -69,7 +68,7 @@ The application starts on `http://localhost:8080` by default. Keep the terminal 
 
 * Open your browser and navigate to `http://localhost:8080` to reach the {homepage}.
 * Create a blank project or import one of the templates to explore the studio features.
-* When you are ready for multi-user or production deployments, move on to xref:installation-guide:how-tos/install/production_deploy.adoc[] for SSL, scaling, and hardening guidance.
+* When you are ready for multi-user or production deployments, move on to xref:getting-started:how-tos/install/production_deploy.adoc[] for SSL, scaling, and hardening guidance.
 
 [CAUTION]
 ====

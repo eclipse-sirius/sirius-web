@@ -33,7 +33,7 @@ Contributions are reviewed and merged by core developers.
 * Community: a diverse group of users, testers, and enthusiasts who provide feedback, report bugs, and propose new features.
 
 This collaborative approach allows {product} to continuously evolve while maintaining a high standard of quality and performance.
-If you're interested in contributing or have any questions, feel free to join the xref:user-manual:forum.adoc[community discussions] or xref:user-manual:help.adoc[contact us].
+If you're interested in contributing or have any questions, feel free to join the xref:support-resources:forum.adoc[community discussions] or xref:support-resources:index.adoc[contact us].
 
 == Version and release policies
 
