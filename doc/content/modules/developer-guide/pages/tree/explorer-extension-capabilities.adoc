@@ -45,3 +45,57 @@ If none matches, it uses the default content service thanks to `IDefaultExplorer
 Delegates should therefore use precise, preferably mutually exclusive predicates.
 A delegate owns the complete root-content result for the editing context it handles.
 As such, it can be used to replace the default behavior entirely, or to add additional root items to the default list.
+
+== Customizing the renaming of tree items
+
+`IExplorerLabelService` is used by the Explorer to determine whether a tree item can be renamed and to apply a requested rename:
+
+[source,java]
+----
+public interface IExplorerLabelService {
+    boolean isEditable(Object self);
+
+    void editLabel(Object self, String newValue);
+}
+----
+
+The standard Explorer injects this service to enable or disable inline renaming and to handle the rename operation.
+Its default implementation supports writable EMF objects with a changeable default label attribute, as well as resources and representation metadata.
+
+
+To customize this behavior for a specific object type, contribute a Spring bean implementing `IExplorerLabelServiceDelegate`:
+
+[source,java]
+----
+@Service
+public class MyExplorerLabelServiceDelegate implements IExplorerLabelServiceDelegate {
+
+    @Override
+    public boolean canHandle(Object object) {
+        return object instanceof MyDomainObject;
+    }
+
+    @Override
+    public boolean isEditable(Object self) {
+        return true;
+    }
+
+    @Override
+    public void editLabel(Object self, String newValue) {
+        if (self instanceof MyDomainObject myDomainObject) {
+            myDomainObject.setName(newValue);
+        }
+    }
+}
+----
+
+The method `canHandle` identifies the objects owned by the delegate.
+For a matching object, the delegate controls both whether inline renaming is available and how the name is updated.
+If no delegate matches, `IExplorerLabelService` falls back to the default behavior.
+
+The composed service selects the first matching delegate.
+Delegates should therefore use precise and mutually exclusive predicates.
+A delegate that handles an object owns the complete rename behavior for it.
+
+`IExplorerLabelService` and `IExplorerLabelServiceDelegate` do not control the text displayed by a tree item.
+The displayed label is provided by the core label service (`ILabelService`).
