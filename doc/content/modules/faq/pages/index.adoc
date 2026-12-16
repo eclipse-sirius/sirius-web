@@ -48,7 +48,7 @@ To discover the {product} features, see the xref:features-capabilities:key-featu
 As a web application, {product} is inherently collaborative.
 However, it doesn't include a built-in Configuration Management (CM) tool.
 We believe that organizations and users should have the freedom to choose their preferred CM tools, and {product} is designed to be flexible enough to integrate with them.
-For those requiring professional support, we recommend referring to the xref:user-manual:support.adoc[Professional support] page for information about how to .
+For those requiring professional support, we recommend referring to the xref:support-resources:support.adoc[Professional support] page for information about how to .
 ====
 
 .*How do I create a new model?*
@@ -60,7 +60,7 @@ To create a new model, read the xref:how-tos-tutorials:how-tos/model-management.
 .*Will you have a beta version for customers to try? If yes, when will it be available?*
 [%collapsible%open]
 ====
-{product} is free and open source, it's already available to try, see xref:installation-guide:index.adoc[installation guide].
+{product} is free and open source, it's already available to try, see xref:getting-started:index.adoc[installation guide].
 ====
 
 .*Do you have a commercial version available and what capabilities will it support?*
@@ -70,14 +70,14 @@ To create a new model, read the xref:how-tos-tutorials:how-tos/model-management.
 The focus is on fostering an open and collaborative development environment.
 The project provides updates and fixes on a best-effort basis, specifically targeting the latest release.
 
-For those requiring professional support, we recommend referring to the xref:user-manual:support.adoc[Professional support] page for information about how to obtain customized solutions and services that meet your specific needs.
+For those requiring professional support, we recommend referring to the xref:support-resources:support.adoc[Professional support] page for information about how to obtain customized solutions and services that meet your specific needs.
 ====
 
 .*How do I learn more about {product} and best practices?*
 [%collapsible%open]
 ====
-Join the xref:user-manual:help.adoc[{product} online community], and consider attending webinars and industry conferences.
-For hands-on learning, check out the xref:how-tos-tutorials:index.adoc[{product} tutorials] and for more detailed guidance, refer to xref:user-manual:support.adoc[professional support options].
+Join the xref:support-resources:index.adoc[{product} online community], and consider attending webinars and industry conferences.
+For hands-on learning, check out the xref:how-tos-tutorials:index.adoc[{product} tutorials] and for more detailed guidance, refer to xref:support-resources:support.adoc[professional support options].
 ====
 
 == Features and capabilities
@@ -86,7 +86,7 @@ For hands-on learning, check out the xref:how-tos-tutorials:index.adoc[{product}
 [%collapsible%open]
 ====
 {product} is a web application that can be accessed from mobile devices; however, it's optimized for use with a minimum screen resolution of 1024 * 768 in a maximized browser window.
-See xref:installation-guide:requirements.adoc[Prerequisites] for more details.
+See xref:getting-started:prerequisites.adoc[Prerequisites] for more details.
 ====
 
 .*How does version control work in {product}?*
@@ -134,12 +134,12 @@ Read the xref:features-capabilities:features/collaboration.adoc[Collaborative mo
 .*How do I access professional support for {product}?*
 [%collapsible%open]
 ====
-To access professional support for {product}, see the xref:user-manual:support.adoc[Professional support] page in the documentation, which provides comprehensive information about how to get help and the services available.
+To access professional support for {product}, see the xref:support-resources:support.adoc[Professional support] page in the documentation, which provides comprehensive information about how to get help and the services available.
 ====
 
-* xref:installation-guide:requirements.adoc[What are the recommended system requirements for {product}?]
-* xref:installation-guide:how-tos/https.adoc[Configuring HTTPS for local server deployment of {product} for testing purposes]
-* xref:user-manual:contribute.adoc#reporting-issues[How do I report bugs or submit feature requests?]
+* xref:getting-started:prerequisites.adoc[What are the recommended system requirements for {product}?]
+* xref:getting-started:how-tos/https.adoc[Configuring HTTPS for local server deployment of {product} for testing purposes]
+* xref:support-resources:contribute.adoc#reporting-issues[How do I report bugs or submit feature requests?]
 
 == Extend {product}
 
@@ -148,7 +148,7 @@ To access professional support for {product}, see the xref:user-manual:support.a
 ====
 {product} is an open source product, providing users with the flexibility to customize the user interface based on their specific needs.
 Users can directly change the source code by forking the project and following the instructions in the developer guide to build their customized version.
-For users seeking professional help or customization services, feel free to xref:user-manual:support.adoc[contact us] for personalized help with your customization requirements.
+For users seeking professional help or customization services, feel free to xref:support-resources:support.adoc[contact us] for personalized help with your customization requirements.
 ====
 
 .*How do I extend {product} with custom add-ons or extensions?*
@@ -156,7 +156,7 @@ For users seeking professional help or customization services, feel free to xref
 ====
 You can extend {product} with custom add-ons or extensions by using its modular architecture.
 Refer to the developer documentation for guidelines on xref:developer-guide:extend.adoc[creating and integrating new modules].
-For further help, consult the xref:user-manual:forum.adoc[community forum] or consider the xref:user-manual:support.adoc[professional support] options.
+For further help, consult the xref:support-resources:forum.adoc[community forum] or consider the xref:support-resources:support.adoc[professional support] options.
 ====
 
 
@@ -164,13 +164,13 @@ For further help, consult the xref:user-manual:forum.adoc[community forum] or co
 [%collapsible%open]
 ====
 Yes, {product} can integrate with model-to-text solutions such as https://www.m2doc.org/[M2Doc].
-Refer to the xref:developer-guide:extend.adoc[] page or xref:user-manual:help.adoc[contact us] for help.
+Refer to the xref:developer-guide:extend.adoc[] page or xref:support-resources:index.adoc[contact us] for help.
 ====
 
 == Additional resources
 
 * xref:ROOT:index.adoc[{product} documentation]
-* xref:user-manual:help.adoc[Community forums and support channels]
+* xref:support-resources:index.adoc[Community forums and support channels]
 * xref:how-tos-tutorials:index.adoc[Tutorials and training resources]
-* xref:user-manual:support.adoc[]
-* xref:installation-guide:how-tos/install.adoc[]
+* xref:support-resources:support.adoc[]
+* xref:getting-started:how-tos/install.adoc[]

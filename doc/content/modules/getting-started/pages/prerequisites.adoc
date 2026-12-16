@@ -12,7 +12,7 @@ Take a moment to review and align your system with the recommended specification
 If a platform and version isn't listed on this page, it implies that this platform and version isn't tested, bugs fixed, or provided help for.
 ====
 
-include::installation-guide:architecture.adoc[leveloffset=+1]
+include::getting-started:architecture.adoc[leveloffset=+1]
 
 [#server-req]
 == Server-side installation requirements

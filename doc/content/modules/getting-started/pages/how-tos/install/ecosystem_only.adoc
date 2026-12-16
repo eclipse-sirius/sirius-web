@@ -49,7 +49,7 @@ These rights are necessary for the automatic creation of the database schema.
 [#start-app]
 == Start the application
 
-Before you run the application, confirm you have following the xref:requirements.adoc[prerequisites] and downloaded the JAR ({product-jar}) from the xref:how-tos/install/production_deploy.adoc#download[download] section.
+Before you run the application, confirm you have following the xref:prerequisites.adoc[prerequisites] and downloaded the JAR ({product-jar}) from the xref:how-tos/install/production_deploy.adoc#download[download] section.
 
 Go to the folder containing the {product-jar} and run the command:
 
@@ -75,4 +75,4 @@ Note that this erases all the data you have generated during testing.
 If you meet any issues during the installation process, see the xref:troubleshooting.adoc[troubleshooting guide] for detailed solutions.
 
 == Other resources
-xref:installation-guide:how-tos/https.adoc[]
+xref:getting-started:how-tos/https.adoc[]

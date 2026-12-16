@@ -32,4 +32,4 @@ If you are looking for general information common to all roles, please review th
 
 * xref:user-manual:concepts.adoc[Glossary of Terms] (Important for understanding concepts)
 * xref:features-capabilities:key-features.adoc[Workspace and Interface Navigation] (How to use the common UI elements)
-* xref:installation-guide:index.adoc[Installation and Setup Guide] (How to get the platform running locally)
+* xref:getting-started:index.adoc[Installation and Setup Guide] (How to get the platform running locally)
