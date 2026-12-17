@@ -15,11 +15,6 @@ import { JSX } from 'react';
 
 export interface ExplorerSubscriptionContainerProps {
   editingContextId: string;
-  activeTreeDescriptionId: string;
-  activeTreeFilterIds: string[];
-  expanded: string[];
-  maxDepth: number;
-  skip: boolean;
   children: JSX.Element;
 }
 
