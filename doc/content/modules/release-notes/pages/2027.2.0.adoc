@@ -54,7 +54,7 @@
   * the `Collapse all` action in the explorer
   * how to duplicate semantic elements and representations from the Explorer
 - The structure and organization of the documentation has been improved.
-
+- Configuration properties are now documented in a dedicated page `configuration-properties` in `Getting Started`, with tests added to ensure that all configuration properties are properly documented.
 
 == Technical details
 
