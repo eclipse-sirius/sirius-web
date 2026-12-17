@@ -1,0 +1,64 @@
+= Configuration properties
+
+Configure {product} using `application.properties`, environment variables, or command-line arguments.
+The default values may differ depending on whether the property is defined in the bundled `application.properties` file.
+For production deployments, make sure to provide appropriate database credentials and configure a suitable CORS policy.
+
+== Sirius Web and Sirius Components properties
+
+The following properties are available to configure Sirius Web and Sirius Components:
+
+* `sirius.web.enabled`: Comma-separated list of features to enable.
+Supported values are `studio`, `portal`, and `validation`.
+Use `\*` to enable all features.
+Defaults to `*` in the bundled application and an empty value otherwise.
+* `sirius.web.disabled`: Comma-separated list of features to disable, even if they are enabled through `sirius.web.enabled`.
+Supported values are `studio`, `portal`, and `validation`.
+Defaults to an empty value.
+* `sirius.web.graphql.tracing`: Enables GraphQL tracing instrumentation.
+Defaults to `true` in the bundled application and `false` otherwise.
+* `sirius.web.tree.new-palette.enabled`: Controls whether the tree capabilities API advertises the new tree palette.
+Defaults to `true`.
+* `sirius.web.upload.reuseActiveResourceSet`: Controls whether the active EMF resource set is reused when uploading or sanitizing documents.
+Set to `false` to use a separate resource set.
+Defaults to `true`.
+* `sirius.components.cors.allowedOriginPatterns`: Comma-separated list of allowed origin patterns for HTTP requests and GraphQL WebSocket subscriptions.
+Defaults to `*` in the bundled application and an empty value otherwise.
+* `sirius.components.cors.allowedHeaders`: Comma-separated list of HTTP headers allowed in CORS requests.
+Defaults to an empty value.
+* `sirius.components.cors.allowedMethods`: Comma-separated list of HTTP methods allowed in CORS requests.
+Defaults to an empty value.
+* `sirius.components.cors.allowedCredentials`: Controls whether credentials are allowed in HTTP CORS requests.
+Defaults to `true` in the bundled application and `false` otherwise.
+* `sirius.components.editingContext.disposeDelay`: Defines the delay before disposing an editing context event processor after it becomes idle.
+Defaults to `1s`.
+* `sirius.components.diagram.debug`: Exposes the diagram description debug flag through the GraphQL API.
+Defaults to `false`.
+
+== Bundled application properties
+
+The following values are supplied by the bundled `application.properties` file.
+Override them to match your deployment environment.
+
+* `server.port`: Defines the HTTP port used by the server.
+Defaults to `8080`.
+* `spring.datasource.url`: Defines the JDBC URL of the PostgreSQL database.
+Defaults to `jdbc:postgresql://localhost:5438/sirius-web-db`.
+* `spring.datasource.username`: Defines the username used to connect to the database.
+Defaults to `dbuser`.
+* `spring.datasource.password`: Defines the password used to connect to the database.
+Defaults to `dbpwd`.
+* `spring.mvc.pathmatch.matching-strategy`: Defines the path matching strategy used by Spring MVC.
+Defaults to `ANT_PATH_MATCHER`.
+* `spring.jpa.hibernate.ddl-auto`: Defines the Hibernate schema management strategy.
+Defaults to `none`, since Liquibase is responsible for managing the database schema.
+* `spring.jpa.hibernate.naming.physical-strategy`: Defines the physical naming strategy used by Hibernate.
+Defaults to `org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl`.
+* `spring.jpa.properties.hibernate.dialect`: Defines the SQL dialect used by Hibernate.
+Defaults to `org.hibernate.dialect.PostgreSQLDialect`.
+* `spring.liquibase.change-log`: Defines the location of the Liquibase database changelog.
+Defaults to `classpath:db/db.changelog-master.xml`.
+* `logging.group.sirius.web.performance`: Defines a logging group for editing context search and persistence, collaborative event processing, and AQL interpretation.
+Its configuration is provided by the bundled `application.properties` file.
+* `spring.data.elasticsearch.repositories.enabled`: Controls whether Spring Data Elasticsearch repositories are scanned.
+Defaults to `false`.

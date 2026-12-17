@@ -77,6 +77,9 @@
 - https://github.com/eclipse-sirius/sirius-web/issues/7253[#7253] [releng] Use default Docker image tagging rules to avoid publishing per-commit tags.
 - [doc] Document the Explorer `Collapse all` action.
 - [doc] Document how to duplicate semantic elements and representations from the Explorer.
+- https://github.com/eclipse-sirius/sirius-web/issues/7251[#7251] [doc] Add configuration properties documentation and tests to ensure all properties are documented.
+A new `configuration-properties` page has been added in the `getting-module`.
+
 
 
 == 2026.12.0
