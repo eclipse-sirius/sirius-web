@@ -86,6 +86,27 @@ The main area is where you edit models and representations.
 Each item you open appears as a tab, letting you keep multiple diagrams, forms, or tables available at once.
 You can open as many tabs as you need and switch between them without leaving the editor.
 
+To manage open tabs, right-click a representation tab to open its menu.
+You can also focus a tab and press *Shift+F10* or the *Context Menu* key.
+The actions apply relative to the tab whose menu you opened:
+
+* *Close*: close this tab.
+* *Close Others*: keep this tab and close every other tab.
+* *Close Tabs After*: close all tabs positioned after this tab in the tab strip.
+* *Close All*: close every representation tab.
+
+*Close Others* is disabled when only one tab is open.
+*Close Tabs After* is disabled on the last tab.
+Closing tabs keeps the representations in the project; you can open them again from the explorer.
+If the displayed representation remains open, it stays displayed.
+If it is closed, the next remaining tab after it becomes the displayed editor.
+If no tab remains after it, the last remaining tab before it is displayed instead.
+Opening the menu on another tab does not switch the displayed editor.
+When all tabs are closed, the main area displays the available representations again.
+After *Close All*, keyboard focus moves to this empty main area.
+This also applies when closing the last remaining tab from its menu.
+Press *Tab* to continue navigating the workbench with the keyboard.
+
 image::editor-editor.png[{workbench} Main Editor]
 
 Discover the diverse range of representation options available and find the most suitable ones for your specific modeling needs.

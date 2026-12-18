@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2019, 2025 Obeo.
+ * Copyright (c) 2019, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -11,12 +11,12 @@
  *     Obeo - initial API and implementation
  *******************************************************************************/
 import CloseIcon from '@mui/icons-material/Close';
-import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import Tooltip from '@mui/material/Tooltip';
-import { ForwardedRef, forwardRef, useImperativeHandle } from 'react';
+import { ForwardedRef, forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import { makeStyles } from 'tss-react/mui';
 import { IconOverlay } from '../icon/IconOverlay';
+import { RepresentationNavigationTab } from './RepresentationNavigationTab';
 import { RepresentationNavigationProps } from './RepresentationNavigation.types';
 import { RepresentationMetadata, RepresentationNavigationHandle } from './Workbench.types';
 
@@ -68,6 +68,24 @@ export const RepresentationNavigation = forwardRef<
     refRepresentationNavigationHandle: ForwardedRef<RepresentationNavigationHandle | null>
   ) => {
     const { classes } = useRepresentationNavigationStyles();
+    const tabsRef = useRef<HTMLDivElement | null>(null);
+    const restoreFocus = useRef<boolean>(false);
+
+    useEffect(() => {
+      if (restoreFocus.current) {
+        const selectedTab = tabsRef.current?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+        selectedTab?.focus();
+        restoreFocus.current = false;
+      }
+    }, [representations, displayedRepresentation]);
+
+    const onMenuCloseRepresentations = (
+      representation: RepresentationMetadata,
+      representationsToClose: RepresentationMetadata[]
+    ): void => {
+      restoreFocus.current = representationsToClose.some((entry) => entry.id === representation.id);
+      onClose(representationsToClose);
+    };
 
     const onChange = (_event: React.ChangeEvent<{}>, value: string) => {
       const representationSelected = representations.find((representation) => representation.id === value);
@@ -87,7 +105,7 @@ export const RepresentationNavigation = forwardRef<
 
     const onRepresentationClose = (event: React.MouseEvent<SVGSVGElement>, representation: RepresentationMetadata) => {
       event.stopPropagation();
-      onClose(representation);
+      onClose([representation]);
     };
 
     useImperativeHandle(
@@ -110,6 +128,7 @@ export const RepresentationNavigation = forwardRef<
 
     return (
       <Tabs
+        ref={tabsRef}
         classes={{ root: classes.tabsRoot }}
         value={displayedRepresentation.id}
         onChange={onChange}
@@ -119,10 +138,13 @@ export const RepresentationNavigation = forwardRef<
         indicatorColor="primary">
         {representations.map((representation) => {
           return (
-            <Tab
+            <RepresentationNavigationTab
               {...a11yProps(representation.id)}
               classes={{ root: classes.tabRoot }}
               value={representation.id}
+              representation={representation}
+              representations={representations}
+              onCloseRepresentations={(entries) => onMenuCloseRepresentations(representation, entries)}
               label={
                 <Tooltip title={representation.label}>
                   <div className={classes.tabLabel}>

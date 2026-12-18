@@ -60,6 +60,10 @@ Messages from successful deletions are also preserved when another selected elem
 
 == New features
 
+- Representation tabs now provide a context menu to close the selected tab, all other tabs, all tabs after it, or every tab.
+Right-click a tab, or focus it and press *Shift+F10*, to open the menu.
+Closing a tab keeps its representation available in the project.
+
 - A "Collapse All" action has been added in the explorer.
 It allows reducing the selected tree item and all its children recursively.
 - The selected explorer description and expanded items are now saved in your browser and restored when you refresh the page or reopen the project.
