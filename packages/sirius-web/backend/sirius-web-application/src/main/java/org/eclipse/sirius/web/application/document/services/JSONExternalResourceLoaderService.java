@@ -12,12 +12,8 @@
  *******************************************************************************/
 package org.eclipse.sirius.web.application.document.services;
 
-import java.io.BufferedInputStream;
-import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -55,14 +51,8 @@ public class JSONExternalResourceLoaderService implements IExternalResourceLoade
     @Override
     public boolean canHandle(InputStream inputStream, URI resourceURI, ResourceSet resourceSet) {
         boolean canHandle = false;
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(inputStream);
-        bufferedInputStream.mark(Integer.MAX_VALUE);
-        try (var reader = new BufferedReader(new InputStreamReader(bufferedInputStream, StandardCharsets.UTF_8))) {
-            String line = reader.readLine();
-            if (line != null && line.startsWith("{")) {
-                canHandle = true;
-            }
-            bufferedInputStream.reset();
+        try (inputStream) {
+            canHandle = inputStream.read() == '{';
         } catch (IOException exception) {
             this.logger.atWarn()
                     .setMessage("Detection of the type of the resource {} failed")
