@@ -50,7 +50,7 @@ public final class SpringWebMvcConfigurerConstants {
     public static final String WOFF2_PATTERN = "/**/*.woff2";
 
     /** Pattern used to match media resources from the front-end. */
-    public static final String MEDIA_PATTERN = "/**/media/**";
+    public static final String MEDIA_PATTERN = "/media/**";
 
     /** Pattern used to match jpg images. */
     public static final String JPG_PATTERN = "/**/*.jpg";

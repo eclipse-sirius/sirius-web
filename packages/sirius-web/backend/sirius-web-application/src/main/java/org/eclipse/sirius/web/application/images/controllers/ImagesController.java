@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2025 Obeo.
+ * Copyright (c) 2024, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -66,7 +66,7 @@ import jakarta.servlet.http.HttpServletRequest;
  * @author lfasani
  */
 @Controller
-@RequestMapping(URLConstants.IMAGE_BASE_PATH + "/**/*")
+@RequestMapping(URLConstants.IMAGE_BASE_PATH + "/{*imagePath}")
 public class ImagesController {
 
     private static final String EXTENSION_SEPARATOR = ".";
