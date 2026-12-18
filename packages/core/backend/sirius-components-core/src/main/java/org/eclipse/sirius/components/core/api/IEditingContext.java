@@ -88,7 +88,7 @@ public interface IEditingContext {
     /**
      * The name of the variable used to store and retrieve the editing context from a variable manager.
      *
-     * @deprecated Use org.eclipse.sirius.components.core.api.variables.CommonVariables#EDITING_CONTEXT.name() instead.
+     * @deprecated Use org.eclipse.sirius.components.core.api.variables.CoreVariables#EDITING_CONTEXT.name() instead.
      */
     @Deprecated(since = "v2026.11.0")
     String EDITING_CONTEXT = "editingContext";
