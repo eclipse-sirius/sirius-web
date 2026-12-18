@@ -2,6 +2,10 @@
 
 == Key highlights
 
+=== Dependency updates
+
+- Switch to https://github.com/jacoco/jacoco/releases/tag/v0.8.16[JaCoCo Maven Plugin 0.8.16].
+
 
 
 
