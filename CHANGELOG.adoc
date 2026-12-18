@@ -24,6 +24,7 @@
 
 
 === Dependency update
+
 - [releng] Switch to https://github.com/jacoco/jacoco/releases/tag/v0.8.16[JaCoCo Maven Plugin 0.8.16].
 - [releng] Switch to https://github.com/TNG/ArchUnit/releases/tag/v1.5.1[ArchUnit 1.5.1].
 
@@ -59,6 +60,7 @@
 * `studio-maker-guide` and `user-manual` modules deleted.
 * `user-interface-overview` section deleted.
 - https://github.com/eclipse-sirius/sirius-web/issues/7254[#7254] [test] Add new architectural tests to detect some additional errors
+- [doc] Document how to customize an object's label with `ILabelServiceDelegate`.
 
 
 
