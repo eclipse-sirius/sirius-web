@@ -27,8 +27,10 @@
 
 - [releng] Switch to https://github.com/jacoco/jacoco/releases/tag/v0.8.16[JaCoCo Maven Plugin 0.8.16].
 - [releng] Switch to https://github.com/TNG/ArchUnit/releases/tag/v1.5.1[ArchUnit 1.5.1].
-
-
+- [releng] Switch to https://github.com/vitejs/vite/releases/tag/v8.4.2[Vite 8.4.2]
+- [releng] Switch to https://github.com/vitest-dev/vitest/releases/tag/v5.1.2[Vitest 5.1.2]
+- [releng] Switch to `@vitest/coverage-v8` 5.1.2
+- [releng] Switch to https://github.com/vitejs/vite-plugin-react/releases/tag/plugin-react%406.3.1[`@vitejs/plugin-react` 6.3.1].
 
 
 === Bug fixes
