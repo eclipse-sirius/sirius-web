@@ -153,6 +153,7 @@ import { ProjectSettingTabContribution } from '../views/project-settings/Project
 import { projectSettingsTabExtensionPoint } from '../views/project-settings/ProjectSettingsViewExtensionPoints';
 import { UploadProjectView } from '../views/upload-project/UploadProjectView';
 import { checkboxCellDocumentTransform } from './CheckboxCelllDocumentTransform';
+import { editingContextEventDocumentTransform } from './EditingContextEventDocumentTransform';
 import { ellipseNodeStyleDocumentTransform } from './ellipsenode/EllipseNodeDocumentTransform';
 import { EllipseNodeAppearanceSection } from './ellipsenode/EllipseNodePaletteAppearanceSection';
 import { referenceWidgetDocumentTransform } from './ReferenceWidgetDocumentTransform';
@@ -566,6 +567,16 @@ const undoRedoApolloClientOptionsConfigurer: ApolloClientOptionsConfigurer = (cu
   };
 };
 
+const editingContextEventApolloClientOptionsConfigurer: ApolloClientOptionsConfigurer = (currentOptions) => {
+  const { documentTransform } = currentOptions;
+  return {
+    ...currentOptions,
+    documentTransform: documentTransform
+      ? documentTransform.concat(editingContextEventDocumentTransform)
+      : editingContextEventDocumentTransform,
+  };
+};
+
 defaultExtensionRegistry.putData(apolloClientOptionsConfigurersExtensionPoint, {
   identifier: `siriusWeb_${apolloClientOptionsConfigurersExtensionPoint.identifier}`,
   data: [
@@ -573,6 +584,7 @@ defaultExtensionRegistry.putData(apolloClientOptionsConfigurersExtensionPoint, {
     widgetsApolloClientOptionsConfigurer,
     tableCustomCellClientOptionsConfigurer,
     undoRedoApolloClientOptionsConfigurer,
+    editingContextEventApolloClientOptionsConfigurer,
   ],
 });
 

@@ -18,6 +18,7 @@ export type WorkbenchProps = {
   editingContextId: string;
   initialRepresentationSelected: RepresentationMetadata | null;
   onRepresentationSelected: (representation: RepresentationMetadata | null) => void;
+  onEditingContextDeleted?: () => void;
   readOnly: boolean;
   initialWorkbenchConfiguration: WorkbenchConfiguration | null;
 };
@@ -71,8 +72,9 @@ export type RepresentationComponentFactory = {
 };
 
 export interface WorkbenchHandle {
-  getConfiguration(): WorkbenchConfiguration;
   applySelection: (selection: Selection) => void;
+
+  getConfiguration(): WorkbenchConfiguration;
 }
 
 export interface WorkbenchPanelsHandle {

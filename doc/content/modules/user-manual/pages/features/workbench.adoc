@@ -6,6 +6,9 @@ include::ROOT:partial$before-you-start-experimental-all.adoc[]
 
 The **{workbench}** page serves as the primary workbench for editing project content.
 
+If the branch you are viewing is deleted, the workbench automatically switches to `main`.
+Open representations and the current selection from the deleted branch are cleared.
+
 == Find your way around
 
 For those new to {product}, the initial experience with the application might feel a bit challenging.

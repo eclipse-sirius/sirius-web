@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2019, 2025 Obeo.
+ * Copyright (c) 2019, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -26,8 +26,8 @@ import {
   TreeToolBarContextValue,
   TreeToolBarContribution,
 } from '@eclipse-sirius/sirius-components-trees';
-import { RefObject, useEffect, useRef, useState } from 'react';
-import { Navigate, useParams, useSearchParams } from 'react-router-dom';
+import { RefObject, useCallback, useEffect, useRef, useState } from 'react';
+import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { makeStyles } from 'tss-react/mui';
 import { ConfirmationDialogSettingsContextProvider } from '../../confirmationDialogSettings/ConfirmationDialogSettingsContext';
 import { EditProjectViewParams, EditProjectViewState, TreeToolBarProviderProps } from './EditProjectView.types';
@@ -57,6 +57,7 @@ const useEditProjectViewStyles = makeStyles()((_) => ({
 export const EditProjectView = () => {
   const { projectId: rawProjectId, representationId } = useParams<EditProjectViewParams>();
   const { classes } = useEditProjectViewStyles();
+  const navigate = useNavigate();
   const [urlSearchParams] = useSearchParams();
 
   const separatorIndex = rawProjectId.indexOf(PROJECT_ID_SEPARATOR);
@@ -103,6 +104,10 @@ export const EditProjectView = () => {
     }));
   };
 
+  const onEditingContextDeleted = useCallback((): void => {
+    navigate(`/projects/${projectId}/edit`, { replace: true });
+  }, [navigate, projectId]);
+
   const refWorkbenchHandle: RefObject<WorkbenchHandle | null> = useRef<WorkbenchHandle | null>(null);
 
   useSynchronizeSelectionAndURL(
@@ -147,6 +152,7 @@ export const EditProjectView = () => {
                           editingContextId={state.project.currentEditingContext.id}
                           initialRepresentationSelected={state.representation}
                           onRepresentationSelected={onRepresentationSelected}
+                          onEditingContextDeleted={onEditingContextDeleted}
                           readOnly={!state.project.capabilities.canEdit}
                           initialWorkbenchConfiguration={workbenchConfiguration}
                           ref={refWorkbenchHandle}

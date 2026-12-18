@@ -89,6 +89,7 @@ Note that older manifests can still be imported in the current version of Sirius
 Messages from all selected elements are returned in deletion order for both successful and failed operations.
 - https://github.com/eclipse-sirius/sirius-web/issues/7222[#7222] [tree] Preserve feedback messages emitted by the edit service when deleting semantic objects from the explorer.
 - [doc] Use Alpine 3.25 to build the documentation
+- https://github.com/eclipse-sirius/sirius-web/issues/7230[#7230] [sirius-web] Return to main when the project semantic data currently being edited is deleted.
 
 
 === New Features

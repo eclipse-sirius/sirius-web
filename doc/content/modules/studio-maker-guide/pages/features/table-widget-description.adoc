@@ -1,0 +1,14 @@
+= Table Widget Description
+
+`TableWidgetDescription` embeds a table in a xref:features/form-description.adoc[form].
+It reuses the column, row, and cell descriptions documented in xref:features/table-description.adoc[Table Description].
+
+* `name: Identifier` The identifier of the widget description.
+* [.interpreted-expression]#labelExpression: InterpretedExpression# Computes the widget label.
+* [.interpreted-expression]#helpExpression: InterpretedExpression# Computes the optional help text.
+* [.interpreted-expression]#diagnosticsExpression: InterpretedExpression# Computes the widget's validation diagnostics.
+* `columnDescriptions: List<ColumnDescription>` Defines the table columns.
+* `rowDescription: RowDescription` Defines the semantic elements displayed as rows.
+* `cellDescriptions: List<CellDescription>` Defines the content and editing widgets of the cells.
+* [.interpreted-expression]#useStripedRowsExpression: InterpretedExpression# Returns a boolean to alternate row backgrounds.
+* [.interpreted-expression]#IsEnabledExpression: InterpretedExpression# Returns `false` to make the widget read-only.

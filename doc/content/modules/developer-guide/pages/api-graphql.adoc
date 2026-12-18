@@ -72,6 +72,14 @@ mutation createProject($input: CreateProjectInput!) {
 }
 ```
 
+== Editing context events
+
+The `editingContextEvent` subscription can emit a `ProjectSemanticDataDeletionEventPayload` when the project semantic data associated with the subscribed editing context is deleted.
+It exposes only `id: ID!`, the identifier of the deletion event.
+The affected editing context is the one supplied in the subscription input.
+This payload is defined in `siriusweb.graphqls`, which extends the core `EditingContextEventPayload` union.
+Clients displaying that project and branch should switch to `main` and clear selections and open representations associated with the deleted branch.
+
 == Tooling tips
 
 * Use GraphiQL to auto-complete schema fields when crafting queries.

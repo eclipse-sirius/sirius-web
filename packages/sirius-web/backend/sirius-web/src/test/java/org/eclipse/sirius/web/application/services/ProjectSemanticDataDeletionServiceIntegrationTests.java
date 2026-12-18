@@ -14,8 +14,18 @@ package org.eclipse.sirius.web.application.services;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.time.Duration;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicReference;
+
+import org.eclipse.sirius.components.collaborative.api.IEditingContextEventProcessor;
+import org.eclipse.sirius.components.collaborative.api.IEditingContextEventProcessorRegistry;
+import org.eclipse.sirius.components.collaborative.dto.EditingContextEventInput;
 import org.eclipse.sirius.components.events.ICause;
+import org.eclipse.sirius.components.graphql.tests.EditingContextEventSubscriptionRunner;
 import org.eclipse.sirius.web.AbstractIntegrationTests;
+import org.eclipse.sirius.web.application.project.dto.DeleteProjectInput;
+import org.eclipse.sirius.web.application.projectsemanticdata.dto.ProjectSemanticDataDeletionEventPayload;
 import org.eclipse.sirius.web.core.domain.results.Failure;
 import org.eclipse.sirius.web.core.domain.results.Success;
 import org.eclipse.sirius.web.data.MultiEditingContextFlowIdentifiers;
@@ -30,15 +40,20 @@ import org.eclipse.sirius.web.projects.semanticdata.domain.services.api.IProject
 import org.eclipse.sirius.web.projects.semanticdata.domain.services.api.IProjectSemanticDataSearchService;
 import org.eclipse.sirius.web.services.api.IDomainEventCollector;
 import org.eclipse.sirius.web.tests.data.GivenSiriusWebServer;
+import org.eclipse.sirius.web.tests.graphql.DeleteProjectExecutor;
 import org.eclipse.sirius.web.tests.services.api.IGivenInitialServerState;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.data.jdbc.core.mapping.AggregateReference;
 import org.springframework.test.context.transaction.TestTransaction;
 import org.springframework.transaction.annotation.Transactional;
+
+import graphql.execution.DataFetcherResult;
+import reactor.test.StepVerifier;
 
 /**
  * Integration tests of the project semantic data deletion service.
@@ -52,6 +67,15 @@ public class ProjectSemanticDataDeletionServiceIntegrationTests extends Abstract
     private static final String MAIN_NAME = "main";
 
     private static final String SECONDARY_NAME = "main2";
+
+    @Autowired
+    private DeleteProjectExecutor deleteProjectExecutor;
+
+    @Autowired
+    private EditingContextEventSubscriptionRunner editingContextEventSubscriptionRunner;
+
+    @Autowired
+    private IEditingContextEventProcessorRegistry editingContextEventProcessorRegistry;
 
     @Autowired
     private IProjectSemanticDataDeletionService projectSemanticDataDeletionService;
@@ -131,6 +155,78 @@ public class ProjectSemanticDataDeletionServiceIntegrationTests extends Abstract
                     assertThat(event.causedBy()).isEqualTo(projectSemanticDataDeletedEvents.getFirst());
                     assertThat(event.semanticData().getId()).isEqualTo(secondarySemanticDataId);
                 });
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given a subscribed secondary branch, when its project semantic data is deleted, then clients are notified and main stays open")
+    public void givenSubscribedSecondaryBranchWhenItsProjectSemanticDataIsDeletedThenClientsAreNotifiedAndMainStaysOpen() {
+        AggregateReference<Project, String> project = AggregateReference.to(MultiEditingContextFlowIdentifiers.PROJECT_ID);
+        var mainEditingContextId = this.projectSemanticDataSearchService.findByProjectIdAndName(project, MAIN_NAME)
+                .map(ProjectSemanticData::getSemanticData)
+                .map(AggregateReference::getId)
+                .orElseThrow().toString();
+        var secondaryEditingContextId = this.projectSemanticDataSearchService.findByProjectIdAndName(project, SECONDARY_NAME)
+                .map(ProjectSemanticData::getSemanticData)
+                .map(AggregateReference::getId)
+                .orElseThrow().toString();
+        assertThat(this.editingContextEventProcessorRegistry.getOrCreateEditingContextEventProcessor(mainEditingContextId)).isPresent();
+
+        var subscription = this.editingContextEventSubscriptionRunner.run(new EditingContextEventInput(UUID.randomUUID(), secondaryEditingContextId));
+        assertThat(subscription.errors()).isEmpty();
+
+        var flux = subscription.flux()
+                .filter(DataFetcherResult.class::isInstance)
+                .map(DataFetcherResult.class::cast)
+                .map(DataFetcherResult::getData);
+        var receivedDeletionPayload = new AtomicReference<ProjectSemanticDataDeletionEventPayload>();
+        StepVerifier.create(flux)
+                .then(() -> {
+                    var result = this.projectSemanticDataDeletionService.deleteProjectSemanticDataByProjectIdAndName(
+                            new ICause.NoOp(), MultiEditingContextFlowIdentifiers.PROJECT_ID, SECONDARY_NAME);
+                    assertThat(result).isInstanceOf(Success.class);
+                    TestTransaction.flagForCommit();
+                    TestTransaction.end();
+                    TestTransaction.start();
+                })
+                .consumeNextWith(payload -> {
+                    assertThat(payload).isInstanceOf(ProjectSemanticDataDeletionEventPayload.class);
+                    receivedDeletionPayload.set((ProjectSemanticDataDeletionEventPayload) payload);
+                })
+                .thenCancel()
+                .verify(Duration.ofSeconds(10));
+
+        assertThat(this.domainEventCollector.getDomainEvents())
+                .filteredOn(ProjectSemanticDataDeletedEvent.class::isInstance)
+                .singleElement()
+                .satisfies(event -> assertThat(receivedDeletionPayload.get().id()).isEqualTo(event.id()));
+
+        assertThat(this.editingContextEventProcessorRegistry.getEditingContextEventProcessors())
+                .extracting(IEditingContextEventProcessor::getEditingContextId)
+                .contains(mainEditingContextId, secondaryEditingContextId);
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given a subscribed secondary branch, when its project is deleted, then no branch deletion event is emitted")
+    public void givenSubscribedSecondaryBranchWhenItsProjectIsDeletedThenNoBranchDeletionEventIsEmitted(CapturedOutput capturedOutput) {
+        AggregateReference<Project, String> project = AggregateReference.to(MultiEditingContextFlowIdentifiers.PROJECT_ID);
+        var secondaryEditingContextId = this.projectSemanticDataSearchService.findByProjectIdAndName(project, SECONDARY_NAME)
+                .map(ProjectSemanticData::getSemanticData)
+                .map(AggregateReference::getId)
+                .orElseThrow().toString();
+        var subscription = this.editingContextEventSubscriptionRunner.run(new EditingContextEventInput(UUID.randomUUID(), secondaryEditingContextId));
+        assertThat(subscription.errors()).isEmpty();
+        assertThat(this.editingContextEventProcessorRegistry.getEditingContextEventProcessors())
+                .extracting(IEditingContextEventProcessor::getEditingContextId)
+                .contains(secondaryEditingContextId);
+
+        var input = new DeleteProjectInput(UUID.randomUUID(), MultiEditingContextFlowIdentifiers.PROJECT_ID);
+        StepVerifier.create(subscription.flux())
+                .then(() -> this.deleteProjectExecutor.execute(input, capturedOutput).isSuccess())
+                .expectNoEvent(Duration.ofMillis(200))
+                .thenCancel()
+                .verify(Duration.ofSeconds(10));
     }
 
     @Test

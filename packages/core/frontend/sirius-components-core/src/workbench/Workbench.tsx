@@ -22,6 +22,7 @@ import { RepresentationNavigation } from './RepresentationNavigation';
 import { useEditingContextEventSubscription } from './useEditingContextEventSubscription';
 import {
   GQLEditingContextEventPayload,
+  GQLProjectSemanticDataDeletionEventPayload,
   GQLRepresentationRenamedEventPayload,
 } from './useEditingContextEventSubscription.types';
 import { useSynchronizeRepresentationWithSelection } from './useSynchronizeRepresentationWithSelection';
@@ -65,12 +66,18 @@ const isRepresentationRenamedEventPayload = (
 ): payload is GQLRepresentationRenamedEventPayload =>
   !!payload && payload.__typename === 'RepresentationRenamedEventPayload';
 
+const isProjectSemanticDataDeletionEventPayload = (
+  payload: GQLEditingContextEventPayload | null
+): payload is GQLProjectSemanticDataDeletionEventPayload =>
+  !!payload && payload.__typename === 'ProjectSemanticDataDeletionEventPayload';
+
 export const Workbench = forwardRef<WorkbenchHandle | null, WorkbenchProps>(
   (
     {
       editingContextId,
       initialRepresentationSelected,
       onRepresentationSelected,
+      onEditingContextDeleted,
       readOnly,
       initialWorkbenchConfiguration,
     }: WorkbenchProps,
@@ -187,6 +194,12 @@ export const Workbench = forwardRef<WorkbenchHandle | null, WorkbenchProps>(
         }));
       }
     }, [editingContextEventPayload]);
+
+    useEffect(() => {
+      if (isProjectSemanticDataDeletionEventPayload(editingContextEventPayload) && onEditingContextDeleted) {
+        onEditingContextDeleted();
+      }
+    }, [editingContextEventPayload, onEditingContextDeleted]);
 
     const onClose = (representationToHide: RepresentationMetadata) => {
       const previousIndex = state.representationsMetadata.findIndex(
