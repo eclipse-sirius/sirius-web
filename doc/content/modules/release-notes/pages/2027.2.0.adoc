@@ -5,6 +5,7 @@
 === Dependency updates
 
 - Switch to https://github.com/jacoco/jacoco/releases/tag/v0.8.16[JaCoCo Maven Plugin 0.8.16].
+- Switch to https://github.com/TNG/ArchUnit/releases/tag/v1.5.1[ArchUnit 1.5.1].
 
 
 
