@@ -131,3 +131,37 @@ public class RenameTaskEventHandler implements IEditingContextEventHandler {
 ----
 
 Dispatch this input with `dispatchMutation` from the component handling the mutation.
+
+
+== Customizing object labels
+
+To customize the label of a domain object wherever `ILabelService` is used, contribute an `ILabelServiceDelegate` as a Spring service.
+The composed label service delegates to the first service whose `canHandle` method accepts the object, otherwise, it uses the default label service (`IDefaultLabelService`).
+Make the `canHandle` predicates of custom delegates mutually exclusive.
+
+The following delegate displays a `Task` with its type as a prefix and one image.
+
+[source,java]
+----
+@Service
+public class TaskLabelServiceDelegate implements ILabelServiceDelegate {
+
+    @Override
+    public boolean canHandle(Object object) {
+        return object instanceof Task;
+    }
+
+    @Override
+    public StyledString getStyledLabel(Object object) {
+        if (object instanceof Task task) {
+            return StyledString.of("Task: " + task.getName());
+        }
+        return StyledString.of("");
+    }
+
+    @Override
+    public List<String> getImagePaths(Object object) {
+        return List.of("/task-images/Task.svg");
+    }
+}
+----
