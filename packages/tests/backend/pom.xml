@@ -35,5 +35,6 @@
 		<module>sirius-components-tests</module>
 		<module>sirius-components-spring-tests</module>
 		<module>sirius-components-graphql-tests</module>
+		<module>sirius-web-architecture-tests</module>
 	</modules>
 </project>

@@ -1,6 +1,65 @@
 = Changelog
 
 
+== 2027.2.0
+
+=== Pitches
+
+
+
+
+=== Architectural decision records
+
+
+
+
+=== Deprecation warning
+
+
+
+
+=== Breaking changes
+
+- https://github.com/eclipse-sirius/sirius-web/issues/2161[#2161] [form] Add `flexboxAlignItems`, `flexboxJustifyContent`, `margin`, `padding` and `gap` to the View DSL's `FlexboxContainerDescription`.
+The GraphQL `FlexboxContainer` type exposes the matching `alignItems: String!`, `justifyContent: String!`, `margin: String`, `padding: String` and `gap: String` fields.
+
+
+
+=== Dependency update
+
+
+
+
+=== Bug fixes
+
+
+- https://github.com/eclipse-sirius/sirius-web/issues/7240[#7240] [diagram] Automatically create the required diagram style when creating a diagram description in a studio.
+- https://github.com/eclipse-sirius/sirius-web/issues/7187[#7187] [diagram] Fix an issue where creation handles were not aligned with their node or edge owner when an Arrange All action was triggered.
+
+
+=== New Features
+
+
+
+
+=== Improvements
+
+- [releng] Enforce a max number of 3 pull requests per contributor to avoid overwhelming the reviewers and maintain a manageable workflow.
+- [doc] Add documentation on impact analysis configuration on View DSL
+- [cleanup] [diagram] Centralize XYFlow change predicates.
+- https://github.com/eclipse-sirius/sirius-web/issues/7249[#7249] [doc] Improve documentation organization.
+* New `features-capabilities` module to group feature pages from `user-manual` and studio descriptions from `studio-maker-guide`.
+* New `how-tos-tutorials` module to group how-tos from `user-manual` and tutorials from `studio-maker-guide`.
+* New `support-resources` module to group resources, support and contact pages from `user-manual`.
+* Move release notes pages from `user-manual` to `release-notes`.
+* Renamed `installation-guide` module to `getting-started`.
+* `studio-maker-guide` module deleted.
+* `user-interface-overview` section deleted.
+- https://github.com/eclipse-sirius/sirius-web/issues/7254[#7254] [test] Add new architectural tests to detect some additional errors
+- https://github.com/eclipse-sirius/sirius-web/issues/2161[#2161] [form] Improves flexbox customization possibilities by adding the following CSS properties:
+`margin`, `padding`, `gap`, `alignItems` and `justifyContent`, including their preview in the form description editor.
+
+
 == 2026.12.0
 
 === Pitches

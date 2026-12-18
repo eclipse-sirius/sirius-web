@@ -4,28 +4,28 @@ Discover essential entry points for installation procedures and a quick tour des
 
 [cols="3*^", %noheader, frame=none, grid=none]
 |===
-a|image::person_play.svg[xref=installation-guide:requirements.adoc]
+a|image::person_play.svg[xref=getting-started:prerequisites.adoc]
 
 *Read the installation's prerequisites ?*
 
 Installation requirements to run {product}
 
-xref:installation-guide:requirements.adoc[Learn more]
+xref:getting-started:prerequisites.adoc[Learn more]
 
-a|image::explore.svg[xref=installation-guide:index.adoc]
+a|image::explore.svg[xref=getting-started:index.adoc]
 
 *How to install {product} ?*
 
 Covers installation of {product}
 
-xref:installation-guide:index.adoc[Install {product}]
+xref:getting-started:index.adoc[Install {product}]
 
-a|image::sprint.svg[xref=studio-maker-guide:hands-on/tutorials/studio-tutorial.adoc]
+a|image::sprint.svg[xref=how-tos-tutorials:tutorials/studio-tutorial.adoc]
 
 *Follow a quick start guide for new users ?*
 
 Create your first studio in 5 minutes.
 
-xref:studio-maker-guide:hands-on/tutorials/studio-tutorial.adoc[Ready to start]
+xref:how-tos-tutorials:tutorials/studio-tutorial.adoc[Ready to start]
 
 |===

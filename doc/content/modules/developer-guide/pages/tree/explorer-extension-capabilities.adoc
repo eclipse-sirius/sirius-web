@@ -1,0 +1,101 @@
+= Explorer Extension Capabilities
+
+`ExplorerDescriptionProvider` supplies the tree description used by the standard _Explorer_ view.
+Its behavior can be extended through Spring services without replacing the tree description itself.
+
+== Providing root content
+
+`IExplorerContentService` computes the objects displayed at the root of the Explorer:
+
+[source,java]
+----
+public interface IExplorerContentService {
+    List<Object> getContents(IEditingContext editingContext);
+}
+----
+
+The returned objects become the root tree items.
+They are not restricted to EMF resources, as an example, an extension may also contribute representation metadata or another object type supported by the Explorer services.
+
+The default implementation obtains the resources of an EMF editing context and sorts them by label.
+For another kind of editing context, it returns an empty list.
+
+To customize this behavior, contribute a Spring bean implementing `IExplorerContentServiceDelegate`:
+
+
+[source,java]
+----
+@Service
+public class MyExplorerContentServiceDelegate implements IExplorerContentServiceDelegate {
+
+    @Override
+    public boolean canHandle(IEditingContext editingContext) {
+        return /* whether this delegate is relevant for this editing context */;
+    }
+
+    @Override
+    public List<Object> getContents(IEditingContext editingContext) {
+        return List.of(/* additional root objects */);
+    }
+}
+----
+
+The composed Explorer content service selects the first delegate whose `canHandle` method returns `true`.
+If none matches, it uses the default content service thanks to `IDefaultExplorerContentService`.
+Delegates should therefore use precise, preferably mutually exclusive predicates.
+A delegate owns the complete root-content result for the editing context it handles.
+As such, it can be used to replace the default behavior entirely, or to add additional root items to the default list.
+
+== Customizing the renaming of tree items
+
+`IExplorerLabelService` is used by the Explorer to determine whether a tree item can be renamed and to apply a requested rename:
+
+[source,java]
+----
+public interface IExplorerLabelService {
+    boolean isEditable(Object self);
+
+    void editLabel(Object self, String newValue);
+}
+----
+
+The standard Explorer injects this service to enable or disable inline renaming and to handle the rename operation.
+Its default implementation supports writable EMF objects with a changeable default label attribute, as well as resources and representation metadata.
+
+
+To customize this behavior for a specific object type, contribute a Spring bean implementing `IExplorerLabelServiceDelegate`:
+
+[source,java]
+----
+@Service
+public class MyExplorerLabelServiceDelegate implements IExplorerLabelServiceDelegate {
+
+    @Override
+    public boolean canHandle(Object object) {
+        return object instanceof MyDomainObject;
+    }
+
+    @Override
+    public boolean isEditable(Object self) {
+        return true;
+    }
+
+    @Override
+    public void editLabel(Object self, String newValue) {
+        if (self instanceof MyDomainObject myDomainObject) {
+            myDomainObject.setName(newValue);
+        }
+    }
+}
+----
+
+The method `canHandle` identifies the objects owned by the delegate.
+For a matching object, the delegate controls both whether inline renaming is available and how the name is updated.
+If no delegate matches, `IExplorerLabelService` falls back to the default behavior.
+
+The composed service selects the first matching delegate.
+Delegates should therefore use precise and mutually exclusive predicates.
+A delegate that handles an object owns the complete rename behavior for it.
+
+`IExplorerLabelService` and `IExplorerLabelServiceDelegate` do not control the text displayed by a tree item.
+The displayed label is provided by the core label service (`ILabelService`).

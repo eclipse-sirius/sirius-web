@@ -41,6 +41,7 @@ import org.eclipse.sirius.components.graphql.tests.ExecuteEditingContextFunction
 import org.eclipse.sirius.components.graphql.tests.ExecuteEditingContextFunctionSuccessPayload;
 import org.eclipse.sirius.components.graphql.tests.InvokeEditingContextActionMutationRunner;
 import org.eclipse.sirius.components.view.View;
+import org.eclipse.sirius.components.view.diagram.DiagramDescription;
 import org.eclipse.sirius.web.AbstractIntegrationTests;
 import org.eclipse.sirius.web.application.project.services.DefaultEditingContextActionProvider;
 import org.eclipse.sirius.web.application.studio.services.StudioEditingContextActionProvider;
@@ -194,8 +195,8 @@ public class EditingContextControllerIntegrationTests extends AbstractIntegratio
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a blank studio, when the create empty view action is invoked, then the created view has migration data")
-    public void givenBlankStudioWhenCreateEmptyViewActionIsInvokedThenCreatedViewHasMigrationData() {
+    @DisplayName("Given a blank studio, when the create empty view action is invoked, then the created view has migration data and a diagram style")
+    public void givenBlankStudioWhenCreateEmptyViewActionIsInvokedThenCreatedViewHasMigrationDataAndDiagramStyle() {
         var editingContextId = StudioIdentifiers.EMPTY_STUDIO_EDITING_CONTEXT_ID.toString();
         var editingContextEventInput = new EditingContextEventInput(UUID.randomUUID(), editingContextId);
         var flux = this.editingContextEventSubscriptionRunner.run(editingContextEventInput).flux();
@@ -233,10 +234,13 @@ public class EditingContextControllerIntegrationTests extends AbstractIntegratio
                     assertThat(result).isInstanceOf(List.class);
                     assertThat((List<?>) result).hasSize(existingViews.size() + 1);
                     assertThat((List<?>) result).filteredOn(view -> !existingViews.contains(view))
-                            .singleElement().isInstanceOfSatisfying(View.class, view ->
-                                    assertThat(view.eResource().eAdapters()).filteredOn(ResourceMetadataAdapter.class::isInstance)
-                                            .singleElement().isInstanceOfSatisfying(ResourceMetadataAdapter.class, resourceMetadataAdapter ->
-                                                    assertThat(resourceMetadataAdapter.getLastMigrationData()).isEqualTo(expectedMigrationData)));
+                            .singleElement().isInstanceOfSatisfying(View.class, view -> {
+                                assertThat(view.getDescriptions()).singleElement().isInstanceOfSatisfying(DiagramDescription.class,
+                                        diagramDescription -> assertThat(diagramDescription.getStyle()).isNotNull());
+                                assertThat(view.eResource().eAdapters()).filteredOn(ResourceMetadataAdapter.class::isInstance)
+                                        .singleElement().isInstanceOfSatisfying(ResourceMetadataAdapter.class, resourceMetadataAdapter ->
+                                                assertThat(resourceMetadataAdapter.getLastMigrationData()).isEqualTo(expectedMigrationData));
+                            });
                 })
                 .expectComplete()
                 .verify(Duration.ofSeconds(5));

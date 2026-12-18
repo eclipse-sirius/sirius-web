@@ -130,7 +130,8 @@ public final class StylesFactory {
 
     public DiagramStyle createDiagramStyle(DiagramStyleDescription diagramStyleDescription) {
         return DiagramStyle.newDiagramStyle()
-                .background(Optional.ofNullable(diagramStyleDescription.getBackground())
+                .background(Optional.ofNullable(diagramStyleDescription)
+                        .map(DiagramStyleDescription::getBackground)
                         .filter(FixedColor.class::isInstance)
                         .map(FixedColor.class::cast)
                         .map(FixedColor::getValue)

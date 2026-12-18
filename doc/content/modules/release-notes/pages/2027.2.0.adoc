@@ -1,0 +1,47 @@
+= 2027.2.0
+
+== Key highlights
+
+
+
+
+== Breaking changes
+
+- The View DSL's `FlexboxContainerDescription` now supports alignment and spacing properties.
+The GraphQL `FlexboxContainer` type adds `alignItems: String!`, `justifyContent: String!`, `margin: String`, `padding: String` and `gap: String`.
+
+
+== Bug fixes
+
+
+- New diagram descriptions in studios now include their required default style.
+- Fix an issue where creation handles were not aligned with their node or edge owner when an Arrange All action was triggered.
+
+
+== New features
+
+
+
+
+== Improvements
+
+- Add documentation on impact analysis configuration on View DSL.
+- Start improving the structure and organization of the documentation.
+* New `features-capabilities` module to group feature pages from `user-manual` and studio descriptions from `studio-maker-guide`.
+* New `how-tos-tutorials` module to group how-tos from `user-manual` and tutorials from `studio-maker-guide`.
+* New `support-resources` module to group resources, support and contact pages from `user-manual`.
+* Move release notes pages from `user-manual` to `release-notes`.
+* Renamed `installation-guide` module to `getting-started`.
+* `studio-maker-guide` deleted.
+* `user-interface-overview` section deleted.
+- Update the documentation on multiple topics such as:
+  * table description expressions
+  * impact analysis configuration on View DSL
+  * extension capabilities for the explorer
+- Flexbox containers in forms now support margin, padding, gaps, alignment and content distribution.
+These settings are also previewed in the form description editor.
+
+
+== Technical details
+
+* For technical details on this {product} release, including breaking changes, please refer to {changelog-url}[changelog].
