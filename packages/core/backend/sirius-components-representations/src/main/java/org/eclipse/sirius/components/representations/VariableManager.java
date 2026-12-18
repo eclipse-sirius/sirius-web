@@ -47,7 +47,7 @@ public class VariableManager {
      *     This variable would then contain the main semantic element that should be used as the context of the execution.
      * </p>
      *
-     * @deprecated Use org.eclipse.sirius.components.core.api.variables.CommonVariables#SELF.name() instead.
+     * @deprecated Use org.eclipse.sirius.components.representations.RepresentationVariables#SELF.name() instead.
      */
     @Deprecated(since = "v2026.11.0")
     public static final String SELF = "self";
