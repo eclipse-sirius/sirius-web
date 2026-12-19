@@ -38,6 +38,7 @@ import org.eclipse.sirius.components.diagrams.description.NodeDescription;
 import org.eclipse.sirius.components.diagrams.events.RemoveEdgeEvent;
 import org.eclipse.sirius.components.representations.Failure;
 import org.eclipse.sirius.components.representations.IStatus;
+import org.eclipse.sirius.components.representations.Message;
 import org.eclipse.sirius.components.representations.RepresentationVariables;
 import org.eclipse.sirius.components.representations.Success;
 import org.eclipse.sirius.components.representations.VariableManager;
@@ -99,10 +100,21 @@ public class DeleteFromDiagramService implements IDeleteFromDiagramService {
                 .reduce(
                         new Success(),
                         (currentStatus, nextStatus) -> {
-                            if (currentStatus instanceof Failure || nextStatus instanceof Failure) {
-                                return new Failure("");
+                            List<Message> messages = new ArrayList<>();
+                            if (currentStatus instanceof Success success) {
+                                messages.addAll(success.getMessages());
+                            } else if (currentStatus instanceof Failure failure) {
+                                messages.addAll(failure.getMessages());
                             }
-                            return currentStatus;
+                            if (nextStatus instanceof Success success) {
+                                messages.addAll(success.getMessages());
+                            } else if (nextStatus instanceof Failure failure) {
+                                messages.addAll(failure.getMessages());
+                            }
+                            if (currentStatus instanceof Failure || nextStatus instanceof Failure) {
+                                return new Failure(messages);
+                            }
+                            return new Success(messages);
                         }
                 );
 

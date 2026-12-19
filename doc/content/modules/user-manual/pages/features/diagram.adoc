@@ -192,6 +192,16 @@ A confirmation dialog appears when you delete from the model, unless you disable
 image::manage-elements-semantic-deletion.png[Semantic Deletion]
 ====
 
+To delete several model elements at once, select them before invoking *Delete from model*.
+Deleting a model element also affects other representations that display it.
+See xref:user-manual:hands-on/how-tos/model-management.adoc#delete-element[Delete an element] for the complete procedure.
+
+When using *Delete from model*, the operation can report information, warnings, or errors depending on the domain.
+A warning can accompany a successful deletion.
+
+When several elements are selected, feedback from all deletions is preserved in deletion order.
+If one deletion fails, feedback from the other deletions is still available.
+
 [TIP]
 ====
 The confirmation preference is stored in your browser’s local storage.

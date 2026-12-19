@@ -12,6 +12,10 @@ image::editor-left-panel-explorer.png[{workbench} Left panel Explorer]
 
 image::project-semantic-model.drawio.svg[{workbench} Explorer Content]
 
+Depending on how the application is configured, some items may show icons with optional text on the right of the row.
+These decorators convey information about the item, such as validation status.
+For Papaya tasks, a flag shows the priority and a checkmark identifies completed tasks.
+
 == {explorer-view} Toolbar
 
 At the top of the {explorer-view}, a toolbar provides quick access to essential actions:
@@ -36,6 +40,16 @@ Users can select any item in the {explorer-view}:
 
 * Selecting a *Semantic Element*: Displays its properties in the xref:features/details-view.adoc[Details] view.
 * Selecting a *Representation*: Opens it in a new tab or focuses on an existing tab where it was already open.
+
+== Selection synchronization
+
+Selecting an element from inside a representation (for example, a diagram) does not automatically select it in the {explorer-view}.
+To apply the selection to the {explorer-view}, click on the _Select_ button in the {explorer-view} toolbar (the "target" icon).
+If any selected elements are hidden, the {explorer-view} expands the tree to reveal and select them.
+
+Conversely, selecting an element in the {explorer-view} does not automatically select it in the current representation.
+To apply the selection to the current representation, open the context menu of the selected element in the _{explorer-view}_, open the _Show in_ section and select the representation.
+This can also be used to "push" the {explorer-view}'s selection to e.g. the {details-view} when it is pinned (and thus does not automatically update when the selection changes).
 
 == {explorer-menu}
 

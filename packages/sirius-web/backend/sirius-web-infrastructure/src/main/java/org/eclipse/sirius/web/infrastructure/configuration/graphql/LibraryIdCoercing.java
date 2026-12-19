@@ -42,7 +42,7 @@ public class LibraryIdCoercing implements Coercing<LibraryId, String> {
     @Override
     public LibraryId parseValue(Object input) throws CoercingParseValueException {
         if (input instanceof String value) {
-            Optional<LibraryId> optionalLibraryId = this.parse(value);
+            Optional<LibraryId> optionalLibraryId = LibraryId.fromString(value);
             if (optionalLibraryId.isPresent()) {
                 return optionalLibraryId.get();
             }
@@ -59,7 +59,7 @@ public class LibraryIdCoercing implements Coercing<LibraryId, String> {
     @Override
     public LibraryId parseLiteral(Object input) throws CoercingParseLiteralException {
         if (input instanceof StringValue stringValue) {
-            Optional<LibraryId> optionalLibraryId = this.parse(stringValue.getValue());
+            Optional<LibraryId> optionalLibraryId = LibraryId.fromString(stringValue.getValue());
             if (optionalLibraryId.isPresent()) {
                 return optionalLibraryId.get();
             }
@@ -71,16 +71,6 @@ public class LibraryIdCoercing implements Coercing<LibraryId, String> {
         }
         CoercingParseValueException coercingParseValueException = new CoercingParseValueException("Expected a library identifier formatted as namespace:name@version.");
         throw  coercingParseValueException;
-    }
-
-    private Optional<LibraryId> parse(String value) {
-        Optional<LibraryId> result = Optional.empty();
-        int versionSeparator = value.lastIndexOf('@');
-        int nameSeparator = value.indexOf(':');
-        if (nameSeparator > 0 && versionSeparator > nameSeparator) {
-            result = Optional.of(new LibraryId(value.substring(0, nameSeparator), value.substring(nameSeparator + 1, versionSeparator), value.substring(versionSeparator + 1)));
-        }
-        return result;
     }
 
     private Optional<LibraryId> parse(Map<?, ?> value) {

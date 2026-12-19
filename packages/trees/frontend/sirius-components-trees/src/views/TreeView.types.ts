@@ -14,6 +14,7 @@
 import { GQLStyledString } from '@eclipse-sirius/sirius-components-core';
 import React from 'react';
 import { TreeItemActionProps } from '../treeitems/TreeItemAction.types';
+
 export interface TreeViewProps {
   editingContextId: string;
   readOnly: boolean;
@@ -51,10 +52,16 @@ export interface GQLTreeItem {
   label: GQLStyledString;
   kind: string;
   iconURL: [string];
+  decorators: GQLTreeItemDecorator[];
   hasChildren: boolean;
   children: GQLTreeItem[];
   expanded: boolean;
   editable: boolean;
   deletable: boolean;
   selectable: boolean;
+}
+
+export interface GQLTreeItemDecorator {
+  iconURLs: string[];
+  label: string;
 }

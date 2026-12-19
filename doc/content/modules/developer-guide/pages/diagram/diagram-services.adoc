@@ -1,5 +1,85 @@
 = Diagram Services
 
+== Custom diagram interactions
+
+Use `IDiagramEventHandler` to implement a custom operation targeting an existing diagram.
+A handler runs on the diagram's editing-context event processor, so it can safely read the current `DiagramContext` and coordinate a diagram refresh with the resulting semantic change.
+
+A complete interaction has four parts:
+
+- Define an immutable input record implementing `IDiagramInput`.
+It must include at least the correlation `id`, `editingContextId`, and `representationId`.
+- Expose a GraphQL mutation and data fetcher.
+The data fetcher converts the GraphQL input to the Java input and dispatches it with `IEditingContextDispatcher.dispatchMutation`.
+- Register a Spring bean implementing `IDiagramEventHandler`.
+- Invoke the mutation from the frontend and handle its payload.
+
+[source,java]
+----
+public record ApplyCustomDiagramBehaviorInput(
+    UUID id,
+    String editingContextId,
+    String representationId,
+    String elementId
+) implements IDiagramInput {
+}
+----
+
+[source,java]
+----
+@Service
+public class ApplyCustomDiagramBehaviorEventHandler implements IDiagramEventHandler {
+
+    @Override
+    public boolean canHandle(IEditingContext editingContext, IDiagramInput input) {
+        return input instanceof ApplyCustomDiagramBehaviorInput;
+    }
+
+    @Override
+    public void handle(
+            One<IPayload> payloadSink,
+            Many<ChangeDescription> changeDescriptionSink,
+            IEditingContext editingContext,
+            DiagramContext diagramContext,
+            IDiagramInput input) {
+        if (input instanceof ApplyCustomDiagramBehaviorInput customInput) {
+            // Use the payload sink to return a success or error
+            payloadSink.tryEmitValue(new SuccessPayload(customInput.id()));
+            changeDescriptionSink.tryEmitNext(new ChangeDescription(
+                ChangeKind.SEMANTIC_CHANGE,
+                customInput.representationId(),
+                customInput
+            ));
+        } else {
+            payloadSink.tryEmitValue(new ErrorPayload(input.id(), "Unsupported diagram input"));
+            changeDescriptionSink.tryEmitNext(new ChangeDescription(
+                ChangeKind.NOTHING,
+                input.representationId(),
+                input
+            ));
+        }
+    }
+}
+----
+
+The diagram event processor selects the first handler whose `canHandle` method returns `true`.
+Handlers must therefore claim a distinct input type; do not use broad predicates that can overlap with another handler.
+
+The handler must emit both:
+
+* one `IPayload`, using the same correlation ID as the input for the frontend
+* one `ChangeDescription`, which determines the impact of the changes made and which will be used to determine whether and how the diagram or other representations should be refreshed.
+
+Use `ChangeKind.SEMANTIC_CHANGE` after changing semantic data so that affected diagrams refresh.
+Use an appropriate `DiagramChangeKind` for diagram-only state, such as layout or appearance changes.
+Use `ChangeKind.NOTHING` when the operation fails without changing state.
+
+[WARNING]
+====
+Do not mutate diagram internals or access `DiagramEventProcessor` directly.
+====
+
+
 == Palette
 
 The palette computed in a diagram can be customized by using a service implementing either of those interfaces:

@@ -34,7 +34,11 @@ import org.eclipse.sirius.components.diagrams.description.EdgeDescription;
 import org.eclipse.sirius.components.diagrams.description.NodeDescription;
 import org.eclipse.sirius.components.diagrams.events.IDiagramEvent;
 import org.eclipse.sirius.components.diagrams.events.RemoveEdgeEvent;
+import org.eclipse.sirius.components.representations.Failure;
 import org.eclipse.sirius.components.representations.IRepresentationDescription;
+import org.eclipse.sirius.components.representations.IStatus;
+import org.eclipse.sirius.components.representations.Message;
+import org.eclipse.sirius.components.representations.MessageLevel;
 import org.eclipse.sirius.components.representations.Success;
 import org.junit.jupiter.api.Test;
 
@@ -123,5 +127,63 @@ public class DeleteFromDiagramServiceTests {
         assertThat(diagramEvent).isInstanceOf(RemoveEdgeEvent.class);
         RemoveEdgeEvent removeEdgeEvent = (RemoveEdgeEvent) diagramEvent;
         assertThat(removeEdgeEvent.getEdgeIds()).contains(EDGE_ID);
+    }
+
+    @Test
+    public void givenTwoSuccessfulDeletionsWhenDeletingElementsThenAllMessagesArePreserved() {
+        var firstMessage = new Message("First success", MessageLevel.INFO);
+        var secondMessage = new Message("Second success", MessageLevel.INFO);
+
+        var status = this.deleteElements(List.of(new Success(List.of(firstMessage)), new Success(List.of(secondMessage))));
+
+        assertThat(status).isInstanceOfSatisfying(Success.class, success -> assertThat(success.getMessages()).containsExactly(firstMessage, secondMessage));
+    }
+
+    @Test
+    public void givenSuccessThenFailureWhenDeletingElementsThenAllMessagesArePreserved() {
+        var firstMessage = new Message("First success", MessageLevel.INFO);
+        var secondMessage = new Message("Second failure", MessageLevel.ERROR);
+
+        var status = this.deleteElements(List.of(new Success(List.of(firstMessage)), new Failure(List.of(secondMessage))));
+
+        assertThat(status).isInstanceOfSatisfying(Failure.class, failure -> assertThat(failure.getMessages()).containsExactly(firstMessage, secondMessage));
+    }
+
+    @Test
+    public void givenFailureThenSuccessWhenDeletingElementsThenAllMessagesArePreserved() {
+        var firstMessage = new Message("First failure", MessageLevel.ERROR);
+        var secondMessage = new Message("Second success", MessageLevel.INFO);
+
+        var status = this.deleteElements(List.of(new Failure(List.of(firstMessage)), new Success(List.of(secondMessage))));
+
+        assertThat(status).isInstanceOfSatisfying(Failure.class, failure -> assertThat(failure.getMessages()).containsExactly(firstMessage, secondMessage));
+    }
+
+    @Test
+    public void givenTwoFailedDeletionsWhenDeletingElementsThenAllMessagesArePreserved() {
+        var firstMessage = new Message("First failure", MessageLevel.ERROR);
+        var secondMessage = new Message("Second failure", MessageLevel.ERROR);
+
+        var status = this.deleteElements(List.of(new Failure(List.of(firstMessage)), new Failure(List.of(secondMessage))));
+
+        assertThat(status).isInstanceOfSatisfying(Failure.class, failure -> assertThat(failure.getMessages()).containsExactly(firstMessage, secondMessage));
+    }
+
+    private IStatus deleteElements(List<IStatus> statuses) {
+        var statusIterator = statuses.iterator();
+        var descriptionService = new IDiagramDescriptionService.NoOp() {
+            @Override
+            public Optional<NodeDescription> findNodeDescriptionById(DiagramDescription diagramDescription, String nodeDescriptionId) {
+                var nodeDescription = DeleteFromDiagramServiceTests.this.diagramDescriptionService.findNodeDescriptionById(diagramDescription, nodeDescriptionId);
+                return nodeDescription.map(description -> NodeDescription.newNodeDescription(description)
+                        .deleteHandler(variableManager -> statusIterator.next())
+                        .build());
+            }
+        };
+        var service = new DeleteFromDiagramService(this.objectSearchService, this.diagramQueryService, descriptionService, this.representationDescriptionSearchService,
+                new ICollaborativeDiagramMessageService.NoOp());
+        var diagramContext = new DiagramContext(new TestDiagramBuilder().getDiagram(UUID.randomUUID().toString()));
+
+        return service.deleteFromDiagram(new IEditingContext.NoOp(), diagramContext, List.of(NODE_ID, NODE_ID), List.of());
     }
 }

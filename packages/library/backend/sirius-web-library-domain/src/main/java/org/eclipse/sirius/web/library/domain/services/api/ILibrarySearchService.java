@@ -40,5 +40,7 @@ public interface ILibrarySearchService {
 
     Optional<Library> findBySemanticData(AggregateReference<SemanticData, UUID> semanticData);
 
+    List<Library> findAllBySemanticData(List<AggregateReference<SemanticData, UUID>> semanticData);
+
     Page<Library> findAllByNamespaceAndName(String namespace, String name, Pageable pageable);
 }
