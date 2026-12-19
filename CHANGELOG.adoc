@@ -32,6 +32,10 @@
 - [releng] Switch to `@vitest/coverage-v8` 5.1.2
 - [releng] Switch to https://github.com/vitejs/vite-plugin-react/releases/tag/plugin-react%406.3.1[`@vitejs/plugin-react` 6.3.1].
 - [releng] Switch to https://github.com/remix-run/react-router/releases/tag/react-router%407.18.7[React Router 7.18.7]
+- [releng] Switch to https://github.com/bvaughn/react-resizable-panels/releases/tag/v4.27.2[`react-resizable-panels` 4.27.2]
+- [releng] Switch to https://github.com/bvaughn/react-window/releases/tag/2.5.5[`react-window` 2.5.5]
+- [releng] Switch to https://github.com/react-grid-layout/react-resizable/releases/tag/4.0.2[`react-resizable` 4.0.2]
+- [releng] Switch to https://github.com/react-grid-layout/react-draggable/releases/tag/v4.7.2[`react-draggable` 4.7.2]
 
 
 === Bug fixes
