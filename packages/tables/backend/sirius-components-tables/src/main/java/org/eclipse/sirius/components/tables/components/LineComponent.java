@@ -31,7 +31,6 @@ import org.eclipse.sirius.components.tables.descriptions.IconLabelCellDescriptio
 import org.eclipse.sirius.components.tables.descriptions.LineDescription;
 import org.eclipse.sirius.components.tables.descriptions.MultiSelectCellDescription;
 import org.eclipse.sirius.components.tables.descriptions.SelectCellDescription;
-import org.eclipse.sirius.components.tables.descriptions.TableDescription;
 import org.eclipse.sirius.components.tables.descriptions.TextareaCellDescription;
 import org.eclipse.sirius.components.tables.descriptions.TextfieldCellDescription;
 import org.eclipse.sirius.components.tables.elements.LineElementProps;
@@ -63,8 +62,6 @@ public class LineComponent implements IComponent {
         var index = 0;
         for (Object semanticElement : this.props.semanticRowElements()) {
             VariableManager lineVariableManager = variableManager.createChild();
-            variableManager.get(VariableManager.SELF, Object.class)
-                    .ifPresent(tableTargetObject -> lineVariableManager.put(TableDescription.TABLE_TARGET_OBJECT, tableTargetObject));
             lineVariableManager.put(VariableManager.SELF, semanticElement);
             lineVariableManager.put("rowIndex", index++);
 

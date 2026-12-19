@@ -122,8 +122,8 @@ public class PapayaViewTableControllerIntegrationTests extends AbstractIntegrati
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a view table, row expressions can access the row and the table target")
-    public void givenViewTableWhenRowsAreRenderedThenRowExpressionsCanAccessTableTarget() {
+    @DisplayName("Given a view table, a row service can access the table target through the variable manager")
+    public void givenViewTableWhenRowsAreRenderedThenRowServicesCanAccessTheParentContext() {
         var flux = this.givenSubscriptionToMinimalViewTableRepresentation();
         Consumer<Object> tableContentConsumer = assertRefreshedTableThat(table -> {
             assertThat(table.getLines()).isNotEmpty();
