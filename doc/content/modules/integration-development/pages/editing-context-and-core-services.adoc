@@ -133,6 +133,69 @@ public class RenameTaskEventHandler implements IEditingContextEventHandler {
 Dispatch this input with `dispatchMutation` from the component handling the mutation.
 
 
+== Adding a new type of semantic object
+
+Any object can become a semantic object in Sirius Web.
+A semantic object can be the target of a representation, a node in a diagram, a tree item, an object displayed in the Details view, a selection in to the frontend and much more.
+
+To ensure that a custom object is treated as a semantic object, contribute Spring services implementing both `IIdentityServiceDelegate` and `IObjectSearchServiceDelegate`.
+The identity delegate must provide a stable identifier with `IIdentityServiceDelegate#getId` and the object-search delegate must resolve that identifier with `IObjectSearchServiceDelegate#getObject` in the relevant `IEditingContext`.
+
+The two delegates must agree on the identifier format.
+Their `canHandle` methods must select the intended object type and identifiers without overlapping with other delegates.
+Sirius Web uses the composed `IIdentityService` and `IObjectSearchService` to invoke the first matching delegate, falling back to their default services when no delegate handles the object or identifier.
+
+The following example makes a `Task` domain object semantic.
+It uses the `task:` prefix to ensure that the identifier handled by the object-search delegate is unambiguous.
+`TaskRepository` represents a downstream service that searches tasks using the editing context ID.
+
+[source,java]
+----
+@Service
+public class TaskIdentityServiceDelegate implements IIdentityServiceDelegate {
+
+    @Override
+    public boolean canHandle(Object object) {
+        return object instanceof Task;
+    }
+
+    @Override
+    public String getId(Object object) {
+        if (object instanceof Task task) {
+            return "task:" + task.getId();
+        }
+        return "";
+    }
+
+    @Override
+    public String getKind(Object object) {
+        return "Task";
+    }
+}
+
+@Service
+public class TaskObjectSearchServiceDelegate implements IObjectSearchServiceDelegate {
+
+    private final TaskRepository taskRepository;
+
+    public TaskObjectSearchServiceDelegate(TaskRepository taskRepository) {
+        this.taskRepository = Objects.requireNonNull(taskRepository);
+    }
+
+    @Override
+    public boolean canHandle(IEditingContext editingContext, String objectId) {
+        return objectId.startsWith("task:");
+    }
+
+    @Override
+    public Optional<Object> getObject(IEditingContext editingContext, String objectId) {
+        String taskId = objectId.substring("task:".length());
+        return this.taskRepository.findByEditingContextIdAndTaskId(editingContext.getId(), taskId)
+                .map(Object.class::cast);
+    }
+}
+----
+
 == Customizing object labels
 
 To customize the label of a domain object wherever `ILabelService` is used, contribute an `ILabelServiceDelegate` as a Spring service.
