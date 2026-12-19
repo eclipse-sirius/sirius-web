@@ -23,6 +23,7 @@
 * xref:integration-development:tree/tree-services.adoc[]
 * xref:integration-development:tree/explorer-extension-capabilities.adoc[]
 * xref:integration-development:custom-widget.adoc[]
+* xref:integration-development:omnibox.adoc[]
 * xref:integration-development:hands-on/how-tos/how-tos.adoc[]
 ** xref:integration-development:hands-on/how-tos/embed-sirius-components.adoc[]
 ** xref:integration-development:hands-on/how-tos/allow-large-uploads.adoc[]
