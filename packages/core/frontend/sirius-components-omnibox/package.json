@@ -58,7 +58,7 @@
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "react-i18next": "16.2.3",
-    "react-router-dom": "6.26.0",
+    "react-router-dom": "7.18.7",
     "typescript": "5.4.5",
     "vite": "8.4.2"
   }
