@@ -39,7 +39,7 @@
     "react-dom": "19.2.8",
     "react-i18next": "16.2.3",
     "tss-react": "4.9.16",
-    "react-resizable-panels": "4.11.2"
+    "react-resizable-panels": "4.27.2"
   },
   "devDependencies": {
     "@apollo/client": "3.14.1",
@@ -57,7 +57,7 @@
     "react-dom": "19.2.8",
     "react-i18next": "16.2.3",
     "tss-react": "4.9.16",
-    "react-resizable-panels": "4.11.2",
+    "react-resizable-panels": "4.27.2",
     "typescript": "5.4.5",
     "vite": "8.4.2",
     "vitest": "5.1.2"

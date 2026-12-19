@@ -170,7 +170,7 @@
     "notistack": "3.0.2",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "react-resizable-panels": "4.11.2",
+    "react-resizable-panels": "4.27.2",
     "reflect-metadata": "0.1.13",
     "subscriptions-transport-ws": "0.11.0",
     "uuid": "8.3.2",

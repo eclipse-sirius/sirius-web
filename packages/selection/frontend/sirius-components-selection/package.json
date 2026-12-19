@@ -39,8 +39,8 @@
     "@eclipse-sirius/sirius-components-trees": "*",
     "@mui/material": "7.3.10",
     "@mui/icons-material": "7.3.10",
-    "react-draggable": "4.7.1",
-    "react-resizable": "3.0.5",
+    "react-draggable": "4.7.2",
+    "react-resizable": "4.0.2",
     "elkjs": "0.11.0",
     "html-to-image": "1.11.11",
     "pathfinding": "0.4.18",
@@ -51,7 +51,7 @@
     "react-dom": "19.2.8",
     "react-i18next": "16.2.3",
     "tss-react": "4.9.16",
-    "react-resizable-panels": "4.11.2"
+    "react-resizable-panels": "4.27.2"
   },
   "devDependencies": {
     "@apollo/client": "3.14.1",
@@ -64,10 +64,9 @@
     "@eclipse-sirius/sirius-components-tsconfig": "*",
     "@mui/material": "7.3.10",
     "@mui/icons-material": "7.3.10",
-    "react-draggable": "4.7.1",
-    "react-resizable": "3.0.5",
+    "react-draggable": "4.7.2",
+    "react-resizable": "4.0.2",
     "@types/react": "19.2.0",
-    "@types/react-resizable": "3.0.8",
     "@vitejs/plugin-react": "6.3.1",
     "elkjs": "0.11.0",
     "html-to-image": "1.11.11",
@@ -79,7 +78,7 @@
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "react-i18next": "16.2.3",
-    "react-resizable-panels": "4.11.2",
+    "react-resizable-panels": "4.27.2",
     "tss-react": "4.9.16",
     "typescript": "5.4.5",
     "vite": "8.4.2"
