@@ -1,0 +1,95 @@
+= Omnibox
+
+The workbench omnibox lets users quickly find commands and search the current project.
+Users open it with kbd:[Ctrl+K] on Windows and Linux, or kbd:[Cmd+K] on macOS.
+
+When the omnibox opens or its query changes, the frontend queries `Viewer#.#workbenchOmniboxCommands` with the editing context ID, the current selection, and the query.
+The backend asks every `IWorkbenchOmniboxCommandProvider` for applicable commands, filters them case-insensitively by their labels, orders them, and returns them to the frontend.
+When a user chooses a command, the frontend calls the `executeWorkbenchOmniboxCommand` mutation.
+The mutation is handled by the first `IWorkbenchOmniboxCommandHandler` whose `canHandle` method returns `true`.
+
+Use a command provider to make a command available and a command handler to perform its backend action.
+Give each command a stable, application-specific ID, and ensure that exactly one handler accepts that ID.
+
+== Contribute a command
+
+Register Spring services implementing `IWorkbenchOmniboxCommandProvider` and `IWorkbenchOmniboxCommandHandler`.
+The provider receives the editing context ID, the selected object IDs, and the current query.
+Return an empty list when the command is not available for that editing context or selection.
+Although the query is available to providers, the omnibox applies its standard label filtering after collecting their commands.
+
+`OmniboxCommand` contains an ID, a label, a list of icon URLs, and a description.
+The label and description are displayed in the omnibox; icons can be application resources such as `/omnibox/create.svg`.
+
+The following Papaya example contributes a command to create a sample project.
+It only offers the command for Papaya-capable editing contexts.
+
+[source,java]
+----
+@Service
+public class PapayaCreateSampleProjectCommandProvider implements IWorkbenchOmniboxCommandProvider {
+
+    public static final String CREATE_SAMPLE_PROJECT_COMMAND_ID = "create_papaya_sample_project";
+
+    private final IPapayaCapableEditingContextPredicate papayaCapableEditingContextPredicate;
+
+    public PapayaCreateSampleProjectCommandProvider(IPapayaCapableEditingContextPredicate papayaCapableEditingContextPredicate) {
+        this.papayaCapableEditingContextPredicate = Objects.requireNonNull(papayaCapableEditingContextPredicate);
+    }
+
+    @Override
+    public List<OmniboxCommand> getCommands(String editingContextId, List<String> selectedObjectIds, String query) {
+        if (this.papayaCapableEditingContextPredicate.test(editingContextId)) {
+            return List.of(new OmniboxCommand(
+                    CREATE_SAMPLE_PROJECT_COMMAND_ID,
+                    "Create Sample Papaya Project",
+                    List.of("/omnibox/create.svg"),
+                    "Create a sample Papaya project"
+            ));
+        }
+        return List.of();
+    }
+}
+----
+
+The handler recognizes the same stable ID and delegates the work to the editing context.
+`ExecuteWorkbenchOmniboxCommandInput` provides the request ID, editing context ID, selected object IDs, and command ID, so a handler can use the selection when its command needs it.
+
+[source,java]
+----
+@Service
+public class PapayaCreateSampleProjectCommandHandler implements IWorkbenchOmniboxCommandHandler {
+
+    private final IEditingContextDispatcher editingContextDispatcher;
+
+    public PapayaCreateSampleProjectCommandHandler(IEditingContextDispatcher editingContextDispatcher) {
+        this.editingContextDispatcher = Objects.requireNonNull(editingContextDispatcher);
+    }
+
+    @Override
+    public boolean canHandle(ExecuteWorkbenchOmniboxCommandInput input) {
+        return Objects.equals(
+                input.commandId(),
+                PapayaCreateSampleProjectCommandProvider.CREATE_SAMPLE_PROJECT_COMMAND_ID
+            );
+    }
+
+    @Override
+    public IPayload handle(ExecuteWorkbenchOmniboxCommandInput input) {
+        var commandInput = new PapayaCreateSampleProjectInput(input.id());
+        return this.editingContextDispatcher
+                .dispatchMutation(input.editingContextId(), commandInput)
+                .block();
+    }
+}
+----
+
+In your own handler, dispatch the application operation or return an appropriate `IPayload` directly.
+For a successful command, `ExecuteWorkbenchOmniboxCommandSuccessPayload` can return feedback messages and an optional replacement workbench selection.
+Return an error payload when the operation cannot be completed.
+
+== Commands that depend on the selection
+
+Commands may require a selected object.
+For example, the built-in representation creation provider returns no commands when `selectedObjectIds` is empty, and its handler checks the same constraint before executing.
+Apply availability checks in both the provider and handler: the provider keeps unavailable commands out of the UI, while the handler protects the mutation endpoint from requests that no longer satisfy the command's preconditions.
