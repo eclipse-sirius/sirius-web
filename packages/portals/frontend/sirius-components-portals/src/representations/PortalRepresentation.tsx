@@ -20,7 +20,7 @@ import AddIcon from '@mui/icons-material/Add';
 import Typography from '@mui/material/Typography';
 import { useTheme } from '@mui/material/styles';
 import { ForwardedRef, forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
-import GridLayout, { Layout, LayoutItem, WidthProvider } from 'react-grid-layout';
+import GridLayout, { getCompactor, Layout, LayoutItem, useContainerWidth } from 'react-grid-layout';
 import 'react-grid-layout/css/styles.css';
 import 'react-resizable/css/styles.css';
 import { makeStyles } from 'tss-react/mui';
@@ -51,8 +51,6 @@ const usePortalRepresentationStyles = makeStyles()((theme) => ({
   },
 }));
 
-const ResponsiveGridLayout = WidthProvider(GridLayout);
-
 const getFirstDroppedElementId = (event): string | null => {
   const dragSourcesStringified = event.dataTransfer.getData(DRAG_SOURCES_TYPE);
   if (dragSourcesStringified) {
@@ -74,6 +72,7 @@ export const PortalRepresentation = forwardRef<WorkbenchMainRepresentationHandle
     const theme = useTheme();
     const { classes } = usePortalRepresentationStyles();
     const domNode = useRef<HTMLDivElement>(null);
+    const { width, containerRef, mounted } = useContainerWidth();
     const { addErrorMessage } = useMultiToast();
     const { portal, complete, message } = usePortal(editingContextId, representationId);
 
@@ -221,27 +220,37 @@ export const PortalRepresentation = forwardRef<WorkbenchMainRepresentationHandle
           portalMode={mode}
           setPortalMode={(newMode) => setMode(newMode)}
         />
-        <ResponsiveGridLayout
-          data-testid="portal-grid-layout"
-          className="layout"
-          rowHeight={cellSize}
-          autoSize={true}
-          margin={[parseInt(theme.spacing(1)), parseInt(theme.spacing(1))]}
-          compactType={portalHasViews ? 'vertical' : null}
-          draggableHandle=".draggable"
-          isDraggable={mode === 'edit'}
-          isResizable={mode === 'edit'}
-          isDroppable={mode === 'edit'}
-          allowOverlap={!portalHasViews}
-          droppingItem={{ i: 'drop-item', w: 4, h: 6 }}
-          onDrop={(_layout: Layout, item: LayoutItem, event: Event) => {
-            if (mode !== 'read-only') {
-              handleDrop(event, item);
-            }
-          }}
-          onLayoutChange={handleLayoutChange}>
-          {items}
-        </ResponsiveGridLayout>
+        <div ref={containerRef}>
+          {mounted && (
+            <GridLayout
+              data-testid="portal-grid-layout"
+              className="layout"
+              width={width}
+              gridConfig={{
+                rowHeight: cellSize,
+                margin: [parseInt(theme.spacing(1)), parseInt(theme.spacing(1))],
+              }}
+              autoSize={true}
+              compactor={getCompactor('vertical', !portalHasViews)}
+              dragConfig={{
+                handle: '.draggable',
+                enabled: mode === 'edit',
+              }}
+              resizeConfig={{ enabled: mode === 'edit' }}
+              dropConfig={{
+                enabled: mode === 'edit',
+                defaultItem: { i: 'drop-item', w: 4, h: 6 },
+              }}
+              onDrop={(_layout: Layout, item: LayoutItem | undefined, event: Event) => {
+                if (mode !== 'read-only' && item) {
+                  handleDrop(event, item);
+                }
+              }}
+              onLayoutChange={handleLayoutChange}>
+              {items}
+            </GridLayout>
+          )}
+        </div>
       </div>
     );
   }
