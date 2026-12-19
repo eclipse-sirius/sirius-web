@@ -12,11 +12,14 @@
  *******************************************************************************/
 package org.eclipse.sirius.components.view.emf.table;
 
+import static org.eclipse.sirius.components.view.emf.form.ViewFormDescriptionConverter.VARIABLE_MANAGER;
+
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Function;
 
 import org.eclipse.sirius.components.interpreter.AQLInterpreter;
+import org.eclipse.sirius.components.interpreter.Result;
 import org.eclipse.sirius.components.representations.VariableManager;
 import org.eclipse.sirius.components.tables.descriptions.LineDescription;
 import org.eclipse.sirius.components.tables.descriptions.PaginatedData;
@@ -46,26 +49,31 @@ public class RowDescriptionConverter {
                 .targetObjectIdProvider(this.semanticTargetIdProvider)
                 .targetObjectKindProvider(this.semanticTargetKindProvider)
                 .semanticElementsProvider(this.getRowSemanticElementsProvider(rowDescription, interpreter))
-                .headerLabelProvider(variableManager -> this.evaluateString(interpreter, variableManager, rowDescription.getHeaderLabelExpression()))
-                .headerIconURLsProvider(new ViewIconURLsProvider(interpreter, rowDescription.getHeaderIconExpression()))
-                .headerIndexLabelProvider(variableManager -> this.evaluateString(interpreter, variableManager, rowDescription.getHeaderIndexLabelExpression()))
-                .isResizablePredicate(variableManager -> interpreter.evaluateExpression(variableManager.getVariables(), rowDescription.getIsResizableExpression()).asBoolean().orElse(false))
-                .initialHeightProvider(variableManager -> interpreter.evaluateExpression(variableManager.getVariables(), rowDescription.getInitialHeightExpression()).asInt().orElse(-1))
-                .depthLevelProvider(variableManager -> interpreter.evaluateExpression(variableManager.getVariables(), rowDescription.getDepthLevelExpression()).asInt().orElse(0))
-                .hasChildrenProvider(variableManager -> interpreter.evaluateExpression(variableManager.getVariables(), rowDescription.getHasChildrenExpression()).asBoolean().orElse(false))
+                .headerLabelProvider(variableManager -> this.evaluate(interpreter, variableManager, rowDescription.getHeaderLabelExpression()).asString().orElse(""))
+                .headerIconURLsProvider(new ViewIconURLsProvider(interpreter, rowDescription.getHeaderIconExpression()).compose(this::createExpressionContext))
+                .headerIndexLabelProvider(variableManager -> this.evaluate(interpreter, variableManager, rowDescription.getHeaderIndexLabelExpression()).asString().orElse(""))
+                .isResizablePredicate(variableManager -> this.evaluate(interpreter, variableManager, rowDescription.getIsResizableExpression()).asBoolean().orElse(false))
+                .initialHeightProvider(variableManager -> this.evaluate(interpreter, variableManager, rowDescription.getInitialHeightExpression()).asInt().orElse(-1))
+                .depthLevelProvider(variableManager -> this.evaluate(interpreter, variableManager, rowDescription.getDepthLevelExpression()).asInt().orElse(0))
+                .hasChildrenProvider(variableManager -> this.evaluate(interpreter, variableManager, rowDescription.getHasChildrenExpression()).asBoolean().orElse(false))
                 .build();
     }
 
     private Function<VariableManager, PaginatedData> getRowSemanticElementsProvider(org.eclipse.sirius.components.view.table.RowDescription elementDescription, AQLInterpreter interpreter) {
-        return variableManager -> interpreter.evaluateExpression(variableManager.getVariables(), elementDescription.getSemanticCandidatesExpression())
+        return variableManager -> this.evaluate(interpreter, variableManager, elementDescription.getSemanticCandidatesExpression())
                 .asObject()
                 .filter(PaginatedData.class::isInstance)
                 .map(PaginatedData.class::cast)
                 .orElseGet(() -> new PaginatedData(List.of(), false, false, 0));
     }
 
+    private VariableManager createExpressionContext(VariableManager variableManager) {
+        VariableManager childVariableManager = variableManager.createChild();
+        childVariableManager.put(VARIABLE_MANAGER, variableManager);
+        return childVariableManager;
+    }
 
-    private String evaluateString(AQLInterpreter interpreter, VariableManager variableManager, String expression) {
-        return interpreter.evaluateExpression(variableManager.getVariables(), expression).asString().orElse("");
+    private Result evaluate(AQLInterpreter interpreter, VariableManager variableManager, String expression) {
+        return interpreter.evaluateExpression(this.createExpressionContext(variableManager).getVariables(), expression);
     }
 }

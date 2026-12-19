@@ -12,18 +12,23 @@
  *******************************************************************************/
 package org.eclipse.sirius.web.services.tables;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
+import org.eclipse.emf.ecore.EObject;
 import org.eclipse.emf.ecore.util.EcoreUtil;
 import org.eclipse.sirius.components.core.api.IEditingContext;
 import org.eclipse.sirius.components.core.api.IEditingContextProcessor;
 import org.eclipse.sirius.components.emf.ResourceMetadataAdapter;
 import org.eclipse.sirius.components.emf.services.IDAdapter;
 import org.eclipse.sirius.components.emf.services.JSONResourceFactory;
+import org.eclipse.sirius.components.representations.RepresentationVariables;
+import org.eclipse.sirius.components.representations.VariableManager;
 import org.eclipse.sirius.components.view.View;
 import org.eclipse.sirius.components.view.builder.generated.table.TableBuilders;
 import org.eclipse.sirius.components.view.builder.generated.view.ViewBuilder;
+import org.eclipse.sirius.components.view.emf.IJavaServiceProvider;
 import org.eclipse.sirius.components.view.emf.table.TableIdProvider;
 import org.eclipse.sirius.components.view.table.TableDescription;
 import org.eclipse.sirius.emfjson.resource.JsonResource;
@@ -40,7 +45,7 @@ import org.springframework.stereotype.Service;
 @Service
 @Conditional(OnStudioTests.class)
 @SuppressWarnings("checkstyle:MultipleStringLiterals")
-public class MinimalViewTableDescriptionProvider implements IEditingContextProcessor {
+public class MinimalViewTableDescriptionProvider implements IEditingContextProcessor, IJavaServiceProvider {
 
     private final TableIdProvider tableIdProvider;
 
@@ -91,6 +96,7 @@ public class MinimalViewTableDescriptionProvider implements IEditingContextProce
         var rowDescription = new TableBuilders().newRowDescription()
                 .semanticCandidatesExpression(
                         "aql:self.eAllContents()->toPaginatedData(cursor,direction,size)")
+                .headerLabelExpression("aql:variableManager.parentSelf().name + ' / ' + self.name")
                 .depthLevelExpression("0")
                 .build();
 
@@ -114,4 +120,20 @@ public class MinimalViewTableDescriptionProvider implements IEditingContextProce
         return this.tableDescription;
     }
 
+    @Override
+    public List<Class<?>> getServiceClasses(View candidate) {
+        if (candidate == this.view) {
+            return List.of(RowServices.class);
+        }
+        return List.of();
+    }
+
+    /**
+     * Java service contributed to the minimal table view.
+     */
+    public static class RowServices {
+        public EObject parentSelf(VariableManager manager) {
+            return manager.getParent().get(RepresentationVariables.SELF.name(), EObject.class).orElseThrow();
+        }
+    }
 }

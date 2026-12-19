@@ -86,6 +86,15 @@ When authoring the `semanticCandidatesExpression` remember that pagination and f
 * `activeRowFilterIds` — identifiers of row filters toggled on in the toolbar.
 * `expandedIds` — semantic identifiers of rows currently expanded when hierarchical sub rows are enabled.
 
+=== Row rendering
+
+* `self`: The object represented by the current row of the table.
+* `variableManager`: Access to variables from execution contexts above the current step.
+
+`aql:variableManager.parentSelf().name + ' / ' + self.name`
+
+The `parentSelf()` method is a Java service provided by the studio and is not a built-in AQL method.
+
 == Cell descriptions and widgets
 
 `CellDescription` binds a row, a column, and a widget so end users can view or edit data inline.
