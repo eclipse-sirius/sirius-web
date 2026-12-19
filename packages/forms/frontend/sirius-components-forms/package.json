@@ -55,7 +55,7 @@
     "material-react-table": "3.2.1",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "react-i18next": "16.2.3",
+    "react-i18next": "18.0.3",
     "tss-react": "4.9.16",
     "react-resizable-panels": "4.27.2"
   },
@@ -91,7 +91,7 @@
     "material-react-table": "3.2.1",
     "react": "19.2.8",
     "react-dom": "19.2.8",
-    "react-i18next": "16.2.3",
+    "react-i18next": "18.0.3",
     "react-resizable-panels": "4.27.2",
     "typescript": "5.4.5",
     "tss-react": "4.9.16",
