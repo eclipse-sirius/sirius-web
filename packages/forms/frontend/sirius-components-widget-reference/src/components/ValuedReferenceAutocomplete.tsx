@@ -274,7 +274,7 @@ export const ValuedReferenceAutocomplete = ({
               onDelete={
                 readOnly || widget.readOnly || !widget.removable
                   ? undefined
-                  : onDelete ?? (() => removeReferenceValue(option.id))
+                  : (onDelete ?? (() => removeReferenceValue(option.id)))
               }
             />
           );

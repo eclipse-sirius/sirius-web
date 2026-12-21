@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2021, 2025 Obeo.
+ * Copyright (c) 2021, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -35,55 +35,49 @@ import {
 } from './MultiSelectPropertySection.types';
 import { PropertySectionLabel } from './PropertySectionLabel';
 
-const useStyle = makeStyles<MultiSelectStyleProps>()(
-  (theme, { backgroundColor, foregroundColor, fontSize, italic, bold, underline, strikeThrough, gridLayout }) => {
-    const {
-      gridTemplateColumns,
-      gridTemplateRows,
-      labelGridColumn,
-      labelGridRow,
-      widgetGridColumn,
-      widgetGridRow,
-      gap,
-    } = {
+const useStyle = makeStyles<MultiSelectStyleProps>()((
+  theme,
+  { backgroundColor, foregroundColor, fontSize, italic, bold, underline, strikeThrough, gridLayout }
+) => {
+  const { gridTemplateColumns, gridTemplateRows, labelGridColumn, labelGridRow, widgetGridColumn, widgetGridRow, gap } =
+    {
       ...gridLayout,
     };
-    return {
-      style: {
-        backgroundColor: backgroundColor ? getCSSColor(backgroundColor, theme) : undefined,
-        color: foregroundColor ? getCSSColor(foregroundColor, theme) : undefined,
-        fontSize: fontSize ? fontSize : undefined,
-        fontStyle: italic ? 'italic' : undefined,
-        fontWeight: bold ? 'bold' : undefined,
-        textDecorationLine: getTextDecorationLineValue(underline, strikeThrough),
-        paddingTop: theme.spacing(0.5),
-        paddingBottom: theme.spacing(0.5),
-      },
-      iconRoot: {
-        minWidth: theme.spacing(1),
-      },
-      propertySection: {
-        display: 'grid',
-        gridTemplateColumns,
-        gridTemplateRows,
-        alignItems: 'center',
-        gap: gap ?? '',
-      },
-      propertySectionLabel: {
-        gridColumn: labelGridColumn,
-        gridRow: labelGridRow,
-        display: 'flex',
-        flexDirection: 'row',
-        gap: theme.spacing(2),
-        alignItems: 'center',
-      },
-      propertySectionWidget: {
-        gridColumn: widgetGridColumn,
-        gridRow: widgetGridRow,
-      },
-    };
-  }
-);
+  return {
+    style: {
+      backgroundColor: backgroundColor ? getCSSColor(backgroundColor, theme) : undefined,
+      color: foregroundColor ? getCSSColor(foregroundColor, theme) : undefined,
+      fontSize: fontSize ? fontSize : undefined,
+      fontStyle: italic ? 'italic' : undefined,
+      fontWeight: bold ? 'bold' : undefined,
+      textDecorationLine: getTextDecorationLineValue(underline, strikeThrough),
+      paddingTop: theme.spacing(0.5),
+      paddingBottom: theme.spacing(0.5),
+    },
+    iconRoot: {
+      minWidth: theme.spacing(1),
+    },
+    propertySection: {
+      display: 'grid',
+      gridTemplateColumns,
+      gridTemplateRows,
+      alignItems: 'center',
+      gap: gap ?? '',
+    },
+    propertySectionLabel: {
+      gridColumn: labelGridColumn,
+      gridRow: labelGridRow,
+      display: 'flex',
+      flexDirection: 'row',
+      gap: theme.spacing(2),
+      alignItems: 'center',
+    },
+    propertySectionWidget: {
+      gridColumn: widgetGridColumn,
+      gridRow: widgetGridRow,
+    },
+  };
+});
 
 export const editMultiSelectMutation = gql`
   mutation editMultiSelect($input: EditMultiSelectInput!) {

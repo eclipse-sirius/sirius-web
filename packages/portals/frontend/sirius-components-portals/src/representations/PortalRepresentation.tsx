@@ -87,16 +87,12 @@ export const PortalRepresentation = forwardRef<WorkbenchMainRepresentationHandle
       representationId
     );
 
-    useImperativeHandle(
-      ref,
-      () => {
-        return {
-          id: representationId,
-          applySelection: null,
-        };
-      },
-      []
-    );
+    useImperativeHandle(ref, () => {
+      return {
+        id: representationId,
+        applySelection: null,
+      };
+    }, []);
 
     const [mode, setMode] = useState<PortalRepresentationMode | null>(null);
     const portalHasViews: boolean | null = portal && portal.views.length > 0;

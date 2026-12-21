@@ -57,16 +57,12 @@ export const TreeRepresentation = forwardRef<WorkbenchMainRepresentationHandle, 
     const { selection, setSelection } = useSelection();
     const { treeItemClick } = useTreeSelection();
 
-    useImperativeHandle(
-      ref,
-      () => {
-        return {
-          id: representationId,
-          applySelection: null,
-        };
-      },
-      []
-    );
+    useImperativeHandle(ref, () => {
+      return {
+        id: representationId,
+        applySelection: null,
+      };
+    }, []);
 
     const onExpandedElementChange = (newExpandedIds: string[], newMaxDepth: number) => {
       setState((prevState) => ({

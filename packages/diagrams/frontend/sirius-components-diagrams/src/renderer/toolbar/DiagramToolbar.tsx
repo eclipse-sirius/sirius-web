@@ -139,7 +139,7 @@ export const DiagramToolbar = memo(({ diagramToolbar }: DiagramToolbarProps) => 
             style={{
               display: 'flex',
               overflow: 'hidden',
-              width: state.expanded ? state.contentWidth ?? 'auto' : 0,
+              width: state.expanded ? (state.contentWidth ?? 'auto') : 0,
               visibility: state.expanded ? 'visible' : 'hidden',
               transition: 'width 0.5s ease, visibility 0.5s ease',
             }}>

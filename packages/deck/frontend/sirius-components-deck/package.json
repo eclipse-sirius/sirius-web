@@ -52,7 +52,7 @@
     "@vitejs/plugin-react": "6.3.1",
     "@obeonetwork/react-trello": "2.5.2",
     "graphql": "16.8.1",
-    "prettier": "2.7.1",
+    "prettier": "3.10.3",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "react-i18next": "18.0.3",

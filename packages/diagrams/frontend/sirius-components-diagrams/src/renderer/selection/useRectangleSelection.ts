@@ -58,7 +58,7 @@ export const useRectangleSelection = (): UseRectangleSelectionValue => {
       const nodeIdsToExclude = new Set<string>();
       let currentNodeId: string | null =
         event.target instanceof Element
-          ? event.target.closest<HTMLElement>('.react-flow__node')?.dataset.id ?? null
+          ? (event.target.closest<HTMLElement>('.react-flow__node')?.dataset.id ?? null)
           : null;
 
       while (currentNodeId !== null) {

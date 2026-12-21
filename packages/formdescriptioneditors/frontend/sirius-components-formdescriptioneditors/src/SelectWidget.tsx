@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2022, 2025 Obeo.
+ * Copyright (c) 2022, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -21,53 +21,47 @@ import { useTranslation } from 'react-i18next';
 import { makeStyles } from 'tss-react/mui';
 import { SelectWidgetProps } from './WidgetEntry.types';
 
-const useStyles = makeStyles<SelectStyleProps>()(
-  (theme, { backgroundColor, foregroundColor, fontSize, italic, bold, underline, strikeThrough, gridLayout }) => {
-    const {
-      gridTemplateColumns,
-      gridTemplateRows,
-      labelGridColumn,
-      labelGridRow,
-      widgetGridColumn,
-      widgetGridRow,
-      gap,
-    } = {
+const useStyles = makeStyles<SelectStyleProps>()((
+  theme,
+  { backgroundColor, foregroundColor, fontSize, italic, bold, underline, strikeThrough, gridLayout }
+) => {
+  const { gridTemplateColumns, gridTemplateRows, labelGridColumn, labelGridRow, widgetGridColumn, widgetGridRow, gap } =
+    {
       ...gridLayout,
     };
-    return {
-      style: {
-        backgroundColor: backgroundColor ? getCSSColor(backgroundColor, theme) : undefined,
-        color: foregroundColor ? getCSSColor(foregroundColor, theme) : undefined,
-        fontSize: fontSize ? fontSize : undefined,
-        fontStyle: italic ? 'italic' : undefined,
-        fontWeight: bold ? 'bold' : undefined,
-        textDecorationLine: getTextDecorationLineValue(underline, strikeThrough),
-      },
-      selected: {
-        color: theme.palette.primary.main,
-      },
-      propertySection: {
-        display: 'grid',
-        gridTemplateColumns,
-        gridTemplateRows,
-        alignItems: 'center',
-        gap: gap ?? '',
-      },
-      propertySectionLabel: {
-        gridColumn: labelGridColumn,
-        gridRow: labelGridRow,
-        display: 'flex',
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-      },
-      propertySectionWidget: {
-        gridColumn: widgetGridColumn,
-        gridRow: widgetGridRow,
-      },
-    };
-  }
-);
+  return {
+    style: {
+      backgroundColor: backgroundColor ? getCSSColor(backgroundColor, theme) : undefined,
+      color: foregroundColor ? getCSSColor(foregroundColor, theme) : undefined,
+      fontSize: fontSize ? fontSize : undefined,
+      fontStyle: italic ? 'italic' : undefined,
+      fontWeight: bold ? 'bold' : undefined,
+      textDecorationLine: getTextDecorationLineValue(underline, strikeThrough),
+    },
+    selected: {
+      color: theme.palette.primary.main,
+    },
+    propertySection: {
+      display: 'grid',
+      gridTemplateColumns,
+      gridTemplateRows,
+      alignItems: 'center',
+      gap: gap ?? '',
+    },
+    propertySectionLabel: {
+      gridColumn: labelGridColumn,
+      gridRow: labelGridRow,
+      display: 'flex',
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+    },
+    propertySectionWidget: {
+      gridColumn: widgetGridColumn,
+      gridRow: widgetGridRow,
+    },
+  };
+});
 
 export const SelectWidget = ({ widget }: SelectWidgetProps) => {
   const props: SelectStyleProps = {

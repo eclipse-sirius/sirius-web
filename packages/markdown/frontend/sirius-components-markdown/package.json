@@ -61,7 +61,7 @@
     "@mui/material": "7.3.10",
     "@mui/icons-material": "7.3.10",
     "@types/react": "19.2.0",
-    "prettier": "2.7.1",
+    "prettier": "3.10.3",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "tss-react": "4.9.16",

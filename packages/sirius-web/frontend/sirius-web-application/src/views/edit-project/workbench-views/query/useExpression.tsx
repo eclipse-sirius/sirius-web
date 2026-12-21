@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025 Obeo.
+ * Copyright (c) 2025, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -20,8 +20,8 @@ export const useExpression = (editingContextId: string, initialExpression: strin
   const defaultValue: string = initialExpression
     ? initialExpression
     : isSessionStorageAvailable()
-    ? window.sessionStorage.getItem(sessionStorageKey) ?? ''
-    : '';
+      ? (window.sessionStorage.getItem(sessionStorageKey) ?? '')
+      : '';
   const [state, setState] = useState<UseExpressionState>({
     expression: defaultValue,
   });

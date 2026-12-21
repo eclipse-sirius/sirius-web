@@ -56,7 +56,7 @@ export const useDistributeNodesOnGap = (): UseDistributeNodesOnGapValue => {
       if (firstNode && lastNode) {
         const totalSize: number = selectedNodes
           .filter((node) => node.id !== firstNode.id && node.id !== lastNode.id)
-          .reduce((total, node) => total + (direction === 'horizontal' ? node.width ?? 0 : node.height ?? 0), 0);
+          .reduce((total, node) => total + (direction === 'horizontal' ? (node.width ?? 0) : (node.height ?? 0)), 0);
         const numberOfGap: number = selectedNodes.length - 1;
         const gap: number =
           ((direction === 'horizontal'
