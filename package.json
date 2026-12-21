@@ -23,7 +23,8 @@
     "format-lint": "turbo run format-lint",
     "build": "turbo run build --output-logs=errors-only",
     "build-verbose": "turbo run build",
-    "start": "turbo run start",
+    "start": "turbo run start --output-logs=hash-only",
+    "start-verbose": "turbo run start",
     "test": "turbo run test",
     "coverage": "turbo run coverage"
   },
