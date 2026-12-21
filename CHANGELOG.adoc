@@ -41,6 +41,7 @@
 - [releng] Switch to https://github.com/vercel/turborepo/releases/tag/v2.11.14[Turbo 2.11.14]
 - [releng] Switch to https://github.com/react-grid-layout/react-grid-layout/releases/tag/2.4.0[`react-grid-layout` 2.4.0]
 - [releng] Switch to https://github.com/prettier/prettier/releases/tag/3.10.3[Prettier 3.10.3]
+- [releng] Switch to https://github.com/bvaughn/react-window/releases/tag/2.5.6[`react-window` 2.5.6]
 
 
 === Bug fixes

@@ -84,7 +84,7 @@
     "react-dom": "19.2.8",
     "react-router-dom": "7.18.7",
     "react-i18next": "18.0.3",
-    "react-window": "2.5.5",
+    "react-window": "2.5.6",
     "@xyflow/react": "12.10.2",
     "tss-react": "4.9.16",
     "react-resizable-panels": "4.27.2"
@@ -151,7 +151,7 @@
     "react-dom": "19.2.8",
     "react-i18next": "18.0.3",
     "react-router-dom": "7.18.7",
-    "react-window": "2.5.5",
+    "react-window": "2.5.6",
     "react-resizable-panels": "4.27.2",
     "tss-react": "4.9.16",
     "typescript": "5.4.5",
