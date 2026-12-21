@@ -1,5 +1,5 @@
 #
-#Fri Dec 18 12:30:18 CET 2026
+#Mon Dec 21 11:28:44 CET 2026
 classes\ that\ are\ assignable\ to\ org.eclipse.sirius.components.graphql.api.IDataFetcherWithFieldCoordinates\ should\ not\ depend\ on\ domain\ services\ other\ than\ MessageService\ or\ repositories=1d0a5eb2-c28d-477e-9764-33dbe339a267
 classes\ that\ reside\ in\ a\ package\ 'org.eclipse.sirius.web..'\ should\ only\ declare\ @Transactional\ methods\ in\ an\ application\ package=7f14fc56-aedf-412c-bf3a-dbdaf19786ac
 fields\ that\ are\ declared\ in\ classes\ that\ reside\ in\ a\ package\ 'org.eclipse.sirius.web..'\ should\ declare\ logger\ fields\ as\ the\ last\ private\ final\ org.slf4j.Logger\ field=661627fc-f594-4375-92be-e8bd906cfa19
@@ -10,4 +10,4 @@ methods\ that\ are\ @Test,\ @ParameterizedTest,\ @RepeatedTest,\ or\ @TestTempla
 no\ classes\ that\ are\ test\ classes\ should\ depend\ on\ classes\ that\ have\ fully\ qualified\ name\ 'org.eclipse.sirius.components.graphql.tests.api.IGraphQLRequestor'=14a413fe-d84e-4a76-bc2c-df4d55ae51a5
 no\ classes\ that\ are\ test\ classes\ should\ depend\ on\ classes\ that\ have\ fully\ qualified\ name\ 'org.junit.jupiter.api.Assertions'=97eabe0a-3b1e-42dd-9467-db1ad350a897
 no\ classes\ that\ are\ test\ classes\ should\ depend\ on\ classes\ that\ have\ simple\ name\ 'NoOp'=adbab5bc-5e0d-470e-b596-f092c124ac88
-no\ classes\ that\ are\ test\ classes\ should\ depend\ on\ classes\ that\ reside\ in\ any\ package\ ['org.mockito..',\ 'org.springframework.test.context.bean.override.mockito..']=23b05d95-d70f-495b-82e6-6da9abe7a7c9
+no\ classes\ that\ are\ test\ classes\ should\ depend\ on\ classes\ that\ reside\ in\ any\ package\ ['org.mockito..',\ 'org.springframework.test.context.bean.override.mockito..']=bd90d3d1-f484-4dae-a51b-f9f291f417d2
