@@ -72,6 +72,108 @@ mutation createProject($input: CreateProjectInput!) {
 }
 ```
 
+== Contribute data fetchers
+
+Each field exposed by the schema needs a data fetcher to resolve it.
+GraphQL Java will provide a default data fetcher for fields that match the Java bean property naming convention, but most fields require custom logic to resolve them.
+For that, add the field to a `.graphqls` schema fragment under `src/main/resources/schema/`, then add a Java class implementing `IDataFetcherWithFieldCoordinates` and annotate it with the matching data-fetcher annotation.
+The annotation also registers the class as a Spring component.
+
+
+=== Query data fetchers
+
+`Viewer` is the root type of the Sirius Web GraphQL API.
+The GraphQL `Query` root exposes its `viewer` field, and clients then select the desired fields from `Viewer`.
+Consequently, a new query data fetcher must be attached to an existing schema type, such as `Viewer`, `Project`, or `EditingContext`.
+It must not be added directly to `Query`.
+
+For example, here is how you can create a simplified version of `ViewerProjectDataFetcher` which resolves the field `Viewer#project`.
+First, declare the field on `Viewer`:
+
+[source,graphqls]
+----
+extend type Viewer {
+  project(projectId: ID!): Project
+}
+----
+
+Then implement and annotate its data fetcher.
+This shortened example obtains the argument from the GraphQL environment and delegates the lookup to an application service:
+
+[source,java]
+----
+@QueryDataFetcher(type = "Viewer", field = "project")
+public class ViewerProjectDataFetcher implements IDataFetcherWithFieldCoordinates<ProjectDTO> {
+
+    private final IProjectSearchApplicationService projectSearchApplicationService;
+
+    public ViewerProjectDataFetcher(IProjectSearchApplicationService projectSearchApplicationService) {
+        this.projectSearchApplicationService = Objects.requireNonNull(projectSearchApplicationService);
+    }
+
+    @Override
+    public ProjectDTO get(DataFetchingEnvironment environment) {
+        String projectId = environment.getArgument("projectId");
+        return this.projectSearchApplicationService.findById(projectId).orElse(null);
+    }
+}
+----
+
+Use the annotation `type` and `field` values to match the schema coordinates exactly.
+Do not forget to apply the relevant capability checks before returning data (not displayed in this example).
+
+
+=== Mutation data fetchers
+
+Mutations are fields of the `Mutation` type.
+They accept one argument named `input`, deserialize it to the operation input, and return a payload that represents either the successful result or an error. `MutationCreateProjectDataFetcher` follows this convention, we will see here how to implement a simplified version.
+
+Declare the mutation, its input, and its payload in the schema:
+
+[source,graphqls]
+----
+extend type Mutation {
+  createProject(input: CreateProjectInput!): CreateProjectPayload!
+}
+
+input CreateProjectInput {
+  id: ID!
+  name: String!
+  templateId: ID!
+  libraryIds: [LibraryId!]!
+}
+
+union CreateProjectPayload = ErrorPayload | CreateProjectSuccessPayload
+----
+
+Then use `@MutationDataFetcher` to bind the implementation to `Mutation#createProject`:
+
+[source,java]
+----
+@MutationDataFetcher(type = "Mutation", field = "createProject")
+public class MutationCreateProjectDataFetcher implements IDataFetcherWithFieldCoordinates<IPayload> {
+
+    private final ObjectMapper objectMapper;
+    private final IProjectCreationApplicationService projectCreationApplicationService;
+
+    public MutationCreateProjectDataFetcher(ObjectMapper objectMapper, IProjectCreationApplicationService projectCreationApplicationService) {
+        this.objectMapper = Objects.requireNonNull(objectMapper);
+        this.projectCreationApplicationService = Objects.requireNonNull(projectCreationApplicationService);
+    }
+
+    @Override
+    public IPayload get(DataFetchingEnvironment environment) {
+        Object argument = environment.getArgument("input");
+        var input = this.objectMapper.convertValue(argument, CreateProjectInput.class);
+
+        return this.projectCreationApplicationService.createProject(input);
+    }
+}
+----
+
+Check the capability required by the mutation before invoking the application service and return an `ErrorPayload` when access is denied, as the production `MutationCreateProjectDataFetcher` does.
+
+
 == Tooling tips
 
 * Use GraphiQL to auto-complete schema fields when crafting queries.
