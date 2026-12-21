@@ -72,6 +72,7 @@
 - https://github.com/eclipse-sirius/sirius-web/issues/7254[#7254] [test] Add new architectural tests to detect some additional errors
 - [doc] Document how to customize an object's label with `ILabelServiceDelegate`.
 - [doc] Document how to add a new type of semantic object with `IIdentityServiceDelegate` and `IObjectSearchServiceDelegate`.
+- [doc] Document how to create new GraphQL query and mutation datafetchers.
 
 
 

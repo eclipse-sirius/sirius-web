@@ -50,6 +50,7 @@
   * how to customize an object's label with `ILabelServiceDelegate`
   * the impact analysis configuration using the View DSL
   * how to add a new type of semantic object with `IIdentityServiceDelegate` and `IObjectSearchServiceDelegate`
+  * how to create new GraphQL query and mutation datafetchers
 - The structure and organization of the documentation has been improved.
 
 
