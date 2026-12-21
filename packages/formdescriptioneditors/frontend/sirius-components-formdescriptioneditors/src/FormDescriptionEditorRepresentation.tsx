@@ -155,16 +155,12 @@ export const FormDescriptionEditorRepresentation = forwardRef<
       formDescriptionEditor: null,
     });
 
-    useImperativeHandle(
-      ref,
-      () => {
-        return {
-          id: representationId,
-          applySelection: null,
-        };
-      },
-      []
-    );
+    useImperativeHandle(ref, () => {
+      return {
+        id: representationId,
+        applySelection: null,
+      };
+    }, []);
 
     const { addMessages } = useMultiToast();
 

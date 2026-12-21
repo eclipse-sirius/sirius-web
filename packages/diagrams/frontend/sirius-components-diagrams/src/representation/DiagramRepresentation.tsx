@@ -89,18 +89,14 @@ const ApplySelectionWrapper = forwardRef(
     ref: ForwardedRef<WorkbenchMainRepresentationHandle>
   ) => {
     const { applySelection: applyAndRevealSelection } = useApplySelection();
-    useImperativeHandle(
-      ref,
-      () => {
-        return {
-          id: props.representationId,
-          applySelection: (selection: Selection) => {
-            applyAndRevealSelection(selection, true);
-          },
-        };
-      },
-      []
-    );
+    useImperativeHandle(ref, () => {
+      return {
+        id: props.representationId,
+        applySelection: (selection: Selection) => {
+          applyAndRevealSelection(selection, true);
+        },
+      };
+    }, []);
     return <>{props.children}</>;
   }
 );

@@ -73,19 +73,15 @@ export const ValidationView = forwardRef<WorkbenchViewHandle, WorkbenchViewCompo
       validationPayload: null,
     });
 
-    useImperativeHandle(
-      ref,
-      () => {
-        return {
-          id,
-          getWorkbenchViewConfiguration: () => {
-            return {};
-          },
-          applySelection: null,
-        };
-      },
-      []
-    );
+    useImperativeHandle(ref, () => {
+      return {
+        id,
+        getWorkbenchViewConfiguration: () => {
+          return {};
+        },
+        applySelection: null,
+      };
+    }, []);
 
     useEffect(() => {
       if (isValidationRefreshedEventPayload(payload)) {

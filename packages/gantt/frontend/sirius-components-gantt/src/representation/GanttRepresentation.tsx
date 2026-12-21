@@ -80,16 +80,12 @@ export const GanttRepresentation = forwardRef<WorkbenchMainRepresentationHandle,
     const { addErrorMessage, addMessages } = useMultiToast();
     const { setSelection } = useSelection();
     const { t } = useTranslation('sirius-components-gantt', { keyPrefix: 'ganttRepresentation' });
-    useImperativeHandle(
-      ref,
-      () => {
-        return {
-          id: representationId,
-          applySelection: null,
-        };
-      },
-      []
-    );
+    useImperativeHandle(ref, () => {
+      return {
+        id: representationId,
+        applySelection: null,
+      };
+    }, []);
 
     const [{ id, gantt, complete }, setState] = useState<GanttRepresentationState>({
       id: crypto.randomUUID(),

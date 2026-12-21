@@ -68,8 +68,7 @@ export type GetHandleCoordinatesByPosition = (
   handlePosition: Position,
   handleId: string,
   calculateCustomNodeEdgeHandlePosition:
-    | ((node: Node<NodeData>, handlePosition: Position, handle: NodeHandle) => XYPosition)
-    | undefined
+    ((node: Node<NodeData>, handlePosition: Position, handle: NodeHandle) => XYPosition) | undefined
 ) => XYPosition;
 
 export interface HandleCoordinates {

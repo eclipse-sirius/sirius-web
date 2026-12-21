@@ -127,6 +127,7 @@ public class PullRequestSizeChecker {
                 "CHANGELOG.adoc",
                 "package-lock.json",
                 "package.json",
+                ".prettierrc",
                 "doc/",
                 "tests/",
                 "src/test/",

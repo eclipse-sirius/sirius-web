@@ -58,8 +58,7 @@ export interface GQLInvokeSingleClickOnDiagramElementToolPayload {
   __typename: string;
 }
 
-export interface GQLInvokeSingleClickOnDiagramElementToolSuccessPayload
-  extends GQLInvokeSingleClickOnDiagramElementToolPayload {
+export interface GQLInvokeSingleClickOnDiagramElementToolSuccessPayload extends GQLInvokeSingleClickOnDiagramElementToolPayload {
   id: string;
   newSelection: GQLWorkbenchSelection;
   messages: GQLMessage[];

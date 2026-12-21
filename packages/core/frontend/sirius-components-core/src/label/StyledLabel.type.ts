@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024 Obeo.
+ * Copyright (c) 2024, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -47,13 +47,4 @@ export interface GQLStyledStringFragmentStyle {
 export type GQLUnderLineStyle = 'NONE' | 'SOLID' | 'DOUBLE' | 'DOTTED' | 'DASHED' | 'WAVY';
 
 export type GQLBorderStyle =
-  | 'NONE'
-  | 'HIDDEN'
-  | 'DOTTED'
-  | 'DASHED'
-  | 'SOLID'
-  | 'DOUBLE'
-  | 'GROOVE'
-  | 'RIDGE'
-  | 'INSET'
-  | 'OUTSET';
+  'NONE' | 'HIDDEN' | 'DOTTED' | 'DASHED' | 'SOLID' | 'DOUBLE' | 'GROOVE' | 'RIDGE' | 'INSET' | 'OUTSET';

@@ -129,12 +129,12 @@ export const LibrariesImportTable = ({ onSelectedLibrariesChange, requiredLibrar
     muiTableBodyProps: () =>
       ({
         'data-testid': 'libraries-import-table',
-      } as any),
+      }) as any,
 
     muiTableBodyRowProps: ({ row }) =>
       ({
         'data-testid': `library-${row.original.namespace}:${row.original.name}:${row.original.version}`,
-      } as any),
+      }) as any,
 
     state: { pagination, rowSelection },
   });

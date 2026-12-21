@@ -110,23 +110,19 @@ export const RepresentationNavigation = forwardRef<
       onClose([representation]);
     };
 
-    useImperativeHandle(
-      refRepresentationNavigationHandle,
-      () => {
-        return {
-          getMainPanelConfiguration: () => {
-            return {
-              id: 'main',
-              representationEditors: representations.map((representation) => ({
-                representationId: representation.id,
-                isActive: representation.id === displayedRepresentation.id,
-              })),
-            };
-          },
-        };
-      },
-      [representations, displayedRepresentation]
-    );
+    useImperativeHandle(refRepresentationNavigationHandle, () => {
+      return {
+        getMainPanelConfiguration: () => {
+          return {
+            id: 'main',
+            representationEditors: representations.map((representation) => ({
+              representationId: representation.id,
+              isActive: representation.id === displayedRepresentation.id,
+            })),
+          };
+        },
+      };
+    }, [representations, displayedRepresentation]);
 
     return (
       <Tabs
