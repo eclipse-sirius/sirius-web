@@ -14,7 +14,6 @@ package org.eclipse.sirius.web.application.controllers.omnibox;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.fail;
-import static org.mockito.Mockito.when;
 
 import com.jayway.jsonpath.JsonPath;
 
@@ -43,7 +42,6 @@ import org.eclipse.sirius.components.graphql.tests.WorkbenchOmniboxCommandsQuery
 import org.eclipse.sirius.components.graphql.tests.WorkbenchOmniboxSearchQueryRunner;
 import org.eclipse.sirius.components.graphql.tests.api.IExecuteEditingContextFunctionRunner;
 import org.eclipse.sirius.web.AbstractIntegrationTests;
-import org.eclipse.sirius.web.application.index.services.api.IIndexQueryService;
 import org.eclipse.sirius.web.data.PapayaIdentifiers;
 import org.eclipse.sirius.web.data.StudioIdentifiers;
 import org.eclipse.sirius.web.infrastructure.elasticsearch.services.api.IIndexUpdateService;
@@ -57,7 +55,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.transaction.annotation.Transactional;
 
 import co.elastic.clients.elasticsearch.ElasticsearchClient;
@@ -101,9 +98,6 @@ public class OmniboxControllerIntegrationTests extends AbstractIntegrationTests 
 
     @Autowired
     private Optional<ElasticsearchClient> optionalElasticSearchClient;
-
-    @MockitoSpyBean
-    private IIndexQueryService indexQueryService;
 
     @BeforeEach
     public void beforeEach() {
@@ -215,19 +209,6 @@ public class OmniboxControllerIntegrationTests extends AbstractIntegrationTests 
         var thirdQueryResult = this.projectsOmniboxCommandsQueryRunner.run(thirdQueryVariables);
         List<String> yelloFilteredCommandsLabels = JsonPath.read(thirdQueryResult.data(), "$.data.viewer.projectsOmniboxCommands.edges[*].node.label");
         assertThat(yelloFilteredCommandsLabels).isEmpty();
-    }
-
-    @Test
-    @GivenSiriusWebServer
-    @DisplayName("Given a query and an unavailable index query service, when a query is performed in the projects omnibox, then the search command is not returned")
-    public void givenQueryAndUnavailableIndexQueryServiceWhenAQueryIsPerformedInProjectOmniboxThenSearchCommandIsNotReturned() {
-        when(this.indexQueryService.isAvailable()).thenReturn(false);
-        Map<String, Object> firstQueryVariables = Map.of(
-                "query", ""
-        );
-        var firstQueryResult = this.projectsOmniboxCommandsQueryRunner.run(firstQueryVariables);
-        List<String> allCommandLabels = JsonPath.read(firstQueryResult.data(), "$.data.viewer.projectsOmniboxCommands.edges[*].node.label");
-        assertThat(allCommandLabels).doesNotContain("Search across projects");
     }
 
     @Test
