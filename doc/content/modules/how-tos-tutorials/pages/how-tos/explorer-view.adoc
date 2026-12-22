@@ -18,6 +18,16 @@ image::hands-on-expand-all.png[Expand all]
 
 This action expands the selected element and all its children recursively, offering a detailed view of the hierarchical structure.
 
+[#collapse-all]
+== Collapse all
+
+To collapse an expanded hierarchy in the {explorer-view}:
+
+. Open the {explorer-menu} of an element with children.
+. Click `Collapse all`.
+
+This action collapses the selected element and its expanded descendants.
+
 [#explorer-filter]
 == Filter elements in the {explorer-view}
 
