@@ -256,10 +256,6 @@ jobs:
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
         with:
           images: eclipsesirius/sirius-web
-          tags: |
-            type=ref,event=branch
-            type=ref,event=tag
-            type=sha
 
       - name: Set up Docker Buildx to use cache feature
         uses: docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e # v4.3.0
@@ -311,10 +307,6 @@ jobs:
         if: env.GITHUB_EVENT_NAME == 'push' && startsWith(env.GITHUB_REF, 'refs/tags/v')
         with:
           images: eclipsesirius/sirius-web-diagram-image-server
-          tags: |
-            type=ref,event=branch
-            type=ref,event=tag
-            type=sha
 
       - name: Build the diagram image server Docker image
         id: build-image-server
