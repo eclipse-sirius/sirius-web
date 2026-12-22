@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2021, 2023 Obeo.
+ * Copyright (c) 2021, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -31,11 +31,18 @@ import org.eclipse.emf.common.util.EList;
  * Style</em>}</li>
  * <li>{@link org.eclipse.sirius.components.view.form.FlexboxContainerDescription#getConditionalBorderStyles
  * <em>Conditional Border Styles</em>}</li>
+ * <li>{@link org.eclipse.sirius.components.view.form.FlexboxContainerDescription#getFlexboxJustifyContent <em>Flexbox
+ * Justify Content</em>}</li>
+ * <li>{@link org.eclipse.sirius.components.view.form.FlexboxContainerDescription#getFlexboxAlignItems <em>Flexbox Align
+ * Items</em>}</li>
+ * <li>{@link org.eclipse.sirius.components.view.form.FlexboxContainerDescription#getMargin <em>Margin</em>}</li>
+ * <li>{@link org.eclipse.sirius.components.view.form.FlexboxContainerDescription#getPadding <em>Padding</em>}</li>
+ * <li>{@link org.eclipse.sirius.components.view.form.FlexboxContainerDescription#getGap <em>Gap</em>}</li>
  * </ul>
  *
- * @see org.eclipse.sirius.components.view.form.FormPackage#getFlexboxContainerDescription()
  * @model
  * @generated
+ * @see org.eclipse.sirius.components.view.form.FormPackage#getFlexboxContainerDescription()
  */
 public interface FlexboxContainerDescription extends WidgetDescription {
 
@@ -45,9 +52,9 @@ public interface FlexboxContainerDescription extends WidgetDescription {
      * -->
      *
      * @return the value of the '<em>Children</em>' containment reference list.
-     * @see org.eclipse.sirius.components.view.form.FormPackage#getFlexboxContainerDescription_Children()
      * @model containment="true"
      * @generated
+     * @see org.eclipse.sirius.components.view.form.FormPackage#getFlexboxContainerDescription_Children()
      */
     EList<FormElementDescription> getChildren();
 
@@ -57,11 +64,11 @@ public interface FlexboxContainerDescription extends WidgetDescription {
      * begin-user-doc --> <!-- end-user-doc -->
      *
      * @return the value of the '<em>Flex Direction</em>' attribute.
+     * @model default="row" required="true"
+     * @generated
      * @see org.eclipse.sirius.components.view.form.FlexDirection
      * @see #setFlexDirection(FlexDirection)
      * @see org.eclipse.sirius.components.view.form.FormPackage#getFlexboxContainerDescription_FlexDirection()
-     * @model default="row" required="true"
-     * @generated
      */
     FlexDirection getFlexDirection();
 
@@ -71,10 +78,10 @@ public interface FlexboxContainerDescription extends WidgetDescription {
      * Direction</em>}' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @param value
-     *            the new value of the '<em>Flex Direction</em>' attribute.
+     *         the new value of the '<em>Flex Direction</em>' attribute.
+     * @generated
      * @see org.eclipse.sirius.components.view.form.FlexDirection
      * @see #getFlexDirection()
-     * @generated
      */
     void setFlexDirection(FlexDirection value);
 
@@ -83,10 +90,10 @@ public interface FlexboxContainerDescription extends WidgetDescription {
      * end-user-doc -->
      *
      * @return the value of the '<em>Is Enabled Expression</em>' attribute.
-     * @see #setIsEnabledExpression(String)
-     * @see org.eclipse.sirius.components.view.form.FormPackage#getFlexboxContainerDescription_IsEnabledExpression()
      * @model dataType="org.eclipse.sirius.components.view.InterpretedExpression"
      * @generated
+     * @see #setIsEnabledExpression(String)
+     * @see org.eclipse.sirius.components.view.form.FormPackage#getFlexboxContainerDescription_IsEnabledExpression()
      */
     String getIsEnabledExpression();
 
@@ -96,9 +103,9 @@ public interface FlexboxContainerDescription extends WidgetDescription {
      * Expression</em>}' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @param value
-     *            the new value of the '<em>Is Enabled Expression</em>' attribute.
-     * @see #getIsEnabledExpression()
+     *         the new value of the '<em>Is Enabled Expression</em>' attribute.
      * @generated
+     * @see #getIsEnabledExpression()
      */
     void setIsEnabledExpression(String value);
 
@@ -107,10 +114,10 @@ public interface FlexboxContainerDescription extends WidgetDescription {
      * end-user-doc -->
      *
      * @return the value of the '<em>Border Style</em>' containment reference.
-     * @see #setBorderStyle(ContainerBorderStyle)
-     * @see org.eclipse.sirius.components.view.form.FormPackage#getFlexboxContainerDescription_BorderStyle()
      * @model containment="true"
      * @generated
+     * @see #setBorderStyle(ContainerBorderStyle)
+     * @see org.eclipse.sirius.components.view.form.FormPackage#getFlexboxContainerDescription_BorderStyle()
      */
     ContainerBorderStyle getBorderStyle();
 
@@ -119,9 +126,9 @@ public interface FlexboxContainerDescription extends WidgetDescription {
      * <em>Border Style</em>}' containment reference. <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @param value
-     *            the new value of the '<em>Border Style</em>' containment reference.
-     * @see #getBorderStyle()
+     *         the new value of the '<em>Border Style</em>' containment reference.
      * @generated
+     * @see #getBorderStyle()
      */
     void setBorderStyle(ContainerBorderStyle value);
 
@@ -136,5 +143,124 @@ public interface FlexboxContainerDescription extends WidgetDescription {
      * @see org.eclipse.sirius.components.view.form.FormPackage#getFlexboxContainerDescription_ConditionalBorderStyles()
      */
     EList<ConditionalContainerBorderStyle> getConditionalBorderStyles();
+
+    /**
+     * Returns the value of the '<em><b>Flexbox Justify Content</b></em>' attribute. The literals are from the
+     * enumeration {@link org.eclipse.sirius.components.view.form.JustifyContent}. <!-- begin-user-doc --> <!--
+     * end-user-doc -->
+     *
+     * @return the value of the '<em>Flexbox Justify Content</em>' attribute.
+     * @model
+     * @generated
+     * @see org.eclipse.sirius.components.view.form.JustifyContent
+     * @see #setFlexboxJustifyContent(JustifyContent)
+     * @see org.eclipse.sirius.components.view.form.FormPackage#getFlexboxContainerDescription_FlexboxJustifyContent()
+     */
+    JustifyContent getFlexboxJustifyContent();
+
+    /**
+     * Sets the value of the
+     * '{@link org.eclipse.sirius.components.view.form.FlexboxContainerDescription#getFlexboxJustifyContent <em>Flexbox
+     * Justify Content</em>}' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @param value
+     *         the new value of the '<em>Flexbox Justify Content</em>' attribute.
+     * @generated
+     * @see org.eclipse.sirius.components.view.form.JustifyContent
+     * @see #getFlexboxJustifyContent()
+     */
+    void setFlexboxJustifyContent(JustifyContent value);
+
+    /**
+     * Returns the value of the '<em><b>Flexbox Align Items</b></em>' attribute. The literals are from the enumeration
+     * {@link org.eclipse.sirius.components.view.form.AlignItems}. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @return the value of the '<em>Flexbox Align Items</em>' attribute.
+     * @model
+     * @generated
+     * @see org.eclipse.sirius.components.view.form.AlignItems
+     * @see #setFlexboxAlignItems(AlignItems)
+     * @see org.eclipse.sirius.components.view.form.FormPackage#getFlexboxContainerDescription_FlexboxAlignItems()
+     */
+    AlignItems getFlexboxAlignItems();
+
+    /**
+     * Sets the value of the
+     * '{@link org.eclipse.sirius.components.view.form.FlexboxContainerDescription#getFlexboxAlignItems <em>Flexbox
+     * Align Items</em>}' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @param value
+     *         the new value of the '<em>Flexbox Align Items</em>' attribute.
+     * @generated
+     * @see org.eclipse.sirius.components.view.form.AlignItems
+     * @see #getFlexboxAlignItems()
+     */
+    void setFlexboxAlignItems(AlignItems value);
+
+    /**
+     * Returns the value of the '<em><b>Margin</b></em>' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @return the value of the '<em>Margin</em>' attribute.
+     * @model
+     * @generated
+     * @see #setMargin(String)
+     * @see org.eclipse.sirius.components.view.form.FormPackage#getFlexboxContainerDescription_Margin()
+     */
+    String getMargin();
+
+    /**
+     * Sets the value of the '{@link org.eclipse.sirius.components.view.form.FlexboxContainerDescription#getMargin
+     * <em>Margin</em>}' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @param value
+     *         the new value of the '<em>Margin</em>' attribute.
+     * @generated
+     * @see #getMargin()
+     */
+    void setMargin(String value);
+
+    /**
+     * Returns the value of the '<em><b>Padding</b></em>' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @return the value of the '<em>Padding</em>' attribute.
+     * @model
+     * @generated
+     * @see #setPadding(String)
+     * @see org.eclipse.sirius.components.view.form.FormPackage#getFlexboxContainerDescription_Padding()
+     */
+    String getPadding();
+
+    /**
+     * Sets the value of the '{@link org.eclipse.sirius.components.view.form.FlexboxContainerDescription#getPadding
+     * <em>Padding</em>}' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @param value
+     *         the new value of the '<em>Padding</em>' attribute.
+     * @generated
+     * @see #getPadding()
+     */
+    void setPadding(String value);
+
+    /**
+     * Returns the value of the '<em><b>Gap</b></em>' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @return the value of the '<em>Gap</em>' attribute.
+     * @model
+     * @generated
+     * @see #setGap(String)
+     * @see org.eclipse.sirius.components.view.form.FormPackage#getFlexboxContainerDescription_Gap()
+     */
+    String getGap();
+
+    /**
+     * Sets the value of the '{@link org.eclipse.sirius.components.view.form.FlexboxContainerDescription#getGap
+     * <em>Gap</em>}' attribute. <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @param value
+     *         the new value of the '<em>Gap</em>' attribute.
+     * @generated
+     * @see #getGap()
+     */
+    void setGap(String value);
 
 } // FlexboxContainerDescription

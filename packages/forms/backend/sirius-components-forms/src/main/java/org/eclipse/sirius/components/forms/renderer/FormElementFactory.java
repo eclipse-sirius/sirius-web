@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2019, 2025 Obeo.
+ * Copyright (c) 2019, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -31,6 +31,7 @@ import org.eclipse.sirius.components.forms.ChartWidget;
 import org.eclipse.sirius.components.forms.Checkbox;
 import org.eclipse.sirius.components.forms.DateTime;
 import org.eclipse.sirius.components.forms.FlexboxContainer;
+import org.eclipse.sirius.components.forms.FlexboxJustifyContent;
 import org.eclipse.sirius.components.forms.Form;
 import org.eclipse.sirius.components.forms.Group;
 import org.eclipse.sirius.components.forms.Image;
@@ -609,14 +610,21 @@ public class FormElementFactory implements IElementFactory {
                 .map(AbstractWidget.class::cast)
                 .toList();
 
+        int flexGrow = 0;
+        if (props.getJustifyContent() == FlexboxJustifyContent.stretch) {
+            flexGrow = 1;
+        }
+
         FlexboxContainer.Builder builder = FlexboxContainer.newFlexboxContainer(props.getId())
                 .label(props.getLabel())
                 .flexDirection(props.getFlexDirection().toString())
                 .flexWrap("wrap")
-                .flexGrow(1)
+                .flexGrow(flexGrow)
                 .children(widgets)
                 .diagnostics(diagnostics)
-                .readOnly(props.isReadOnly());
+                .readOnly(props.isReadOnly())
+                .alignItems(props.getAlignItems().toString())
+                .justifyContent(props.getJustifyContent().toString());
 
         if (props.getHelpTextProvider() != null) {
             builder.helpTextProvider(props.getHelpTextProvider());
@@ -624,6 +632,16 @@ public class FormElementFactory implements IElementFactory {
 
         if (props.getBorderStyle() != null) {
             builder.borderStyle(props.getBorderStyle());
+        }
+
+        if (props.getMargin() != null) {
+            builder.margin(props.getMargin());
+        }
+        if (props.getPadding() != null) {
+            builder.padding(props.getPadding());
+        }
+        if (props.getGap() != null) {
+            builder.gap(props.getGap());
         }
 
         return builder.build();

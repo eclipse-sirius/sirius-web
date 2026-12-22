@@ -20,6 +20,8 @@
 
 === Breaking changes
 
+- https://github.com/eclipse-sirius/sirius-web/issues/2161[#2161] [form] Add `flexboxAlignItems`, `flexboxJustifyContent`, `margin`, `padding` and `gap` to the View DSL's `FlexboxContainerDescription`.
+The GraphQL `FlexboxContainer` type exposes the matching `alignItems: String!`, `justifyContent: String!`, `margin: String`, `padding: String` and `gap: String` fields.
 
 
 
@@ -73,7 +75,8 @@
 - [doc] Document how to customize an object's label with `ILabelServiceDelegate`.
 - [doc] Document how to add a new type of semantic object with `IIdentityServiceDelegate` and `IObjectSearchServiceDelegate`.
 - [doc] Document how to create new GraphQL query and mutation datafetchers.
-
+- https://github.com/eclipse-sirius/sirius-web/issues/2161[#2161] [form] Improves flexbox customization possibilities by adding the following CSS properties:
+`margin`, `padding`, `gap`, `alignItems` and `justifyContent`, including their preview in the form description editor.
 
 
 == 2026.12.0

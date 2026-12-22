@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2022, 2023 Obeo.
+ * Copyright (c) 2022, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -14,13 +14,20 @@ package org.eclipse.sirius.components.formdescriptioneditors.components;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.util.List;
 import java.util.stream.Stream;
 
+import org.eclipse.sirius.components.formdescriptioneditors.description.FormDescriptionEditorDescription;
+import org.eclipse.sirius.components.forms.description.FlexboxContainerDescription;
+import org.eclipse.sirius.components.representations.VariableManager;
 import org.eclipse.sirius.components.view.form.FormFactory;
 import org.eclipse.sirius.components.view.form.ImageDescription;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.NullAndEmptySource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 /**
  * The test class for {@link ViewFormDescriptionEditorConverterSwitch}.
@@ -99,5 +106,47 @@ public class ViewFormDescriptionEditorConverterSwitchTests {
         viewWidgetDescription.setLabelExpression(labelExpression);
         ViewFormDescriptionEditorConverterSwitch converter = new ViewFormDescriptionEditorConverterSwitch(null, null, null);
         return converter.getWidgetLabel(viewWidgetDescription, DEFAULT_LABEL);
+    }
+
+    @Test
+    public void givenFlexboxContainerWithSpacingWhenConvertedThenSpacingIsPreserved() {
+        var container = FormFactory.eINSTANCE.createFlexboxContainerDescription();
+        container.setMargin("0 12px");
+        container.setPadding("1rem 2rem");
+        container.setGap("8px 16px");
+
+        var description = this.convertFlexboxContainer(container);
+
+        assertThat(description.getMargin()).isEqualTo(container.getMargin());
+        assertThat(description.getPadding()).isEqualTo(container.getPadding());
+        assertThat(description.getGap()).isEqualTo(container.getGap());
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = BLANK_STRING)
+    public void givenFlexboxContainerWithMissingOrBlankSpacingWhenConvertedThenSpacingIsUnset(String spacing) {
+        var container = FormFactory.eINSTANCE.createFlexboxContainerDescription();
+        container.setMargin(spacing);
+        container.setPadding(spacing);
+        container.setGap(spacing);
+
+        var description = this.convertFlexboxContainer(container);
+
+        assertThat(description.getMargin()).isNull();
+        assertThat(description.getPadding()).isNull();
+        assertThat(description.getGap()).isNull();
+    }
+
+    private FlexboxContainerDescription convertFlexboxContainer(org.eclipse.sirius.components.view.form.FlexboxContainerDescription container) {
+        var editor = FormDescriptionEditorDescription.newFormDescriptionEditorDescription("editor")
+                .label("Editor")
+                .canCreatePredicate(vm -> true)
+                .targetObjectIdProvider(vm -> "container")
+                .iconURLsProvider(vm -> List.of())
+                .build();
+        var converter = new ViewFormDescriptionEditorConverterSwitch(editor, new VariableManager(), null);
+
+        return (FlexboxContainerDescription) converter.doSwitch(container);
     }
 }

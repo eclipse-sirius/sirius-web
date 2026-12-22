@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2021, 2025 Obeo.
+ * Copyright (c) 2021, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -19,6 +19,7 @@ import org.eclipse.emf.ecore.EPackage;
 import org.eclipse.emf.ecore.EReference;
 import org.eclipse.emf.ecore.impl.EPackageImpl;
 import org.eclipse.sirius.components.view.ViewPackage;
+import org.eclipse.sirius.components.view.form.AlignItems;
 import org.eclipse.sirius.components.view.form.BarChartDescription;
 import org.eclipse.sirius.components.view.form.BarChartDescriptionStyle;
 import org.eclipse.sirius.components.view.form.ButtonDescription;
@@ -56,6 +57,7 @@ import org.eclipse.sirius.components.view.form.FormVariable;
 import org.eclipse.sirius.components.view.form.GroupDescription;
 import org.eclipse.sirius.components.view.form.GroupDisplayMode;
 import org.eclipse.sirius.components.view.form.ImageDescription;
+import org.eclipse.sirius.components.view.form.JustifyContent;
 import org.eclipse.sirius.components.view.form.LabelDescription;
 import org.eclipse.sirius.components.view.form.LabelDescriptionStyle;
 import org.eclipse.sirius.components.view.form.LinkDescription;
@@ -89,432 +91,403 @@ import org.eclipse.sirius.components.view.form.WidgetGridLayout;
  * @generated
  */
 public class FormPackageImpl extends EPackageImpl implements FormPackage {
+
+    /**
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @generated
+     */
+    private static boolean isInited = false;
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass formDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass formVariableEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass pageDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass groupDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass formElementDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass widgetDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass barChartDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass splitButtonDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass buttonDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass checkboxDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass flexboxContainerDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass imageDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass labelDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass linkDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass listDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass multiSelectDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass treeDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass dateTimeDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass sliderDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass pieChartDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass radioDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass richTextDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass selectDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass textAreaDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass textfieldDescriptionEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass widgetDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass widgetGridLayoutEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass barChartDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass conditionalBarChartDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass buttonDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass conditionalButtonDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass checkboxDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass conditionalCheckboxDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass labelDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass conditionalLabelDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass linkDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass conditionalLinkDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass listDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass conditionalListDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass multiSelectDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass conditionalMultiSelectDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass pieChartDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass conditionalPieChartDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass radioDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass conditionalRadioDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass selectDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass conditionalSelectDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass textareaDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass conditionalTextareaDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass textfieldDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass conditionalTextfieldDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass dateTimeDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass conditionalDateTimeDescriptionStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass containerBorderStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass conditionalContainerBorderStyleEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass formElementForEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EClass formElementIfEClass = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EEnum flexDirectionEEnum = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EEnum groupDisplayModeEEnum = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EEnum containerBorderLineStyleEEnum = null;
-
     /**
      * <!-- begin-user-doc --> <!-- end-user-doc -->
      *
      * @generated
      */
     private EEnum dateTimeTypeEEnum = null;
+    /**
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @generated
+     */
+    private EEnum justifyContentEEnum = null;
+    /**
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @generated
+     */
+    private EEnum alignItemsEEnum = null;
+    /**
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @generated
+     */
+    private boolean isCreated = false;
+    /**
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @generated
+     */
+    private boolean isInitialized = false;
 
     /**
      * Creates an instance of the model <b>Package</b>, registered with {@link org.eclipse.emf.ecore.EPackage.Registry
@@ -524,21 +497,14 @@ public class FormPackageImpl extends EPackageImpl implements FormPackage {
      * performs initialization of the package, or returns the registered package, if one already exists. <!--
      * begin-user-doc --> <!-- end-user-doc -->
      *
+     * @generated
      * @see org.eclipse.emf.ecore.EPackage.Registry
      * @see org.eclipse.sirius.components.view.form.FormPackage#eNS_URI
      * @see #init()
-     * @generated
      */
     private FormPackageImpl() {
         super(eNS_URI, FormFactory.eINSTANCE);
     }
-
-    /**
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
-     *
-     * @generated
-     */
-    private static boolean isInited = false;
 
     /**
      * Creates, registers, and initializes the <b>Package</b> for this model, and for any others upon which it depends.
@@ -548,10 +514,10 @@ public class FormPackageImpl extends EPackageImpl implements FormPackage {
      * invoke it directly. Instead, they should simply access that field to obtain the package. <!-- begin-user-doc -->
      * <!-- end-user-doc -->
      *
+     * @generated
      * @see #eNS_URI
      * @see #createPackageContents()
      * @see #initializePackageContents()
-     * @generated
      */
     public static FormPackage init() {
         if (isInited)
@@ -1168,6 +1134,56 @@ public class FormPackageImpl extends EPackageImpl implements FormPackage {
     @Override
     public EReference getFlexboxContainerDescription_ConditionalBorderStyles() {
         return (EReference) this.flexboxContainerDescriptionEClass.getEStructuralFeatures().get(4);
+    }
+
+    /**
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @generated
+     */
+    @Override
+    public EAttribute getFlexboxContainerDescription_FlexboxJustifyContent() {
+        return (EAttribute) this.flexboxContainerDescriptionEClass.getEStructuralFeatures().get(5);
+    }
+
+    /**
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @generated
+     */
+    @Override
+    public EAttribute getFlexboxContainerDescription_FlexboxAlignItems() {
+        return (EAttribute) this.flexboxContainerDescriptionEClass.getEStructuralFeatures().get(6);
+    }
+
+    /**
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @generated
+     */
+    @Override
+    public EAttribute getFlexboxContainerDescription_Margin() {
+        return (EAttribute) this.flexboxContainerDescriptionEClass.getEStructuralFeatures().get(7);
+    }
+
+    /**
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @generated
+     */
+    @Override
+    public EAttribute getFlexboxContainerDescription_Padding() {
+        return (EAttribute) this.flexboxContainerDescriptionEClass.getEStructuralFeatures().get(8);
+    }
+
+    /**
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @generated
+     */
+    @Override
+    public EAttribute getFlexboxContainerDescription_Gap() {
+        return (EAttribute) this.flexboxContainerDescriptionEClass.getEStructuralFeatures().get(9);
     }
 
     /**
@@ -2816,8 +2832,8 @@ public class FormPackageImpl extends EPackageImpl implements FormPackage {
      * @generated
      */
     @Override
-    public FormFactory getFormFactory() {
-        return (FormFactory) this.getEFactoryInstance();
+    public EEnum getJustifyContent() {
+        return this.justifyContentEEnum;
     }
 
     /**
@@ -2825,7 +2841,20 @@ public class FormPackageImpl extends EPackageImpl implements FormPackage {
      *
      * @generated
      */
-    private boolean isCreated = false;
+    @Override
+    public EEnum getAlignItems() {
+        return this.alignItemsEEnum;
+    }
+
+    /**
+     * <!-- begin-user-doc --> <!-- end-user-doc -->
+     *
+     * @generated
+     */
+    @Override
+    public FormFactory getFormFactory() {
+        return (FormFactory) this.getEFactoryInstance();
+    }
 
     /**
      * Creates the meta-model objects for the package. This method is guarded to have no affect on any invocation but
@@ -2912,6 +2941,11 @@ public class FormPackageImpl extends EPackageImpl implements FormPackage {
         this.createEAttribute(this.flexboxContainerDescriptionEClass, FLEXBOX_CONTAINER_DESCRIPTION__IS_ENABLED_EXPRESSION);
         this.createEReference(this.flexboxContainerDescriptionEClass, FLEXBOX_CONTAINER_DESCRIPTION__BORDER_STYLE);
         this.createEReference(this.flexboxContainerDescriptionEClass, FLEXBOX_CONTAINER_DESCRIPTION__CONDITIONAL_BORDER_STYLES);
+        this.createEAttribute(this.flexboxContainerDescriptionEClass, FLEXBOX_CONTAINER_DESCRIPTION__FLEXBOX_JUSTIFY_CONTENT);
+        this.createEAttribute(this.flexboxContainerDescriptionEClass, FLEXBOX_CONTAINER_DESCRIPTION__FLEXBOX_ALIGN_ITEMS);
+        this.createEAttribute(this.flexboxContainerDescriptionEClass, FLEXBOX_CONTAINER_DESCRIPTION__MARGIN);
+        this.createEAttribute(this.flexboxContainerDescriptionEClass, FLEXBOX_CONTAINER_DESCRIPTION__PADDING);
+        this.createEAttribute(this.flexboxContainerDescriptionEClass, FLEXBOX_CONTAINER_DESCRIPTION__GAP);
 
         this.imageDescriptionEClass = this.createEClass(IMAGE_DESCRIPTION);
         this.createEAttribute(this.imageDescriptionEClass, IMAGE_DESCRIPTION__URL_EXPRESSION);
@@ -3120,14 +3154,9 @@ public class FormPackageImpl extends EPackageImpl implements FormPackage {
         this.groupDisplayModeEEnum = this.createEEnum(GROUP_DISPLAY_MODE);
         this.containerBorderLineStyleEEnum = this.createEEnum(CONTAINER_BORDER_LINE_STYLE);
         this.dateTimeTypeEEnum = this.createEEnum(DATE_TIME_TYPE);
+        this.justifyContentEEnum = this.createEEnum(JUSTIFY_CONTENT);
+        this.alignItemsEEnum = this.createEEnum(ALIGN_ITEMS);
     }
-
-    /**
-     * <!-- begin-user-doc --> <!-- end-user-doc -->
-     *
-     * @generated
-     */
-    private boolean isInitialized = false;
 
     /**
      * Complete the initialization of the package and its meta-model. This method is guarded to have no affect on any
@@ -3368,6 +3397,16 @@ public class FormPackageImpl extends EPackageImpl implements FormPackage {
                 !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
         this.initEReference(this.getFlexboxContainerDescription_ConditionalBorderStyles(), this.getConditionalContainerBorderStyle(), null, "conditionalBorderStyles", null, 0, -1,
                 FlexboxContainerDescription.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE, IS_COMPOSITE, !IS_RESOLVE_PROXIES, !IS_UNSETTABLE, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+        this.initEAttribute(this.getFlexboxContainerDescription_FlexboxJustifyContent(), this.getJustifyContent(), "flexboxJustifyContent", null, 0, 1, FlexboxContainerDescription.class, !IS_TRANSIENT,
+                !IS_VOLATILE, IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+        this.initEAttribute(this.getFlexboxContainerDescription_FlexboxAlignItems(), this.getAlignItems(), "flexboxAlignItems", null, 0, 1, FlexboxContainerDescription.class, !IS_TRANSIENT, !IS_VOLATILE,
+                IS_CHANGEABLE, !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+        this.initEAttribute(this.getFlexboxContainerDescription_Margin(), this.ecorePackage.getEString(), "margin", null, 0, 1, FlexboxContainerDescription.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE,
+                !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+        this.initEAttribute(this.getFlexboxContainerDescription_Padding(), this.ecorePackage.getEString(), "padding", null, 0, 1, FlexboxContainerDescription.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE,
+                !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
+        this.initEAttribute(this.getFlexboxContainerDescription_Gap(), this.ecorePackage.getEString(), "gap", null, 0, 1, FlexboxContainerDescription.class, !IS_TRANSIENT, !IS_VOLATILE, IS_CHANGEABLE,
+                !IS_UNSETTABLE, !IS_ID, IS_UNIQUE, !IS_DERIVED, IS_ORDERED);
 
         this.initEClass(this.imageDescriptionEClass, ImageDescription.class, "ImageDescription", !IS_ABSTRACT, !IS_INTERFACE, IS_GENERATED_INSTANCE_CLASS);
         this.initEAttribute(this.getImageDescription_UrlExpression(), theViewPackage.getInterpretedExpression(), "urlExpression", null, 0, 1, ImageDescription.class, !IS_TRANSIENT, !IS_VOLATILE,
@@ -3714,6 +3753,31 @@ public class FormPackageImpl extends EPackageImpl implements FormPackage {
         this.addEEnumLiteral(this.dateTimeTypeEEnum, DateTimeType.DATE_TIME);
         this.addEEnumLiteral(this.dateTimeTypeEEnum, DateTimeType.DATE);
         this.addEEnumLiteral(this.dateTimeTypeEEnum, DateTimeType.TIME);
+
+        this.initEEnum(this.justifyContentEEnum, JustifyContent.class, "JustifyContent");
+        this.addEEnumLiteral(this.justifyContentEEnum, JustifyContent.STRETCH);
+        this.addEEnumLiteral(this.justifyContentEEnum, JustifyContent.START);
+        this.addEEnumLiteral(this.justifyContentEEnum, JustifyContent.CENTER);
+        this.addEEnumLiteral(this.justifyContentEEnum, JustifyContent.END);
+        this.addEEnumLiteral(this.justifyContentEEnum, JustifyContent.FLEX_START);
+        this.addEEnumLiteral(this.justifyContentEEnum, JustifyContent.FLEX_END);
+        this.addEEnumLiteral(this.justifyContentEEnum, JustifyContent.LEFT);
+        this.addEEnumLiteral(this.justifyContentEEnum, JustifyContent.RIGHT);
+        this.addEEnumLiteral(this.justifyContentEEnum, JustifyContent.NORMAL);
+        this.addEEnumLiteral(this.justifyContentEEnum, JustifyContent.SPACE_BETWEEN);
+        this.addEEnumLiteral(this.justifyContentEEnum, JustifyContent.SPACE_AROUND);
+        this.addEEnumLiteral(this.justifyContentEEnum, JustifyContent.SPACE_EVENLY);
+
+        this.initEEnum(this.alignItemsEEnum, AlignItems.class, "AlignItems");
+        this.addEEnumLiteral(this.alignItemsEEnum, AlignItems.STRETCH);
+        this.addEEnumLiteral(this.alignItemsEEnum, AlignItems.NORMAL);
+        this.addEEnumLiteral(this.alignItemsEEnum, AlignItems.FLEX_START);
+        this.addEEnumLiteral(this.alignItemsEEnum, AlignItems.FLEX_END);
+        this.addEEnumLiteral(this.alignItemsEEnum, AlignItems.CENTER);
+        this.addEEnumLiteral(this.alignItemsEEnum, AlignItems.START);
+        this.addEEnumLiteral(this.alignItemsEEnum, AlignItems.END);
+        this.addEEnumLiteral(this.alignItemsEEnum, AlignItems.SELF_START);
+        this.addEEnumLiteral(this.alignItemsEEnum, AlignItems.SELF_END);
 
         // Create resource
         this.createResource(eNS_URI);
