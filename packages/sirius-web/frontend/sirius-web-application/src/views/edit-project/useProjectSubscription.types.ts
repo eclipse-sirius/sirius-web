@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025 Obeo.
+ * Copyright (c) 2025, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -36,12 +36,22 @@ export interface GQLProjectEventInput {
   projectId: string;
 }
 
-export interface GQLProjectEventPayload {
-  __typename: string;
-}
+export type GQLProjectEventPayload =
+  | GQLProjectRenamedEventPayload
+  | GQLProjectSemanticDataDeletionEventPayload
+  | GQLErrorPayload;
 
-export interface GQLProjectRenamedEventPayload extends GQLProjectEventPayload {
-  id: string;
+export interface GQLProjectRenamedEventPayload {
+  __typename: 'ProjectRenamedEventPayload';
   projectId: string;
   newName: string;
+}
+
+export interface GQLProjectSemanticDataDeletionEventPayload {
+  __typename: 'ProjectSemanticDataDeletionEventPayload';
+  editingContextId: string;
+}
+
+export interface GQLErrorPayload {
+  __typename: 'ErrorPayload';
 }

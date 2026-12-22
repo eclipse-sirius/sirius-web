@@ -34,6 +34,10 @@ public class ProjectEventSubscriptionRunner implements ISubscriptionRunner<Proje
                 ... on ProjectRenamedEventPayload {
                   newName
                 }
+                ... on ProjectSemanticDataDeletionEventPayload {
+                  id
+                  editingContextId
+                }
               }
             }
             """;

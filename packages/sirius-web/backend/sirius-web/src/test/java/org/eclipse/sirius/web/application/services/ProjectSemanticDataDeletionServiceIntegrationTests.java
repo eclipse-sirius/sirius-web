@@ -14,8 +14,13 @@ package org.eclipse.sirius.web.application.services;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.time.Duration;
+import java.util.UUID;
+
 import org.eclipse.sirius.components.events.ICause;
 import org.eclipse.sirius.web.AbstractIntegrationTests;
+import org.eclipse.sirius.web.application.project.dto.ProjectEventInput;
+import org.eclipse.sirius.web.application.projectsemanticdata.dto.ProjectSemanticDataDeletionEventPayload;
 import org.eclipse.sirius.web.core.domain.results.Failure;
 import org.eclipse.sirius.web.core.domain.results.Success;
 import org.eclipse.sirius.web.data.MultiEditingContextFlowIdentifiers;
@@ -30,6 +35,7 @@ import org.eclipse.sirius.web.projects.semanticdata.domain.services.api.IProject
 import org.eclipse.sirius.web.projects.semanticdata.domain.services.api.IProjectSemanticDataSearchService;
 import org.eclipse.sirius.web.services.api.IDomainEventCollector;
 import org.eclipse.sirius.web.tests.data.GivenSiriusWebServer;
+import org.eclipse.sirius.web.tests.graphql.ProjectEventSubscriptionRunner;
 import org.eclipse.sirius.web.tests.services.api.IGivenInitialServerState;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -39,6 +45,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.jdbc.core.mapping.AggregateReference;
 import org.springframework.test.context.transaction.TestTransaction;
 import org.springframework.transaction.annotation.Transactional;
+
+import reactor.test.StepVerifier;
 
 /**
  * Integration tests of the project semantic data deletion service.
@@ -52,6 +60,9 @@ public class ProjectSemanticDataDeletionServiceIntegrationTests extends Abstract
     private static final String MAIN_NAME = "main";
 
     private static final String SECONDARY_NAME = "main2";
+
+    @Autowired
+    private ProjectEventSubscriptionRunner projectEventSubscriptionRunner;
 
     @Autowired
     private IProjectSemanticDataDeletionService projectSemanticDataDeletionService;
@@ -131,6 +142,36 @@ public class ProjectSemanticDataDeletionServiceIntegrationTests extends Abstract
                     assertThat(event.causedBy()).isEqualTo(projectSemanticDataDeletedEvents.getFirst());
                     assertThat(event.semanticData().getId()).isEqualTo(secondarySemanticDataId);
                 });
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given a project subscription, when a branch is deleted, then clients receive its editing context identifier")
+    public void givenProjectSubscriptionWhenBranchIsDeletedThenClientsReceiveItsEditingContextId() {
+        AggregateReference<Project, String> project = AggregateReference.to(MultiEditingContextFlowIdentifiers.PROJECT_ID);
+        var secondaryEditingContextId = this.projectSemanticDataSearchService.findByProjectIdAndName(project, SECONDARY_NAME)
+                .map(ProjectSemanticData::getSemanticData)
+                .map(AggregateReference::getId)
+                .orElseThrow().toString();
+        var subscription = this.projectEventSubscriptionRunner.run(new ProjectEventInput(UUID.randomUUID(), project.getId()));
+        assertThat(subscription.errors()).isEmpty();
+
+        StepVerifier.create(subscription.flux())
+                .then(() -> {
+                    var causeId = UUID.randomUUID();
+                    var result = this.projectSemanticDataDeletionService.deleteProjectSemanticDataByProjectIdAndName(
+                            () -> causeId, MultiEditingContextFlowIdentifiers.PROJECT_ID, SECONDARY_NAME);
+                    assertThat(result).isInstanceOf(Success.class);
+                    TestTransaction.flagForCommit();
+                    TestTransaction.end();
+                    TestTransaction.start();
+                })
+                .consumeNextWith(payload -> assertThat(this.domainEventCollector.getDomainEvents())
+                        .filteredOn(ProjectSemanticDataDeletedEvent.class::isInstance)
+                        .singleElement()
+                        .satisfies(event -> assertThat(payload).isEqualTo(new ProjectSemanticDataDeletionEventPayload(event.id(), secondaryEditingContextId))))
+                .thenCancel()
+                .verify(Duration.ofSeconds(10));
     }
 
     @Test
