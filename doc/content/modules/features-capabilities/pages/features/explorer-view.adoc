@@ -23,7 +23,7 @@ At the top of the {explorer-view}, a toolbar provides quick access to essential 
 * xref:how-tos-tutorials:how-tos/model-management.adoc#create-model[Add a Model]: Enables the creation of a new model within the project.
 * xref:how-tos-tutorials:how-tos/model-management.adoc#upload-model[Upload a Model]: Allows users to upload and integrate an external model into the project.
 
-Depending on the description, additional controls can be available tolet you choose an alternative tree structure (for example, to display an alternate semantic hierarchy or group by type).
+Depending on the description, additional controls can be available to let you choose an alternative tree structure (for example, to display an alternate semantic hierarchy or group by type).
 
 == Saved explorer state
 
@@ -60,12 +60,14 @@ This menu provides functionalities based on the selected item:
 ** xref:how-tos-tutorials:how-tos/model-management.adoc#create-element[Create a new child element].
 ** xref:how-tos-tutorials:how-tos/model-management.adoc#download-model[Download the model].
 ** xref:how-tos-tutorials:how-tos/explorer-view.adoc#expand-all[Expand all the model].
+** xref:how-tos-tutorials:how-tos/explorer-view.adoc#collapse-all[Collapse all the model].
 ** xref:how-tos-tutorials:how-tos/model-management.adoc#rename-model[Rename the model].
 ** xref:how-tos-tutorials:how-tos/model-management.adoc#delete-model[Delete the model].
 * For Semantic Elements, users can:
 ** xref:how-tos-tutorials:how-tos/model-management.adoc#create-element[Create a new child element].
 ** xref:how-tos-tutorials:how-tos/representation-operations.adoc#create-representation[Create a new representation].
 ** xref:how-tos-tutorials:how-tos/explorer-view.adoc#expand-all[Expand all the children].
+** xref:how-tos-tutorials:how-tos/explorer-view.adoc#collapse-all[Collapse all the children].
 ** xref:how-tos-tutorials:how-tos/model-management.adoc#rename-element[Rename the element].
 ** xref:how-tos-tutorials:how-tos/model-management.adoc#delete-element[Delete the element].
 * For Representations, users can:
