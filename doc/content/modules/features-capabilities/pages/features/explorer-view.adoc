@@ -70,9 +70,12 @@ This menu provides functionalities based on the selected item:
 ** xref:how-tos-tutorials:how-tos/explorer-view.adoc#collapse-all[Collapse all the children].
 ** xref:how-tos-tutorials:how-tos/model-management.adoc#rename-element[Rename the element].
 ** xref:how-tos-tutorials:how-tos/model-management.adoc#delete-element[Delete the element].
+** xref:how-tos-tutorials:how-tos/model-management.adoc#duplicate-element[Duplicate the element].
 * For Representations, users can:
 ** xref:how-tos-tutorials:how-tos/representation-operations.adoc#rename-representation[Rename the representation].
 ** xref:how-tos-tutorials:how-tos/representation-operations.adoc#delete-representation[Delete the representation].
+** xref:how-tos-tutorials:how-tos/representation-operations.adoc#duplicate-representation[Duplicate the representation].
+
 
 == {explorer-filter-bar}
 
