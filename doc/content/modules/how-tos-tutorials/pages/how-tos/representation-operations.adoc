@@ -61,6 +61,20 @@ This preference is stored in the local storage of the browser.
 You can reset it using the settings page of the project or by clearing the {product} data in the local storage of your browser.
 ====
 
+[#duplicate-representation]
+== Duplicate a representation
+
+To make a copy of an existing representation:
+
+. Open the {explorer-menu} next to the representation in the {explorer-view}.
+. Select `Duplicate representation`.
+
+image::hands-on-duplicate-representation-from-explorer.png[Duplicate representation from the {explorer-view}]
+
+The new representation appears under the same semantic element with `_copy` appended to its name, and becomes the current selection.
+The underlying semantic element is shared by the original and the copy.
+The action is disabled in read-only mode.
+
 [#rename-representation]
 == Rename a representation
 

@@ -249,3 +249,27 @@ image::features-capabilities:manage-elements-semantic-deletion.png[Semantic Dele
 This preference is stored in the local storage of the browser.
 You can reset it using the settings page of the project or by clearing the {product} data in the local storage of your browser.
 ====
+
+[#duplicate-element]
+== Duplicate an element
+
+To duplicate a semantic element from the {explorer-view}:
+
+. Open the {explorer-menu} next to the element.
+. Select `Duplicate`.
+. Select a destination container and a containment type in the dialog.
+. Choose which content and references to copy.
+. Click `Duplicate`.
+
+image::hands-on-duplicate-element-from-explorer.png[Duplicate element from explorer]
+
+The new element is selected in the {explorer-view} after it is created.
+
+The dialog offers three options:
+
+* *Duplicate the content* copies the element's contained children.
+* *Copy outgoing references* copies its references to other elements.
+* *Update incoming references* adds the new element to eligible multi-valued references that point to the original element; it does not replace the original.
+
+You can also press `Ctrl+D` (Windows/Linux) or `Cmd+D` (macOS) to open the duplication dialog.
+The action is unavailable for read-only elements.
