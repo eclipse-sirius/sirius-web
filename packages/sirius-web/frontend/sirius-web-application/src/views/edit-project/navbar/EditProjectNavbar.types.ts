@@ -13,10 +13,6 @@
 
 import { WorkbenchHandle } from '@eclipse-sirius/sirius-components-core';
 
-export interface EditProjectNavbarState {
-  projectName: string;
-}
-
 export interface EditProjectNavbarSubtitleProps {}
 
 export interface EditProjectNavbarProps {

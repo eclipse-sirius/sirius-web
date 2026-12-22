@@ -31,8 +31,13 @@ public class ProjectEventSubscriptionRunner implements ISubscriptionRunner<Proje
     public static final String PROJECT_EVENT_SUBSCRIPTION = """
             subscription projectEvent($input: ProjectEventInput!) {
               projectEvent(input: $input) {
+                __typename
                 ... on ProjectRenamedEventPayload {
                   newName
+                }
+                ... on ProjectSemanticDataDeletionEventPayload {
+                  id
+                  editingContextId
                 }
               }
             }
@@ -47,6 +52,10 @@ public class ProjectEventSubscriptionRunner implements ISubscriptionRunner<Proje
     @Override
     public GraphQLSubscriptionResult run(ProjectEventInput input) {
         return this.graphQLRequestor.subscribe(PROJECT_EVENT_SUBSCRIPTION, input);
+    }
+
+    public GraphQLSubscriptionResult runToSpecification(ProjectEventInput input) {
+        return this.graphQLRequestor.subscribeToSpecification(PROJECT_EVENT_SUBSCRIPTION, input);
     }
 
 }
