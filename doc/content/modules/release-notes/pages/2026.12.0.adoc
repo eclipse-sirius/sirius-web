@@ -2,84 +2,89 @@
 
 == Key highlights
 
+- The Explorer remembers the selected description and expanded items.
+Applications can now add icons and optional labels to Explorer items.
+- Tables can fit rows and columns to their contents and remember which rows are expanded.
+- Projects can be exchanged between instances that have the same required libraries.
 
+== Dependency updates
 
-=== Dependency updates
-
-- Switch to https://github.com/spring-projects/spring-boot/releases/tag/v4.1.3[Spring Boot 4.1.3].
-- Switch to https://github.com/eclipse-sirius/sirius-emf-json[EMFJson 2.5.6].
-
+- The backend now uses https://github.com/spring-projects/spring-boot/releases/tag/v4.1.3[Spring Boot 4.1.3] and https://github.com/eclipse-sirius/sirius-emf-json/releases/tag/v2.5.6[EMFJson 2.5.6].
+- The frontend now uses https://github.com/react/react/releases#release-v19.2.8[React 19.2.8], https://github.com/iamhosseindhv/notistack/releases/tag/v3.0.2[notistack 3.0.2], https://github.com/react-grid-layout/react-draggable/releases/tag/v4.7.1[react-draggable 4.7.1], https://github.com/ObeoNetwork/react-trello/releases/tag/v2.5.2[@obeonetwork/react-trello 2.5.2] and https://github.com/ObeoNetwork/gantt-task-react/releases/tag/v0.7.2[@obeonetwork/gantt-task-react 0.7.2].
 
 == Breaking changes
 
-- `ISingleClickOnTwoDiagramElementHandler.execute` now takes a `DiagramContext` instead of a `Diagram`.
-Custom implementations must reuse the provided context during connector tool execution.
-- The `FormEventProcessor` constructor no longer accepts the `representationDescriptionSearchService` parameter of type `IRepresentationDescriptionSearchService`.
-Custom factories and subclasses must remove this argument from constructor calls.
-- Switch the identifier of libraries from a UUID to a dedicated `LibraryId` type.
-This type is now used in the repository, domain services and applications services on the backend.
-The GraphQL queries and mutations have also been updated to leverage a matching GraphQL `LibraryId` scalar.
-On the frontend, the new id should be treated as an opaque string just like the previous one.
-- Diagram layout configurations are now retrieved through the new `DiagramDescription.layoutConfigurations` GraphQL field instead of being hardcoded in the frontend.
-The `sirius-components-collaborative-diagrams` module provides the default configurations, applications can implement `ILayoutConfigurationsProvider` to contribute additional configurations.
-- Switch to https://github.com/react/react/releases#release-v19.2.8[React 19.2.8]
-- Switch to notistack 3.0.2
-- Switch to react-draggable 4.7.1
-- Switch to https://github.com/ObeoNetwork/react-trello/releases/tag/v2.5.2[@obeonetwork/react-trello 2.5.2]
-- Switch to https://github.com/ObeoNetwork/gantt-task-react/releases/tag/v0.7.2[@obeonetwork/gantt-task-react 0.7.2]
-- Node layout handlers have been refactored for clarity, separating horizontal and vertical child positioning into dedicated methods and sharing dimension and border node layout helpers.
-Downstream applications with custom nodes can follow the same structure in their layout handlers, using `EllipseNodeLayoutHandler` as an example.
-Adopting this refactoring is optional.
-- Extract the capability APIs such as `ICapabilityVoter`, `CapabilityVote`, `IDefaultCapabilityEvaluator` or `ICapabilityEvaluator` from the module `sirius-web-application` and its package `org.eclipse.sirius.web.application.capability.services` to the module `sirius-components-capabilities` and the package `org.eclipse.sirius.components.capabilities`.
-- Move `IDomainEvent` from `org.eclipse.sirius.web.domain.events` in `sirius-web-domain` to `org.eclipse.sirius.web.core.domain.events` in `sirius-web-core-domain` to make it easier for downstream applications to implement their own domain events without having a dependency to specific Sirius Web domain concepts and services.
-- The `DeleteObjectTreeItemEventHandler` constructor now requires an `IFeedbackMessageService` as its third argument.
-It allows to display the messages added during the delete operation.
-- Exported project manifests now identify library dependencies as `namespace:name@version`, allowing projects to be exchanged between instances where the same libraries are published.
-Older manifests using semantic data UUIDs remain supported on import when those UUIDs exist in the target instance.
-Projects exported with the new dependency format cannot be imported into older versions of {product}.
+- *Library identifiers and project exports.* The backend now uses `LibraryId` instead of UUIDs in the library repository, domain services and application services.
+GraphQL queries and mutations use the matching `LibraryId` scalar.
+Frontend integrations should continue to treat library IDs as opaque strings.
++
+Project manifests now identify library dependencies as `namespace:name@version`, allowing projects to be exchanged between instances where the same libraries are published.
+Older manifests can still be imported if their semantic data UUIDs exist in the target instance.
+Earlier releases of {product} cannot import projects exported with the new manifest format.
 
+- *Diagram layout.* The frontend now reads layout configurations from the GraphQL field `DiagramDescription.layoutConfigurations` instead of hardcoding them.
+The `sirius-components-collaborative-diagrams` module provides the defaults, and applications can contribute configurations through `ILayoutConfigurationsProvider`.
++
+The node layout handlers now use separate methods for horizontal and vertical child positioning and share helpers for dimensions and border node layout.
+Applications with custom nodes can adopt this structure using `EllipseNodeLayoutHandler` as an example.
+
+- *Connector tools.* `ISingleClickOnTwoDiagramElementHandler.execute` now takes a `DiagramContext` instead of a `Diagram`.
+Custom implementations must reuse the provided context when executing connector tools.
+
+- *Forms.* The `FormEventProcessor` constructor no longer takes the `representationDescriptionSearchService` parameter of type `IRepresentationDescriptionSearchService`.
+Custom factories and subclasses must remove the argument from their constructor calls.
+
+- *Explorer deletion.* The `DeleteObjectTreeItemEventHandler` constructor now requires an `IFeedbackMessageService` as its third argument so it can display messages from the deletion.
+
+- *Capability and domain event APIs.* `ICapabilityVoter`, `CapabilityVote`, `IDefaultCapabilityEvaluator` and `ICapabilityEvaluator` have moved from the `org.eclipse.sirius.web.application.capability.services` package in `sirius-web-application` to `org.eclipse.sirius.components.capabilities` in `sirius-components-capabilities`.
++
+`IDomainEvent` has moved from `org.eclipse.sirius.web.domain.events` in `sirius-web-domain` to `org.eclipse.sirius.web.core.domain.events` in `sirius-web-core-domain`.
+Downstream applications can now define their own domain events independently of Sirius Web domain concepts and services.
 
 == Bug fixes
 
-- Fix an issue where elements filtered by an explorer filter could be rendered for a brief moment during loading.
-- Graphical operations such as revealing hidden elements are now applied when executing connector tools.
-- Bending points, segment controls and paths share the same geometry while editing rectilinear edges.
-- Wrapped labels now fit inside their nodes immediately after using Adjust size.
-- Helper lines now appear when resizing a node containing children from the left or top.
-- Tables embedded in the Details view can now be edited.
-- Bending points on rectilinear edges now take priority over line segments when dragging.
-- Fix an issue where a tool configured with an impact analysis report and defined outside the View DSL was not executed correctly.
-- Fix an issue where the loading indicator of the explorer view was not rendered during the whole loading phase.
-- Changing or resetting an edge type now clears its custom bending points in the same operation.
-Undo and redo restore the edge type and its path together.
-- Deleting elements from the model through a diagram now preserves all feedback messages.
-This applies when deleting a single element or several selected elements.
-Messages from successful deletions are also preserved when another selected element cannot be deleted.
-- Warnings and other feedback messages emitted when deleting an element from the explorer are now displayed, including after confirming deletion with impact analysis.
+- *Explorer loading.* The loading indicator stays visible until loading finishes.
+Items excluded by a filter no longer appear briefly during loading.
 
+- *Diagram tools.* Connector tools now apply graphical operations such as revealing hidden elements.
+Diagram tools defined outside the View DSL now execute correctly when configured with an impact analysis report.
+
+- *Diagram edges.* Paths, bending points and segment controls now share the same geometry when you edit rectilinear edges, and dragging a bending point takes priority over dragging a segment.
+Changing or resetting an edge type clears its custom bending points in the same operation.
+Undo and redo restore the edge type and its path together.
+
+- *Diagram nodes.* Wrapped labels fit inside their nodes immediately after you use *Adjust size*.
+Helper lines appear when you resize a node with children from its left or top edge.
+
+- *Deletion feedback.* When you delete model elements from a diagram, you see feedback for each element.
+Messages for successful deletions still appear if another element cannot be deleted.
+When you delete an element from the Explorer, warnings and other feedback are now displayed, including when you confirm the deletion after impact analysis.
+
+- *Details view.* You can now edit tables embedded in the Details view.
 
 == New features
 
-- A "Collapse All" action has been added in the explorer.
-It allows reducing the selected tree item and all its children recursively.
-- The selected explorer description and expanded items are now saved in your browser and restored when you refresh the page or reopen the project.
-- The table top toolbar provides an action to dynamically resize the visible row heights to fit the cell contents.
-- The table column provides an action to resize a column width to fit the cell contents.
-- Expanded table rows and the "Expand all" mode are now saved in your browser for each table and restored when you reopen the table or reload the page.
-Expanded rows are also preserved when navigating between table pages.
-- Applications can decorate items in the default Explorer with icons and optional short labels to show information such as validation status.
-Papaya tasks show a priority flag with a label such as P2, and completed tasks also show a checkmark.
-
+- *Explorer.* Use *Collapse all* to collapse the selected item and all its descendants.
+The Explorer saves the selected description and expanded items in your browser and restores them when you reload the page or reopen the project.
+Applications can add icons and optional labels to Explorer items to show information such as validation status.
+Papaya, for example, displays task priorities as flags with labels such as P2 and marks completed tasks with a checkmark.
++
 image::explorer-item-decorators.png[Explorer decorators]
+
+- *Tables.* Use *Fit row heights to content* in the table toolbar to resize the rows on the current page.
+Use *Fit column width to content* in a column's menu to resize that column to fit its contents.
+Each table saves its expanded rows and *Expand all* mode in your browser and restores them when you reopen the table or reload the page.
+Rows also stay expanded when you switch between table pages.
 
 == Improvements
 
-- Support Select cells in View-based tables
-- Improve the internationalization of the style customization support with a dedicated infrastructure module
-- Applications can contribute diagram layout configurations from the backend to populate the Arrange All menu and configure automatic layout.
+- *Diagrams.* Large diagrams defined with the View DSL refresh faster.
+Applications can now provide layout configurations from the backend for the *Arrange All* menu and automatic layout.
 Sirius Components provides Flow Layout, Compact Layout and Orthogonal Layout by default.
-- Improve refresh performance for large diagrams defined with the View DSL.
 
+- *Tables.* Tables defined with the View DSL now support select cells.
+
+- *Style customization.* A dedicated infrastructure module now handles internationalization for style customization.
 
 == Technical details
 
