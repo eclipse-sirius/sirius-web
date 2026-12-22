@@ -73,6 +73,7 @@
 - [doc] Document how to customize an object's label with `ILabelServiceDelegate`.
 - [doc] Document how to add a new type of semantic object with `IIdentityServiceDelegate` and `IObjectSearchServiceDelegate`.
 - [doc] Document how to create new GraphQL query and mutation datafetchers.
+- https://github.com/eclipse-sirius/sirius-web/issues/7253[#7253] [releng] Use default Docker image tagging rules to avoid publishing per-commit tags.
 
 
 
