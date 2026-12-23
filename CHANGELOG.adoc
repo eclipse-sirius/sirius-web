@@ -11,6 +11,7 @@
 === Architectural decision records
 
 
+- [ADR-247] Notify clients when project semantic data is deleted
 
 
 === Deprecation warning
@@ -46,6 +47,7 @@
 
 - https://github.com/eclipse-sirius/sirius-web/issues/7240[#7240] [diagram] Automatically create the required diagram style when creating a diagram description in a studio.
 - https://github.com/eclipse-sirius/sirius-web/issues/7187[#7187] [diagram] Fix an issue where creation handles were not aligned with their node or edge owner when an Arrange All action was triggered.
+- https://github.com/eclipse-sirius/sirius-web/issues/7230[#7230] [sirius-web] Return to main when the project semantic data currently being edited is deleted.
 
 
 === New Features

@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2019, 2025 Obeo.
+ * Copyright (c) 2019, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -39,6 +39,7 @@ import { UploadDocumentModalContribution } from './TreeToolBarContributions/Uplo
 import { UndoRedo } from './UndoRedo';
 import { useInitialWorkbenchConfiguration } from './useInitialWorkbenchConfiguration';
 import { useProjectAndRepresentationMetadata } from './useProjectAndRepresentationMetadata';
+import { useProjectSubscription } from './useProjectSubscription';
 import { useSynchronizeSelectionAndURL } from './useSynchronizeSelectionAndURL';
 import { WorkbenchOmnibox } from './WorkbenchOmnibox';
 
@@ -55,6 +56,11 @@ const useEditProjectViewStyles = makeStyles()((_) => ({
 }));
 
 export const EditProjectView = () => {
+  const { projectId } = useParams<EditProjectViewParams>();
+  return <EditProjectViewContent key={projectId} />;
+};
+
+const EditProjectViewContent = () => {
   const { projectId: rawProjectId, representationId } = useParams<EditProjectViewParams>();
   const { classes } = useEditProjectViewStyles();
   const [urlSearchParams] = useSearchParams();
@@ -96,6 +102,18 @@ export const EditProjectView = () => {
     }
   }, [data]);
 
+  const { payload } = useProjectSubscription(projectId);
+  useEffect(() => {
+    if (payload?.__typename === 'ProjectRenamedEventPayload') {
+      setState((prevState) => {
+        if (prevState.project?.id !== payload.projectId) {
+          return prevState;
+        }
+        return { ...prevState, project: { ...prevState.project, name: payload.newName } };
+      });
+    }
+  }, [payload, state.project?.id]);
+
   const onRepresentationSelected = (representationMetadata: RepresentationMetadata) => {
     setState((prevState) => ({
       ...prevState,
@@ -118,6 +136,13 @@ export const EditProjectView = () => {
     // Note that this should match the corresponding route configuration
     return `/projects/${rawProjectId}/edit/${representationId}`;
   };
+
+  if (
+    payload?.__typename === 'ProjectSemanticDataDeletionEventPayload' &&
+    payload.editingContextId === state.project?.currentEditingContext?.id
+  ) {
+    return <Navigate to={`/projects/${projectId}/edit`} replace />;
+  }
 
   const isMissing = !loading && (!data || !data.viewer.project || !data.viewer.project.currentEditingContext);
   if (isMissing) {
