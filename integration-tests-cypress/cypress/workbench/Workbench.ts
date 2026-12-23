@@ -11,12 +11,6 @@
  *     Obeo - initial API and implementation
  *******************************************************************************/
 
-type WorkbenchSide = 'left' | 'right';
-type PanelState = 'expanded' | 'collapsed';
-type RepresentationEditor = {
-  representationLabel: string;
-};
-
 export class Workbench {
   public openRepresentation(representationLabel: string): void {
     cy.getByTestId(`onboard-open-${representationLabel}`).click();
@@ -39,54 +33,5 @@ export class Workbench {
 
   public closeTab(label: string): void {
     cy.getByTestId(`close-representation-tab-${label}`).click();
-  }
-
-  public checkPanelContent(side: WorkbenchSide, viewTitles: string[]) {
-    viewTitles.forEach((viewTitle) => {
-      cy.getByTestId(`site-${side}`).findByTestId(`view-${viewTitle}`);
-    });
-  }
-
-  public selectPanelView(side: WorkbenchSide, viewTitle: string) {
-    cy.getByTestId(`sidebar-${side}`).findByTestId(`viewselector-${viewTitle}`).should('exist').click();
-  }
-
-  public isIconHighlighted(side: WorkbenchSide, viewTitle: string, selected: boolean = true) {
-    cy.getByTestId(`sidebar-${side}`)
-      .findByTestId(`viewselector-${viewTitle}`)
-      .invoke('attr', 'class')
-      .then((classList) =>
-        classList
-          ?.split(' ')
-          .some((className) =>
-            selected
-              ? className.endsWith(`-viewSelectorIconSelected${this.capitalize(side)}`)
-              : className.endsWith(`viewSelectorIcon${this.capitalize(side)}`)
-          )
-      );
-  }
-
-  public checkPanelState(side: WorkbenchSide, state: PanelState) {
-    if (state === 'expanded') {
-      cy.get(`#${side}`).invoke('outerWidth').should('be.greaterThan', 0);
-    } else {
-      cy.get(`#${side}`).invoke('outerWidth').should('equal', 0);
-    }
-  }
-
-  public checkRepresentationEditorTabs(expectedRepresentationEditors: RepresentationEditor[]) {
-    if (expectedRepresentationEditors.length == 0) {
-      cy.getByTestId(`onboard-area`).should('exist');
-    } else {
-      cy.getByTestId(`onboard-area`).should('not.exist');
-
-      expectedRepresentationEditors.forEach((expectedRepresentationEditor) => {
-        cy.getByTestId(`representation-tab-${expectedRepresentationEditor.representationLabel}`).should('exist');
-      });
-    }
-  }
-
-  private capitalize(val: string) {
-    return val.charAt(0).toUpperCase() + val.slice(1);
   }
 }
