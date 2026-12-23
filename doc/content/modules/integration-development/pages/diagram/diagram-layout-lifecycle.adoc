@@ -17,6 +17,20 @@ Incremental layout reuses existing positions where possible and places new eleme
 After computation, `useLayout` removes the temporary measurement container and delivers the resulting nodes and edges to its callback.
 `DiagramRenderer` applies this geometry while preserving the selection.
 
+=== Positioning new nodes after a single click
+
+The `invokeSingleClickOnDiagramElementTool` mutation sends the click coordinates in diagram space as `startingPositionX` and `startingPositionY`.
+On the backend, `GenericDiagramToolReferencePositionProvider` uses these coordinates and the first identifier in `diagramElementIds` to build the `referencePosition` returned in `DiagramRefreshedEventPayload`.
+
+On the frontend, the incremental layout uses `referencePosition` to position nodes added since the previous refresh.
+`referencePosition.positions[0]` holds the click coordinates and `referencePosition.parentId` identifies the target node, or is `null` for the diagram.
+
+* When the target is the diagram, a new top-level node starts at the click position.
+* For a new child, `useLayout` converts the click position to coordinates relative to the target node.
+* For a new sibling, the layout uses `referencePosition.parentId` to find the target node and places the sibling next to it in the layout direction.
+
+If the tool creates several siblings, the layout offsets the additional nodes along the layout direction.
+
 == Persisting and sharing the result
 
 After a refresh layout, if the diagram is not read-only, then it sends the computed geometry through `useSynchronizeLayoutData`.
