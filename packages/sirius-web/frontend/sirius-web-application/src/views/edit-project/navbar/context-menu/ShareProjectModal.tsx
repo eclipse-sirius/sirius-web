@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025 Obeo.
+ * Copyright (c) 2025, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -47,23 +47,13 @@ export const ShareProjectModal = ({ workbenchConfiguration, onClose }: ShareProj
     workbenchConfiguration.mainPanel?.representationEditors.find((configuration) => configuration.isActive)
       ?.representationId ?? null;
 
-  let path: string;
-  const origin = window.location.origin;
-  if (representationId) {
-    path =
-      generatePath(':origin/projects/:projectId/edit/:representationId', {
-        origin,
-        projectId: rawProjectId,
-        representationId,
-      }) +
-      '?' +
-      searchParams.toString();
-  } else {
-    path =
-      generatePath(':origin/projects/:projectId/edit', { origin, projectId: rawProjectId }) +
-      '?' +
-      searchParams.toString();
-  }
+  const pathname = generatePath('/projects/:projectId/edit/:representationId?', {
+    projectId: rawProjectId,
+    representationId,
+  });
+  const url = new URL(pathname, window.location.origin);
+  url.search = searchParams.toString();
+  const path = url.href;
 
   const { t } = useTranslation('sirius-web-application', { keyPrefix: 'shareProjectModal' });
   let title = t('title');
