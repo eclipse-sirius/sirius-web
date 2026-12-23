@@ -93,10 +93,11 @@ const searchViewConfiguration = {
   isActive: true,
   searchQuery: {
     text: 'search term',
-    matChase: false,
-    matchWoleWord: false,
+    matchCase: false,
+    matchWholeWord: false,
     useRegularExpression: false,
     searchInAttributes: true,
+    searchInLibraries: false,
   },
 };
 
