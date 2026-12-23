@@ -125,6 +125,7 @@ At least 10 to 25 lines of documentation must be added in every pull request dep
 - https://github.com/eclipse-sirius/sirius-web/issues/7198[#7198] [diagram] Render inside labels and node actions separately
 - https://github.com/eclipse-sirius/sirius-web/issues/6453[#6453] [sirius-web] Exported project manifests now contain namespace:name@version dependencies instead of non-portable UUID.
 This makes dependencies portable across Sirius Web instances, as long as the same library (with the same namespace, name, version) is available.
+- https://github.com/eclipse-sirius/sirius-web/issues/6887[#6887] Fix the stale deprecation Javadocs of `VariableManager.SELF` and `IEditingContext.EDITING_CONTEXT`.
 
 
 == 2026.11.0
