@@ -101,10 +101,15 @@ Messages from all selected elements are returned in deletion order for both succ
 The default _Explorer_ view definition now leverages this and can be extended by defining custom `IExplorerDecoratorServiceDelegate`.
 See `PapayaTaskDecoratorServiceDelegate` for an example.
 - https://github.com/eclipse-sirius/sirius-web/issues/7200[#7200] [tree] Show Papaya task priority and completion in the Explorer.
-- https://github.com/eclipse-sirius/sirius-web/issues/7025[#7025] [forms] Add configuration of the initial RichTextEditor rendering mode.
+- https://github.com/eclipse-sirius/sirius-web/issues/7025[#7025] [forms] Add a plain-text mode to RichTextEditor, with a toolbar toggle between rendered Markdown and its literal source.
 The View DSL `plainTextByDefaultExpression` evaluates an AQL boolean; `true` selects plain text, while `false`, missing, or invalid results retain the default Markdown rendering.
 The Java API exposes `plainTextByDefaultProvider`, and GraphQL exposes `plainTextByDefault`.
-This feature is delivered in dependent changes suitable for separate PRs to respect the pull request size limit.
+Plain text edits the raw Markdown syntax, such as `**bold**`, rather than removing formatting.
+Switching modes preserves unsaved edits and never submits a change; content is saved when focus leaves the editor.
+Switching without editing preserves the exact original source, including whitespace and Markdown syntax.
+After editing rendered Markdown, the existing serializer may normalize equivalent syntax.
+Read-only widgets allow switching modes while preventing edits and saves.
+The selected mode survives value refreshes for the current widget; reopening or replacing the widget reapplies the AQL default, without persisting a user preference.
 
 
 
