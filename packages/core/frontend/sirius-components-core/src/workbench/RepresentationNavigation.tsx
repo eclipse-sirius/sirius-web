@@ -123,6 +123,18 @@ export const RepresentationNavigation = forwardRef<
               {...a11yProps(representation.id)}
               classes={{ root: classes.tabRoot }}
               value={representation.id}
+              onMouseDown={(event) => {
+                if (event.button === 1) {
+                  event.preventDefault();
+                }
+              }}
+              onAuxClick={(event) => {
+                if (event.button === 1) {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  onClose(representation);
+                }
+              }}
               label={
                 <Tooltip title={representation.label}>
                   <div className={classes.tabLabel}>
