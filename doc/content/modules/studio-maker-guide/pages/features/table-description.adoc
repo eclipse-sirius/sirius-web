@@ -88,10 +88,15 @@ When authoring the `semanticCandidatesExpression` remember that pagination and f
 
 === Row rendering
 
-* `self`: The object represented by the current row of the table.
-* `variableManager`: Access to variables from execution contexts above the current step.
+`self`::
+The object represented by the current row of the table.
+`variableManager`::
+Access to variables from execution contexts above the current step.
 
-`aql:variableManager.parentSelf().name + ' / ' + self.name`
+[source,aql]
+----
+aql:variableManager.parentSelf().name + ' / ' + self.name
+----
 
 The `parentSelf()` method is a Java service provided by the studio and is not a built-in AQL method.
 
