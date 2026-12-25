@@ -71,6 +71,8 @@ Papaya, for example, displays task priorities as flags with labels such as P2 an
 +
 image::explorer-item-decorators.png[Explorer decorators]
 
+- *Tables.* Row expressions can access the table's semantic target through `variableManager`.
+
 - *Tables.* Use *Fit row heights to content* in the table toolbar to resize the rows on the current page.
 Use *Fit column width to content* in a column's menu to resize that column to fit its contents.
 Each table saves its expanded rows and *Expand all* mode in your browser and restores them when you reopen the table or reload the page.
