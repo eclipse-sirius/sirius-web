@@ -15,7 +15,9 @@ import Box from '@mui/material/Box';
 import Divider from '@mui/material/Divider';
 import List from '@mui/material/List';
 import Slide from '@mui/material/Slide';
+import Typography from '@mui/material/Typography';
 import React, { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { makeStyles } from 'tss-react/mui';
 import { PaletteToolContributionProps } from '../extensions/PaletteToolContribution.types';
 import { paletteToolExtensionPoint } from '../extensions/PaletteToolExtensionPoints';
@@ -83,6 +85,7 @@ export const PaletteToolSection = ({
   const isFirstRender = useRef<boolean>(true);
   const { setLastToolInvokedId } = usePalette();
   const { getRenderedTool } = useTool();
+  const { t } = useTranslation('sirius-components-palette', { keyPrefix: 'palette' });
   const paletteToolData: DataExtension<PaletteToolContributionProps[]> = useData(paletteToolExtensionPoint);
 
   useEffect(() => {
@@ -127,7 +130,7 @@ export const PaletteToolSection = ({
         null,
         onToolClick
       );
-      return renderedTool ? renderedTool : <></>;
+      return renderedTool ?? [];
     } else if (isToolSection(paletteEntry) && paletteEntry.tools.length > 0) {
       return (
         <ToolSectionEntry id={paletteEntry.id} label={paletteEntry.label} onNavigate={navigateTo}></ToolSectionEntry>
@@ -223,7 +226,13 @@ export const PaletteToolSection = ({
               {!!currentSection ? (
                 <ToolSectionHeader title={currentSection.label} navigateBack={navigateBack}></ToolSectionHeader>
               ) : null}
-              {listItemsRendered}
+              {listItemsRendered.length === 0 && !lastToolRendered && palette.quickAccessTools.length === 0 ? (
+                <Typography component="li" variant="body2" color="text.secondary" sx={{ px: 2, py: 1 }}>
+                  {t('noToolsAvailable')}
+                </Typography>
+              ) : (
+                listItemsRendered
+              )}
             </List>
           </Box>
         </Slide>

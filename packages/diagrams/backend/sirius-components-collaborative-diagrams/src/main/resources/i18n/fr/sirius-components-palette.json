@@ -4,6 +4,7 @@
     "clear": "Effacer"
   },
   "palette": {
-    "close": "Fermer"
+    "close": "Fermer",
+    "noToolsAvailable": "Aucun outil disponible"
   }
 }
