@@ -106,6 +106,8 @@ See `PapayaTaskDecoratorServiceDelegate` for an example.
 
 === Improvements
 
+- https://github.com/eclipse-sirius/sirius-web/issues/7239[#7239] Document the Explorer Collapse all action
+
 - [diagram] Update creation-handle positions while resizing parent within node changes.
 - https://github.com/eclipse-sirius/sirius-web/issues/7139[7139] [diagram] Share edge endpoint clearance and prepare handle alignment for diagram geometry.
 Extract reusable bending-point and segment calculations.
