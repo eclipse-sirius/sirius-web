@@ -4,6 +4,7 @@
     "clear": "Clear"
   },
   "palette": {
-    "close": "Close"
+    "close": "Close",
+    "noToolsAvailable": "No tools available"
   }
 }
