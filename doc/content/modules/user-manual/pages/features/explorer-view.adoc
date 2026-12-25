@@ -72,6 +72,9 @@ This menu provides functionalities based on the selected item:
 ** xref:user-manual:hands-on/how-tos/representation-operations.adoc#rename-representation[Rename the representation].
 ** xref:user-manual:hands-on/how-tos/representation-operations.adoc#delete-representation[Delete the representation].
 
+To collapse a branch, open the context menu of a model or semantic element and choose _Collapse all_.
+This collapses the selected item and its expanded descendants while leaving other branches unchanged.
+
 == {explorer-filter-bar}
 
 The *{explorer-filter-bar}* in the {explorer-view} provides the capability to highlight and xref:user-manual:hands-on/how-tos/explorer-view.adoc#filter-explorer[filter tree items].
