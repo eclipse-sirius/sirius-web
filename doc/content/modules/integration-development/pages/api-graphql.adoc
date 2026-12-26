@@ -174,6 +174,95 @@ public class MutationCreateProjectDataFetcher implements IDataFetcherWithFieldCo
 Check the capability required by the mutation before invoking the application service and return an `ErrorPayload` when access is denied, as the production `MutationCreateProjectDataFetcher` does.
 
 
+=== Subscription data fetchers
+
+A subscription exposes a stream of payloads for a GraphQL field, such as a project or a representation.
+The built-in `projectEvent` subscription illustrates the pattern. It emits an event when a project is renamed.
+To contribute a subscription in your own module, extend `Subscription` in a schema fragment and give the field one argument named `input`.
+Use a payload union that includes `ErrorPayload` for expected failures.
+
+[source,graphqls]
+----
+extend type Subscription {
+  projectEvent(input: ProjectEventInput!): ProjectEventPayload!
+}
+
+input ProjectEventInput {
+  id: ID!
+  projectId: ID!
+}
+
+union ProjectEventPayload = ErrorPayload | ProjectRenamedEventPayload
+
+type ProjectRenamedEventPayload {
+  id: ID!
+  projectId: ID!
+  newName: String!
+}
+----
+
+Use an `IInput` record for the input and an `IPayload` record for each event payload.
+Register the data fetcher with `@SubscriptionDataFetcher` and return a `Publisher<IPayload>`.
+Deserialize the input with Jackson's `ObjectMapper` and delegate to an application service that selects the event stream for the requested resource.
+
+[source,java]
+----
+@SubscriptionDataFetcher(type = "Subscription", field = "projectEvent")
+public class SubscriptionProjectEventDataFetcher implements IDataFetcherWithFieldCoordinates<Publisher<IPayload>> {
+
+    private final ObjectMapper objectMapper;
+    private final IExceptionWrapper exceptionWrapper;
+    private final IProjectSubscriptions projectSubscriptions;
+
+    public SubscriptionProjectEventDataFetcher(ObjectMapper objectMapper, IExceptionWrapper exceptionWrapper, IProjectSubscriptions projectSubscriptions) {
+        this.objectMapper = Objects.requireNonNull(objectMapper);
+        this.exceptionWrapper = Objects.requireNonNull(exceptionWrapper);
+        this.projectSubscriptions = Objects.requireNonNull(projectSubscriptions);
+    }
+
+    @Override
+    public Publisher<IPayload> get(DataFetchingEnvironment environment) throws Exception {
+        Object argument = environment.getArgument("input");
+        var input = this.objectMapper.convertValue(argument, ProjectEventInput.class);
+
+        Supplier<Flux<IPayload>> supplier = () -> this.projectSubscriptions.findProjectSubscriptionById(input.projectId()).orElse(Flux.empty());
+        return this.exceptionWrapper.wrapFlux(supplier, input);
+    }
+}
+----
+
+Check that the caller can read the resource before opening its stream. For example, return `Flux.just(new ErrorPayload(input.id(), message))` for an expected access denial.
+`IExceptionWrapper` lets downstream applications wrap the publisher lookup with their own handling.
+The default implementation calls the supplier directly.
+An empty stream completes without sending a payload. The built-in example uses it when the project does not exist.
+If the events come from database writes, publish them after the transaction commits.
+The built-in project listener uses `@TransactionalEventListener` to publish rename events and close the stream when the project is deleted.
+
+Clients subscribe over WebSocket at `/subscriptions` using the `graphql-ws` subprotocol with `start` and `stop` messages, as used by the application's Apollo `WebSocketLink`.
+Select `__typename` and use inline fragments to read the event and error payloads.
+
+[source,graphql]
+----
+subscription WatchProject($input: ProjectEventInput!) {
+  projectEvent(input: $input) {
+    __typename
+    ... on ProjectRenamedEventPayload {
+      newName
+    }
+    ... on ErrorPayload {
+      messages {
+        body
+        level
+      }
+    }
+  }
+}
+----
+
+To try this example, pass an input with a fresh UUID for `id` and an existing project ID for `projectId`, then rename the project from another client.
+See xref:integration-development:hands-on/how-tos/test-sirius-web-apps.adoc#_test_custom_data_fetchers_inside_subscriptions[how to test subscriptions] for the difference between observing raw events and executing the GraphQL selection on each payload.
+
+
 == Tooling tips
 
 * Use GraphiQL to auto-complete schema fields when crafting queries.
