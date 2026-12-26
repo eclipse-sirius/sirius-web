@@ -4,6 +4,7 @@
 // Each navigation file must be declared in the component descriptor if you want it to be displayed in the component’s navigation menu.
 * xref:getting-started:prerequisites.adoc[]
 * xref:getting-started:anti-virus.adoc[]
+* xref:getting-started:configuration-properties.adoc[]
 * xref:getting-started:how-tos/install.adoc[]
 ** xref:getting-started:how-tos/install/local_test.adoc[Basic Local Test Setup]
 ** xref:getting-started:how-tos/install/multi_user_test.adoc[Multi-User Local Test Setup]
