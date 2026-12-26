@@ -59,6 +59,7 @@
 
 - [releng] Enforce a max number of 3 pull requests per contributor to avoid overwhelming the reviewers and maintain a manageable workflow.
 - [doc] Add documentation on impact analysis configuration on View DSL
+- [doc] Document the library-creation lifecycle for Studio publication.
 - [cleanup] [diagram] Centralize XYFlow change predicates.
 - https://github.com/eclipse-sirius/sirius-web/issues/7249[#7249] [doc] Improve documentation organization.
 * New `features-capabilities` module to group feature pages from `user-manual` and studio descriptions from `studio-maker-guide`.

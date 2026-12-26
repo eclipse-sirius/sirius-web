@@ -1,0 +1,80 @@
+= Library-creation lifecycle
+
+Studio publication persists a `SemanticData` aggregate before creating the `Library` aggregate that references it.
+This page traces publication from the GraphQL input to the domain events and the transactional listeners that handle them.
+For the lifecycle that imports published libraries as dependencies of a new project, see xref:backend/project-creation-lifecycle.adoc[].
+
+== Initial transaction
+
+`MutationPublishLibrariesDataFetcher` converts the input to the GraphQL `publishLibraries` mutation into a `PublishLibrariesInput` and calls `LibraryApplicationService.publishLibraries`.
+The input carries the correlation `id`, the source `editingContextId`, the `publicationKind`, and the `version` and `description` shared by all libraries published in that request.
+
+`LibraryApplicationService` opens a transaction and delegates to the first `ILibraryPublicationHandler` whose `canHandle` method accepts the input.
+`StudioLibraryPublicationHandler` handles `studio-all`. It loads the source EMF editing context and uses `StudioLibraryDependencyCollector` to build the dependency graph.
+
+`StudioLibrarySemanticDataCreationService` prepares named, read-only library resources for domains and representation descriptions and groups shared components into `shared_components`.
+It processes candidates in topological order so dependencies can reference semantic data created earlier in the transaction.
+For dependencies already provided by published libraries, it resolves their existing semantic-data references by `LibraryId`.
+For each new resource it can serialize, it calls `SemanticDataCreationService` with the document, its EPackage namespace URIs, and the deduplicated semantic-data references.
+
+`SemanticData` registers a `SemanticDataCreatedEvent` when built, and Spring Data publishes the event when the repository saves the aggregate.
+The immediate cause is `StudioLibrarySemanticDataCreationRequested`, an `ICause` that carries the library name and points back to the original `PublishLibrariesInput`.
+
+If no handler accepts the input or the source EMF editing context cannot be loaded, the mutation returns an `ErrorPayload`.
+The Studio handler builds its success message from the number of semantic-data aggregates created in the initial transaction. The post-commit listeners persist the library records and representation copies separately.
+A dependency cycle leaves the topological order empty, so the handler reports zero libraries and emits no creation events.
+
+== Lifecycle diagram
+
+Each event arrow leading to a listener represents an `AFTER_COMMIT` callback.
+The Studio library record and representation copies are created in independent `REQUIRES_NEW` transactions with no declared ordering between them.
+A failure in either transaction cannot roll back the committed semantic data.
+
+== Aggregate roots and emitted events
+
+[cols="1,2,3",options="header"]
+|===
+| Aggregate root | Domain event | Immediate cause
+
+| `SemanticData`
+| `SemanticDataCreatedEvent`
+| The Studio request `StudioLibrarySemanticDataCreationRequested`.
+
+| `Library`
+| `LibraryCreatedEvent`
+| The `SemanticDataCreatedEvent` for the semantic data referenced by the library.
+
+| `RepresentationMetadata`
+| `RepresentationMetadataCreatedEvent`
+| The Studio library's `SemanticDataCreatedEvent`, when a source representation is copied.
+
+| `RepresentationContent`
+| `RepresentationContentCreatedEvent`
+| The same Studio library's `SemanticDataCreatedEvent`, in the same transaction as the metadata copy.
+|===
+
+The `Library` builder derives its `LibraryId` from the namespace, name, and version, serialized in GraphQL as `namespace:name@version`.
+It registers `LibraryCreatedEvent` before `LibraryCreationService` saves the aggregate.
+Dependencies are stored on `SemanticData` at creation time. Studio publication emits neither `SemanticDataUpdatedEvent` nor `ProjectSemanticDataCreatedEvent`.
+The library and representation creation events have no production `@TransactionalEventListener` consumers in the repository.
+In tests, `DomainEventCollector` observes all four event types through its generic `IDomainEvent` listener.
+
+== Transactional listeners
+
+The listeners below all accept `SemanticDataCreatedEvent` and use Spring's default `AFTER_COMMIT` phase. Each runs in a `REQUIRES_NEW` transaction.
+
+* `StudioLibraryPublicationListener` requires `StudioLibrarySemanticDataCreationRequested` caused by `PublishLibrariesInput`.
+It resolves the source project from the editing context and uses its ID as the library namespace, the request's library name, and the input's version and description.
+It passes the new semantic-data reference to the `Library` builder. If the project cannot be resolved, it logs a warning and skips creating the library record.
+* `StudioLibraryRepresentationPublicationListener` uses the same cause guard.
+For each new library semantic-data aggregate, it parses the source editing-context UUID and copies every source representation metadata entry that has matching content, regardless of the target object's resource.
+It gives each copy a fresh representation UUID, preserves the target object ID, and replaces the source representation UUID in the serialized content.
+It logs and skips the branch if the UUID is invalid, or skips an individual representation if its content is missing.
+
+The project listeners `ProjectSemanticDataCreator`, `ProjectLibrariesImporter`, and `ForkedStudioSemanticDataCreationService` also receive `SemanticDataCreatedEvent`.
+Their cause guards require `ProjectCreatedEvent` and, where applicable, a specific project-creation input, so library publication exits those listeners without changes.
+
+== Extension points
+
+Downstream applications can contribute an `ILibraryPublicationHandler` for an additional GraphQL `publicationKind`.
+The built-in publication listeners match specific cause types. A custom handler that uses its own cause can handle the resulting `SemanticDataCreatedEvent` after commit to create its `Library` with a reference to the committed semantic data.

@@ -51,6 +51,7 @@
   * extension capabilities for the explorer
   * how to customize an object's label with `ILabelServiceDelegate`
   * the impact analysis configuration using the View DSL
+  * the xref:integration-development:backend/library-creation-lifecycle.adoc[library-creation lifecycle] for Studio publication
   * how to add a new type of semantic object with `IIdentityServiceDelegate` and `IObjectSearchServiceDelegate`
   * how to create new GraphQL query and mutation datafetchers
   * the `Collapse all` action in the explorer
