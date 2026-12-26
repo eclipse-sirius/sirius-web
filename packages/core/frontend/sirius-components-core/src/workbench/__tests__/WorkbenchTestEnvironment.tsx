@@ -86,20 +86,16 @@ const MainArea = ({}: MainAreaComponentProps) => {
 
 const ExplorerView = forwardRef<WorkbenchViewHandle, WorkbenchViewComponentProps>(
   ({ id }: WorkbenchViewComponentProps, ref: ForwardedRef<WorkbenchViewHandle>) => {
-    useImperativeHandle(
-      ref,
-      () => {
-        return {
-          id,
-          getWorkbenchViewConfiguration: () => {
-            return {
-              key: 'Value from the explorer',
-            };
-          },
-        };
-      },
-      []
-    );
+    useImperativeHandle(ref, () => {
+      return {
+        id,
+        getWorkbenchViewConfiguration: () => {
+          return {
+            key: 'Value from the explorer',
+          };
+        },
+      };
+    }, []);
 
     const { setSelection } = useSelection();
 
@@ -134,18 +130,14 @@ const DetailsView = forwardRef<WorkbenchViewHandle, WorkbenchViewComponentProps>
   ({ id }: WorkbenchViewComponentProps, ref: ForwardedRef<WorkbenchViewHandle>) => {
     const [state, setState] = useState<string>('');
 
-    useImperativeHandle(
-      ref,
-      () => {
-        return {
-          id,
-          getWorkbenchViewConfiguration: () => {
-            return {};
-          },
-        };
-      },
-      []
-    );
+    useImperativeHandle(ref, () => {
+      return {
+        id,
+        getWorkbenchViewConfiguration: () => {
+          return {};
+        },
+      };
+    }, []);
 
     const { getWorkbenchPanelHandles } = useWorkbench();
     const handleRefresh = () => {

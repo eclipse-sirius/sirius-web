@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2019, 2025 Obeo.
+ * Copyright (c) 2019, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -90,23 +90,19 @@ export const RepresentationNavigation = forwardRef<
       onClose(representation);
     };
 
-    useImperativeHandle(
-      refRepresentationNavigationHandle,
-      () => {
-        return {
-          getMainPanelConfiguration: () => {
-            return {
-              id: 'main',
-              representationEditors: representations.map((representation) => ({
-                representationId: representation.id,
-                isActive: representation.id === displayedRepresentation.id,
-              })),
-            };
-          },
-        };
-      },
-      [representations, displayedRepresentation]
-    );
+    useImperativeHandle(refRepresentationNavigationHandle, () => {
+      return {
+        getMainPanelConfiguration: () => {
+          return {
+            id: 'main',
+            representationEditors: representations.map((representation) => ({
+              representationId: representation.id,
+              isActive: representation.id === displayedRepresentation.id,
+            })),
+          };
+        },
+      };
+    }, [representations, displayedRepresentation]);
 
     return (
       <Tabs

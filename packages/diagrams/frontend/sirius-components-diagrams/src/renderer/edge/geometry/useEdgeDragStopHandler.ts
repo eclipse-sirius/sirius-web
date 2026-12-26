@@ -49,7 +49,7 @@ export const setConnectionHandlesHidden = (
       const originalHandle = originalNode.data.connectionHandles.find((candidate) => {
         return candidate.id === handle.id;
       });
-      const hidden = isHidden ? true : originalHandle?.isHidden ?? false;
+      const hidden = isHidden ? true : (originalHandle?.isHidden ?? false);
       if (handle.isHidden === hidden) {
         return handle;
       }

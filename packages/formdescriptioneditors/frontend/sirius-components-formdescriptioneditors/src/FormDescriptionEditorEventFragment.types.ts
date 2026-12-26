@@ -275,7 +275,8 @@ export interface GQLDeletePagePayload {
 }
 
 export interface GQLErrorPayload
-  extends GQLAddWidgetPayload,
+  extends
+    GQLAddWidgetPayload,
     GQLDeleteWidgetPayload,
     GQLMoveWidgetPayload,
     GQLAddToolbarActionPayload,
@@ -292,7 +293,8 @@ export interface GQLErrorPayload
 }
 
 export interface GQLSuccessPayload
-  extends GQLAddWidgetPayload,
+  extends
+    GQLAddWidgetPayload,
     GQLDeleteWidgetPayload,
     GQLMoveWidgetPayload,
     GQLAddToolbarActionPayload,

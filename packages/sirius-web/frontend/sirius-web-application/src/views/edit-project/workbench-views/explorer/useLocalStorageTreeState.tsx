@@ -154,8 +154,8 @@ export const useLocalStorageTreeState = (
 
   return {
     activeTreeDescriptionId: ready ? state.activeTreeDescriptionId : null,
-    expanded: ready ? state.expanded[state.activeTreeDescriptionId] ?? [] : [],
-    maxDepth: ready ? state.maxDepth[state.activeTreeDescriptionId] ?? 1 : 1,
+    expanded: ready ? (state.expanded[state.activeTreeDescriptionId] ?? []) : [],
+    maxDepth: ready ? (state.maxDepth[state.activeTreeDescriptionId] ?? 1) : 1,
     ready,
     setActiveDescriptionId,
     onExpandedElementChange,

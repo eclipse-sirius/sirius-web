@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2025 Obeo.
+ * Copyright (c) 2024, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -27,51 +27,45 @@ import {
 import { LoadingIndicator } from './LoadingIndicator';
 import { PropertySectionLabel } from './PropertySectionLabel';
 
-const useStyle = makeStyles<DateTimeStyleProps>()(
-  (theme, { backgroundColor, foregroundColor, italic, bold, gridLayout }) => {
-    const {
-      gridTemplateColumns,
-      gridTemplateRows,
-      labelGridColumn,
-      labelGridRow,
-      widgetGridColumn,
-      widgetGridRow,
-      gap,
-    } = {
+const useStyle = makeStyles<DateTimeStyleProps>()((
+  theme,
+  { backgroundColor, foregroundColor, italic, bold, gridLayout }
+) => {
+  const { gridTemplateColumns, gridTemplateRows, labelGridColumn, labelGridRow, widgetGridColumn, widgetGridRow, gap } =
+    {
       ...gridLayout,
     };
-    return {
-      inputStyle: {
-        backgroundColor: backgroundColor ? getCSSColor(backgroundColor, theme) : undefined,
-        color: foregroundColor ? getCSSColor(foregroundColor, theme) : undefined,
-        fontStyle: italic ? 'italic' : undefined,
-        fontWeight: bold ? 'bold' : undefined,
-      },
-      propertySectionLabel: {
-        marginTop: theme.spacing(0.5),
-        marginBottom: theme.spacing(0.5),
-        gridColumn: labelGridColumn,
-        gridRow: labelGridRow,
-        display: 'flex',
-        flexDirection: 'row',
-        gap: theme.spacing(2),
-        alignItems: 'center',
-      },
-      input: {},
-      propertySection: {
-        display: 'grid',
-        gridTemplateColumns,
-        gridTemplateRows,
-        alignItems: 'center',
-        gap: gap ?? '',
-      },
-      propertySectionWidget: {
-        gridColumn: widgetGridColumn,
-        gridRow: widgetGridRow,
-      },
-    };
-  }
-);
+  return {
+    inputStyle: {
+      backgroundColor: backgroundColor ? getCSSColor(backgroundColor, theme) : undefined,
+      color: foregroundColor ? getCSSColor(foregroundColor, theme) : undefined,
+      fontStyle: italic ? 'italic' : undefined,
+      fontWeight: bold ? 'bold' : undefined,
+    },
+    propertySectionLabel: {
+      marginTop: theme.spacing(0.5),
+      marginBottom: theme.spacing(0.5),
+      gridColumn: labelGridColumn,
+      gridRow: labelGridRow,
+      display: 'flex',
+      flexDirection: 'row',
+      gap: theme.spacing(2),
+      alignItems: 'center',
+    },
+    input: {},
+    propertySection: {
+      display: 'grid',
+      gridTemplateColumns,
+      gridTemplateRows,
+      alignItems: 'center',
+      gap: gap ?? '',
+    },
+    propertySectionWidget: {
+      gridColumn: widgetGridColumn,
+      gridRow: widgetGridRow,
+    },
+  };
+});
 
 export const editDateTimeMutation = gql`
   mutation editDateTime($input: EditDateTimeInput!) {

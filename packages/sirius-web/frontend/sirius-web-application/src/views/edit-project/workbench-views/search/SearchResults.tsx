@@ -78,10 +78,10 @@ const AgeIndicator = ({ timestamp }: { timestamp: number }) => {
     resultsAge < 60
       ? t('lessThanAMinute')
       : resultsAge < 3_600
-      ? t('minutes', { minutes: Math.floor(resultsAge / 60) })
-      : resultsAge < 86_400
-      ? t('hours', { hours: Math.floor(resultsAge / 3_600) })
-      : t('days', { days: Math.floor(resultsAge / 86_400) });
+        ? t('minutes', { minutes: Math.floor(resultsAge / 60) })
+        : resultsAge < 86_400
+          ? t('hours', { hours: Math.floor(resultsAge / 3_600) })
+          : t('days', { days: Math.floor(resultsAge / 86_400) });
   return (
     <Typography variant="caption" color="secondary">
       {t('performedAgo', { age: resultsAgeText })}

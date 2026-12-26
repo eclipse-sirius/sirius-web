@@ -23,8 +23,7 @@
     },
     "build-dev": {
       "dependsOn": ["format-lint", "^build-dev"],
-      "cache": false,
-      "outputLogs": "hash-only"
+      "cache": false
     },
     "start": {
       "dependsOn": ["format-lint", "^build-dev"],

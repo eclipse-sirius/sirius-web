@@ -59,7 +59,8 @@ export interface GQLReferenceWidgetCreateButton {
 }
 
 export interface GQLErrorPayload
-  extends GQLClearReferencePayload,
+  extends
+    GQLClearReferencePayload,
     GQLRemoveReferenceValuePayload,
     GQLSetReferenceValuePayload,
     GQLAddReferenceValuesPayload,
@@ -68,7 +69,8 @@ export interface GQLErrorPayload
 }
 
 export interface GQLSuccessPayload
-  extends GQLClearReferencePayload,
+  extends
+    GQLClearReferencePayload,
     GQLRemoveReferenceValuePayload,
     GQLSetReferenceValuePayload,
     GQLAddReferenceValuesPayload,

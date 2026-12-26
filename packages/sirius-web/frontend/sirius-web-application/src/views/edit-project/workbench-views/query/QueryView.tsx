@@ -171,15 +171,11 @@ const ExpressionArea = forwardRef<ExpressionAreaHandle, ExpressionAreaProps>(
   ) => {
     const { expression, onExpressionChange } = useExpression(editingContextId, initialQueryText);
 
-    useImperativeHandle(
-      ref,
-      () => {
-        return {
-          getExpression: () => expression,
-        };
-      },
-      [expression]
-    );
+    useImperativeHandle(ref, () => {
+      return {
+        getExpression: () => expression,
+      };
+    }, [expression]);
 
     const expressionAreaToolbarStyle: SxProps<Theme> = {
       display: 'flex',

@@ -39,7 +39,7 @@ const getChildNodeHeightMinFootPrint = (node: Node<NodeData>): number => {
   if (node.type === 'iconLabelNode') {
     return node.data.minComputedHeight ?? 0;
   }
-  return node.data.resizedByUser ? node.height ?? 0 : getDefaultOrMinHeight(node.data.minComputedHeight ?? 0, node);
+  return node.data.resizedByUser ? (node.height ?? 0) : getDefaultOrMinHeight(node.data.minComputedHeight ?? 0, node);
 };
 
 export class ListNodeLayoutHandler implements INodeLayoutHandler<ListNodeData> {

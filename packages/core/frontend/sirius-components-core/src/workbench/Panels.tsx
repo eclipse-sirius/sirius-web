@@ -56,22 +56,18 @@ export const Panels = forwardRef<WorkbenchPanelsHandle | null, PanelsProps>(
     const leftSidePanelRef = useRef<WorkbenchPanelsHandle | null>(null);
     const rightSidePanelRef = useRef<WorkbenchPanelsHandle | null>(null);
 
-    useImperativeHandle(
-      refPanelsHandle,
-      () => {
-        return {
-          getWorkbenchPanelConfigurations: () => [
-            ...(leftSidePanelRef.current?.getWorkbenchPanelConfigurations() ?? []),
-            ...(rightSidePanelRef.current?.getWorkbenchPanelConfigurations() ?? []),
-          ],
-          getWorkbenchPanelHandles: () => [
-            ...(leftSidePanelRef.current?.getWorkbenchPanelHandles() ?? []),
-            ...(rightSidePanelRef.current?.getWorkbenchPanelHandles() ?? []),
-          ],
-        };
-      },
-      []
-    );
+    useImperativeHandle(refPanelsHandle, () => {
+      return {
+        getWorkbenchPanelConfigurations: () => [
+          ...(leftSidePanelRef.current?.getWorkbenchPanelConfigurations() ?? []),
+          ...(rightSidePanelRef.current?.getWorkbenchPanelConfigurations() ?? []),
+        ],
+        getWorkbenchPanelHandles: () => [
+          ...(leftSidePanelRef.current?.getWorkbenchPanelHandles() ?? []),
+          ...(rightSidePanelRef.current?.getWorkbenchPanelHandles() ?? []),
+        ],
+      };
+    }, []);
 
     return (
       <div style={{ display: 'flex' }}>

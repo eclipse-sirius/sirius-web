@@ -55,8 +55,7 @@ export interface GQLMessage {
 }
 
 export type GQLInvokeSingleClickOnTwoDiagramElementsToolPayload =
-  | GQLErrorPayload
-  | GQLInvokeSingleClickOnTwoDiagramElementsToolSuccessPayload;
+  GQLErrorPayload | GQLInvokeSingleClickOnTwoDiagramElementsToolSuccessPayload;
 
 export interface GQLInvokeSingleClickOnTwoDiagramElementsToolSuccessPayload {
   id: string;

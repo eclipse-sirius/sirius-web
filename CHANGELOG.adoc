@@ -40,6 +40,8 @@
 - [releng] Switch to https://github.com/i18next/i18next-http-backend/releases/tag/v4.1.3[`i18next-http-backend` 4.1.3]
 - [releng] Switch to https://github.com/vercel/turborepo/releases/tag/v2.11.14[Turbo 2.11.14]
 - [releng] Switch to https://github.com/react-grid-layout/react-grid-layout/releases/tag/2.4.0[`react-grid-layout` 2.4.0]
+- [releng] Switch to https://github.com/prettier/prettier/releases/tag/3.10.3[Prettier 3.10.3]
+- [releng] Switch to https://github.com/bvaughn/react-window/releases/tag/2.5.6[`react-window` 2.5.6]
 
 
 === Bug fixes
@@ -57,6 +59,7 @@
 
 - [releng] Enforce a max number of 3 pull requests per contributor to avoid overwhelming the reviewers and maintain a manageable workflow.
 - [doc] Add documentation on impact analysis configuration on View DSL
+- [doc] Document the library-creation lifecycle for Studio publication.
 - [cleanup] [diagram] Centralize XYFlow change predicates.
 - https://github.com/eclipse-sirius/sirius-web/issues/7249[#7249] [doc] Improve documentation organization.
 * New `features-capabilities` module to group feature pages from `user-manual` and studio descriptions from `studio-maker-guide`.
