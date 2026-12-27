@@ -29,7 +29,6 @@ import org.eclipse.sirius.web.AbstractIntegrationTests;
 import org.eclipse.sirius.web.application.views.explorer.ExplorerEventInput;
 import org.eclipse.sirius.web.application.views.explorer.services.ExplorerDescriptionProvider;
 import org.eclipse.sirius.web.data.PapayaIdentifiers;
-import org.eclipse.sirius.web.data.StudioIdentifiers;
 import org.eclipse.sirius.web.tests.data.GivenSiriusWebServer;
 import org.eclipse.sirius.web.tests.services.api.IGivenInitialServerState;
 import org.eclipse.sirius.web.tests.services.explorer.ExplorerEventSubscriptionRunner;
@@ -39,7 +38,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.context.annotation.Import;
 import org.springframework.transaction.annotation.Transactional;
 
 import net.minidev.json.JSONArray;
@@ -52,8 +50,7 @@ import reactor.test.StepVerifier;
  * @author pcdavid
  */
 @Transactional
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = { "sirius.web.test.enabled=studio" })
-@Import(ExplorerTreeItemDecoratorControllerTestsConfiguration.class)
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 public class ExplorerTreeItemDecoratorControllerTests extends AbstractIntegrationTests {
 
     @Autowired
@@ -72,29 +69,14 @@ public class ExplorerTreeItemDecoratorControllerTests extends AbstractIntegratio
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given two decorator delegates, when the domain document is expanded, then its domain object has decorators in contribution order")
-    public void givenTwoDecoratorDelegatesWhenDomainDocumentIsExpandedThenItsDomainObjectHasDecoratorsInContributionOrder() {
-        StepVerifier.create(this.subscribe(StudioIdentifiers.SAMPLE_STUDIO_EDITING_CONTEXT_ID, List.of()))
+    @DisplayName("Given a Papaya planning document, when it is collapsed, then it has no decorators or visible children")
+    public void givenPapayaPlanningDocumentWhenItIsCollapsedThenItHasNoDecoratorsOrVisibleChildren() {
+        StepVerifier.create(this.subscribe(List.of()))
                 .consumeNextWith(payload -> {
-                    var document = this.findDomainDocument(payload);
+                    var document = this.findPlanningDocument(payload);
                     assertThat(document.read("$.hasChildren", Boolean.class)).isTrue();
                     assertThat(document.read("$.children", List.class)).isEmpty();
-                })
-                .thenCancel()
-                .verify(Duration.ofSeconds(10));
-
-        StepVerifier.create(this.subscribe(StudioIdentifiers.SAMPLE_STUDIO_EDITING_CONTEXT_ID, List.of(StudioIdentifiers.DOMAIN_DOCUMENT.toString())))
-                .consumeNextWith(payload -> {
-                    var document = this.findDomainDocument(payload);
                     assertThat(document.read("$.decorators", List.class)).isEmpty();
-
-                    List<Map<String, Object>> decorators = document.read("$.children[?(@.id == '%s')].decorators[*]".formatted(StudioIdentifiers.DOMAIN_OBJECT));
-                    assertThat(decorators)
-                            .extracting(decorator -> ((JSONArray) decorator.get("iconURL")).get(0), decorator -> decorator.get("label"))
-                            .containsExactly(
-                                    tuple(URLConstants.IMAGE_BASE_PATH + "/decorators/status.svg", "Reviewed"),
-                                    tuple(URLConstants.IMAGE_BASE_PATH + "/decorators/synchronization.svg", null),
-                                    tuple(URLConstants.IMAGE_BASE_PATH + "/decorators/team.svg", "Shared"));
                 })
                 .thenCancel()
                 .verify(Duration.ofSeconds(10));
@@ -107,33 +89,33 @@ public class ExplorerTreeItemDecoratorControllerTests extends AbstractIntegratio
         var expandedIds = List.of(PapayaIdentifiers.SIRIUS_WEB_PLANNING_DOCUMENT.toString(), PapayaIdentifiers.SIRIUS_WEB_PLANNING_PROJECT_OBJECT.toString());
         var completedIcon = URLConstants.IMAGE_BASE_PATH + "/icons/papaya/task-completed.svg";
         var priorityIcon = URLConstants.IMAGE_BASE_PATH + "/icons/papaya/task-priority.svg";
-        StepVerifier.create(this.subscribe(PapayaIdentifiers.PAPAYA_EDITING_CONTEXT_ID.toString(), expandedIds))
+        StepVerifier.create(this.subscribe(expandedIds))
                 .consumeNextWith(payload -> {
-                    var tree = JsonPath.parse((String) payload);
-                    assertThat(this.getTaskDecorators(tree, PapayaIdentifiers.FIRST_TASK_OBJECT))
-                            .containsExactly(tuple(completedIcon, null), tuple(priorityIcon, "P1"));
-                    assertThat(this.getTaskDecorators(tree, PapayaIdentifiers.ADD_ADDITIONAL_TESTS_TASK_OBJECT))
+                    var document = this.findPlanningDocument(payload);
+                    assertThat(this.getTaskDecorators(document, PapayaIdentifiers.FIRST_TASK_OBJECT))
+                            .containsExactly(tuple(completedIcon, ""), tuple(priorityIcon, "P1"));
+                    assertThat(this.getTaskDecorators(document, PapayaIdentifiers.ADD_ADDITIONAL_TESTS_TASK_OBJECT))
                             .containsExactly(tuple(priorityIcon, "P2"));
                 })
                 .thenCancel()
                 .verify(Duration.ofSeconds(10));
     }
 
-    private List<Tuple> getTaskDecorators(DocumentContext tree, UUID taskId) {
-        String path = "$.data.explorerEvent.tree.children[?(@.id == '%s')].children[?(@.id == '%s')].children[?(@.id == '%s')].decorators[*]"
-                .formatted(PapayaIdentifiers.SIRIUS_WEB_PLANNING_DOCUMENT, PapayaIdentifiers.SIRIUS_WEB_PLANNING_PROJECT_OBJECT, taskId);
-        List<Map<String, Object>> decorators = tree.read(path);
-        return decorators.stream().map(decorator -> tuple(((JSONArray) decorator.get("iconURL")).get(0), decorator.get("label"))).toList();
+    private List<Tuple> getTaskDecorators(DocumentContext document, UUID taskId) {
+        String path = "$.children[?(@.id == '%s')].children[?(@.id == '%s')].decorators[*]"
+                .formatted(PapayaIdentifiers.SIRIUS_WEB_PLANNING_PROJECT_OBJECT, taskId);
+        List<Map<String, Object>> decorators = document.read(path);
+        return decorators.stream().map(decorator -> tuple(((JSONArray) decorator.get("iconURLs")).get(0), decorator.get("label"))).toList();
     }
 
-    private Flux<Object> subscribe(String editingContextId, List<String> expandedIds) {
+    private Flux<Object> subscribe(List<String> expandedIds) {
         String representationId = this.representationIdBuilder.buildExplorerRepresentationId(ExplorerDescriptionProvider.DESCRIPTION_ID, expandedIds, List.of());
-        var input = new ExplorerEventInput(UUID.randomUUID(), editingContextId, representationId);
+        var input = new ExplorerEventInput(UUID.randomUUID(), PapayaIdentifiers.PAPAYA_EDITING_CONTEXT_ID.toString(), representationId);
         return this.explorerEventSubscriptionRunner.runToSpecification(input).flux();
     }
 
-    private DocumentContext findDomainDocument(Object payload) {
-        String documentPath = "$.data.explorerEvent.tree.children[?(@.id == '%s')]".formatted(StudioIdentifiers.DOMAIN_DOCUMENT);
+    private DocumentContext findPlanningDocument(Object payload) {
+        String documentPath = "$.data.explorerEvent.tree.children[?(@.id == '%s')]".formatted(PapayaIdentifiers.SIRIUS_WEB_PLANNING_DOCUMENT);
         List<Map<String, Object>> documents = JsonPath.read((String) payload, documentPath);
         assertThat(documents).hasSize(1);
         return JsonPath.parse(documents.getFirst());

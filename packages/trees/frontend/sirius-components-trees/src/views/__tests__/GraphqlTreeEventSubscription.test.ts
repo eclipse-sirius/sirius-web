@@ -67,7 +67,7 @@ const getDocumentSubscription = gql`
     kind
     iconURL
     decorators {
-      iconURL
+      iconURLs
       label
     }
   }

@@ -28,18 +28,18 @@ import graphql.schema.DataFetchingEnvironment;
  *
  * @author pcdavid
  */
-@QueryDataFetcher(type = "TreeItemDecorator", field = "iconURL")
-public class TreeItemDecoratorIconURLDataFetcher implements IDataFetcherWithFieldCoordinates<List<String>> {
+@QueryDataFetcher(type = "TreeItemDecorator", field = "iconURLs")
+public class TreeItemDecoratorIconURLsDataFetcher implements IDataFetcherWithFieldCoordinates<List<String>> {
 
     private final IImageURLSanitizer imageURLSanitizer;
 
-    public TreeItemDecoratorIconURLDataFetcher(IImageURLSanitizer imageURLSanitizer) {
+    public TreeItemDecoratorIconURLsDataFetcher(IImageURLSanitizer imageURLSanitizer) {
         this.imageURLSanitizer = Objects.requireNonNull(imageURLSanitizer);
     }
 
     @Override
     public List<String> get(DataFetchingEnvironment environment) {
         TreeItemDecorator decorator = environment.getSource();
-        return decorator.iconURL().stream().map(url -> this.imageURLSanitizer.sanitize(URLConstants.IMAGE_BASE_PATH, url)).toList();
+        return decorator.iconURLs().stream().map(url -> this.imageURLSanitizer.sanitize(URLConstants.IMAGE_BASE_PATH, url)).toList();
     }
 }

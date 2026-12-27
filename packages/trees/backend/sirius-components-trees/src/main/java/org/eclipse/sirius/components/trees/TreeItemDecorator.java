@@ -18,16 +18,16 @@ import java.util.Objects;
 /**
  * A passive visual cue displayed alongside a tree item's label.
  *
- * @param iconURL
- *            the required icon URLs
+ * @param iconURLs
+ *         the required icon URLs
  * @param label
- *            the optional text, or {@code null} for an icon-only decorator
- *
+ *         the text, or empty for an icon-only decorator
  * @author pcdavid
  */
-public record TreeItemDecorator(List<String> iconURL, String label) {
+public record TreeItemDecorator(List<String> iconURLs, String label) {
 
     public TreeItemDecorator {
-        Objects.requireNonNull(iconURL);
+        Objects.requireNonNull(iconURLs);
+        Objects.requireNonNull(label);
     }
 }

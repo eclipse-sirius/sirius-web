@@ -63,7 +63,7 @@ fragment treeItemFields on TreeItem {
   kind
   iconURL
   decorators {
-    iconURL
+    iconURLs
     label
   }
 }

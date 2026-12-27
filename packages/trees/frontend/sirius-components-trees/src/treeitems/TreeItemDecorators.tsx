@@ -32,10 +32,10 @@ export const TreeItemDecorators = ({ decorators }: TreeItemDecoratorsProps): Rea
 
   return (
     <>
-      {decorators.map(({ iconURL, label }, index): React.JSX.Element => {
+      {decorators.map(({ iconURLs, label }, index): React.JSX.Element => {
         return (
           <span key={index} className={classes.decorator}>
-            <IconOverlay iconURLs={iconURL} alt="" />
+            <IconOverlay iconURLs={iconURLs} alt="" />
             {label}
           </span>
         );
