@@ -78,6 +78,10 @@ Rows also stay expanded when you switch between table pages.
 
 == Improvements
 
+- *JSON model detection.* **Before:** JSON detection reads the entire first line.
+**After:** JSON detection checks only the first byte.
+**Benefit:** Avoids unnecessary reading of long JSON lines.
+
 - *Diagrams.* Large diagrams defined with the View DSL refresh faster.
 Applications can now provide layout configurations from the backend for the *Arrange All* menu and automatic layout.
 Sirius Components provides Flow Layout, Compact Layout and Orthogonal Layout by default.
