@@ -17,15 +17,16 @@ import { ForwardedRef, useImperativeHandle } from 'react';
 export const useViewsExplorerViewHandle = (
   id: string,
   treeId: string | null,
+  defaultExpandedDepth: number,
   applySelection: (selection: Selection) => void,
   ref: ForwardedRef<WorkbenchViewHandle>
 ) => {
   const viewsExplorerViewHandleProvider = (): WorkbenchViewHandle => {
     return {
       id,
-      getWorkbenchViewConfiguration: () => ({}),
+      getWorkbenchViewConfiguration: () => ({ defaultExpandedDepth }),
       applySelection,
     };
   };
-  useImperativeHandle(ref, viewsExplorerViewHandleProvider, [id, treeId]);
+  useImperativeHandle(ref, viewsExplorerViewHandleProvider, [id, treeId, defaultExpandedDepth]);
 };

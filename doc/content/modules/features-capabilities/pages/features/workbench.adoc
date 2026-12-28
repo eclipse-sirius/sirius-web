@@ -64,6 +64,8 @@ The left panel provides *information related to the project* and offers quick ac
 It currently contains the following views:
 
 * xref:features/explorer-view.adoc[Explorer]: browse and navigate through the elements of your project.
+* _Views_: browse the representations of your project, grouped by kind and by type.
+Depending on the application, the first levels of this tree can already be expanded when you open a project.
 * xref:features/validation-view.adoc[Validation]: review validation results, warnings, or errors detected in the project.
 
 [NOTE]
