@@ -14,7 +14,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { PlaywrightExplorer } from '../../helpers/PlaywrightExplorer';
 import { PlaywrightProject } from '../../helpers/PlaywrightProject';
 
-const openWithExpandedDepth = async (page: Page, projectId: string, defaultExpandedDepth: number) => {
+const openWithExpandedDepth = async (page: Page, projectId: string, defaultExpandedDepth: unknown) => {
   const workbenchConfiguration = {
     workbenchPanels: [{ id: 'left', views: [{ id: 'views-explorer', isActive: true, defaultExpandedDepth }] }],
   };
@@ -73,6 +73,42 @@ test.describe('views explorer', () => {
     await kind.dblclick();
     await expect(kind).toHaveAttribute('data-expanded', 'true');
     await expect(type).toHaveAttribute('data-expanded', 'false');
+  });
+
+  test('when the depth is greater than the depth of the tree, then the representations are visible', async ({
+    page,
+  }) => {
+    await openWithExpandedDepth(page, projectId, 2147483647);
+
+    const tree = page.getByTestId('viewsexplorer://');
+    await expect(tree.locator('[data-treeitemkind^="siriusComponents://representation"]').first()).toBeVisible();
+  });
+
+  test('when the depth is invalid, then the tree is collapsed and can be expanded manually', async ({ page }) => {
+    await openWithExpandedDepth(page, projectId, 'invalid');
+
+    const tree = page.getByTestId('viewsexplorer://');
+    const kind = tree.locator('[data-treeitemkind="siriusWeb://representationKind"]').first();
+    const type = tree.locator('[data-treeitemkind="siriusWeb://representationDescriptionType"]').first();
+    await expect(kind).toHaveAttribute('data-expanded', 'false');
+
+    await kind.dblclick();
+    await type.dblclick();
+    await expect(tree.locator('[data-treeitemkind^="siriusComponents://representation"]').first()).toBeVisible();
+  });
+
+  test('when the workbench is shared while the view is hidden, then the depth is preserved', async ({ page }) => {
+    await openWithExpandedDepth(page, projectId, 1);
+    await expect(page.getByTestId('viewsexplorer://')).toBeVisible();
+    await page.getByTestId('viewselector-Views').click();
+    await expect(page.getByTestId('viewsexplorer://')).toHaveCount(0);
+
+    await page.getByTestId('more').click();
+    await page.getByTestId('share-project').click();
+    const sharedUrl = new URL(await page.getByTestId('share-path').innerText());
+    const workbenchConfiguration = JSON.parse(sharedUrl.searchParams.get('workbenchConfiguration') ?? '{}');
+    const views = workbenchConfiguration.workbenchPanels.flatMap((panel) => panel.views);
+    expect(views).toContainEqual({ id: 'views-explorer', isActive: false, defaultExpandedDepth: 1 });
   });
 });
 

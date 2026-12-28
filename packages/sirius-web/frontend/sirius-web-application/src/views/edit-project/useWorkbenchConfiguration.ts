@@ -35,13 +35,9 @@ const getWorkbenchConfigurationQuery = gql`
             id
             isOpen
             views {
-              ... on DefaultViewConfiguration {
-                id
-                isActive
-              }
+              id
+              isActive
               ... on ViewsExplorerViewConfiguration {
-                id
-                isActive
                 defaultExpandedDepth
               }
             }

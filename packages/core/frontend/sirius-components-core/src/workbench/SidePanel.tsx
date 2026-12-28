@@ -21,6 +21,7 @@ import { Sidebar } from './Sidebar';
 import { SidePanelProps, SidePanelState } from './SidePanel.types';
 import {
   WorkbenchPanelsHandle,
+  WorkbenchSidePanelConfiguration,
   WorkbenchViewConfiguration,
   WorkbenchViewContribution,
   WorkbenchViewHandle,
@@ -42,6 +43,21 @@ const usePanelStyles = makeStyles()((theme) => ({
     borderBottomWidth: '1px',
   },
 }));
+
+/**
+ * Views which are not displayed do not have any handle, their specific properties are thus retrieved from their initial
+ * configuration, which will also be used to display them.
+ */
+const getInitialViewConfigurationData = (
+  panelConfiguration: WorkbenchSidePanelConfiguration | null,
+  viewId: string
+): Record<string, unknown> => {
+  const initialConfiguration: WorkbenchViewConfiguration | null =
+    panelConfiguration?.views.find((configuration) => configuration && configuration.id === viewId) ?? null;
+  return Object.fromEntries(
+    Object.entries(initialConfiguration ?? {}).filter(([key]) => !['__typename', 'id', 'isActive'].includes(key))
+  );
+};
 
 export const SidePanel = forwardRef<WorkbenchPanelsHandle | null, SidePanelProps>(
   (
@@ -82,7 +98,8 @@ export const SidePanel = forwardRef<WorkbenchPanelsHandle | null, SidePanelProps
           getWorkbenchPanelConfigurations: () => {
             const viewConfigurations: WorkbenchViewConfiguration[] = contributions.map((contribution) => {
               const data: Record<string, unknown> =
-                workbenchViewRef.current.get(contribution.id)?.getWorkbenchViewConfiguration() ?? {};
+                workbenchViewRef.current.get(contribution.id)?.getWorkbenchViewConfiguration() ??
+                getInitialViewConfigurationData(panelConfiguration, contribution.id);
               return {
                 id: contribution.id,
                 isActive: panelState.selectedContributionIds.includes(contribution.id),
@@ -104,7 +121,7 @@ export const SidePanel = forwardRef<WorkbenchPanelsHandle | null, SidePanelProps
           },
         };
       },
-      [contributions, selectedContributions, panelState]
+      [contributions, selectedContributions, panelState, panelConfiguration]
     );
 
     const handleContributionClicked = (id: string) => {
