@@ -32,5 +32,15 @@
     "willDelete": "This action will delete the selected element(s).",
     "willNotBeAbleToRevert": "You won't be able to revert this.",
     "buttonLabel": "Delete"
+  },
+  "representationNavigationTab": {
+    "close": "Close",
+    "closeOthers": "Close Others",
+    "closeTabsBefore": "Close Tabs Before",
+    "closeTabsAfter": "Close Tabs After",
+    "closeAll": "Close All"
+  },
+  "workbench": {
+    "mainArea": "Main area"
   }
 }
