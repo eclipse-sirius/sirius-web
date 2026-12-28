@@ -11,6 +11,8 @@
  *     Obeo - initial API and implementation
  *******************************************************************************/
 import {
+  FilterBarContext,
+  FilterBarContextValue,
   GQLGetExpandAllTreePathVariables,
   GQLTreeItem,
   TreeItemContextMenuComponentProps,
@@ -20,7 +22,7 @@ import UnfoldLess from '@mui/icons-material/UnfoldLess';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import MenuItem from '@mui/material/MenuItem';
-import { Fragment, forwardRef, useEffect } from 'react';
+import { Fragment, forwardRef, useContext, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 export const CollapseAllTreeItemContextMenuContribution = forwardRef(
@@ -29,16 +31,21 @@ export const CollapseAllTreeItemContextMenuContribution = forwardRef(
     ref: React.ForwardedRef<HTMLLIElement>
   ) => {
     const { getExpandAllTreePath, data: expandAllTreePathData } = useExpandAllTreePath();
+    const { filterBarTreeFiltering, filterBarText } = useContext<FilterBarContextValue>(FilterBarContext);
     const { t } = useTranslation('sirius-web-application', { keyPrefix: 'collapseAllTreeItemContextMenuContribution' });
     useEffect(() => {
       if (expandAllTreePathData && expandAllTreePathData.viewer?.editingContext?.expandAllTreePath) {
         const { treeItemIdsToExpand: treeItemIdsToCollapse } =
           expandAllTreePathData.viewer.editingContext.expandAllTreePath;
 
-        const toCollapse = new Set(treeItemIdsToCollapse);
-        const newExpanded = expanded.filter((id) => !toCollapse.has(id));
-
-        onExpandedElementChange(newExpanded, 0);
+        const idsToCollapse = new Set(treeItemIdsToCollapse);
+        if (filterBarTreeFiltering && filterBarText) {
+          const newCollapsed = [...new Set([...expanded, ...idsToCollapse])];
+          onExpandedElementChange(newCollapsed, 0);
+        } else {
+          const newExpanded = expanded.filter((id) => !idsToCollapse.has(id));
+          onExpandedElementChange(newExpanded, 0);
+        }
         onClose();
       }
     }, [expandAllTreePathData]);
