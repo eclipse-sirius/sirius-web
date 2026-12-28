@@ -1,0 +1,33 @@
+= Configure the default state of the workbench
+
+An application can choose which views are active when a project is opened.
+Register a Spring bean implementing `IWorkbenchConfigurationProviderDelegate`: `canHandle` selects the editing contexts to configure, and `getWorkbenchConfiguration` returns their configuration.
+{product} uses its default configuration when no delegate can handle the editing context.
+
+Declare each view with a `DefaultViewConfiguration`, made of the identifier of the view and whether it is active.
+
+== Expand the Views view by default
+
+The tree of the _Views_ view is collapsed by default.
+Use a `ViewsExplorerViewConfiguration` instead of a `DefaultViewConfiguration` to expand its first levels:
+
+[source,java]
+----
+new WorkbenchSidePanelConfiguration("left", true, List.of(
+        new DefaultViewConfiguration("explorer", true),
+        new ViewsExplorerViewConfiguration("views-explorer", true, 2),
+        new DefaultViewConfiguration("validation", false),
+        new DefaultViewConfiguration("search", false)
+))
+----
+
+The last parameter is the number of levels to expand:
+
+* `0`: everything is collapsed.
+* `1`: the kinds of representations are expanded, for example _Diagram_.
+* `2`: the types of representations are also expanded, which makes the representations visible.
+
+Groups which appear later, for example when the first diagram of a project is created, are expanded too.
+A group collapsed by the end user stays collapsed until the page is reloaded.
+
+See `PapayaWorkbenchConfigurationProvider` for a complete example.

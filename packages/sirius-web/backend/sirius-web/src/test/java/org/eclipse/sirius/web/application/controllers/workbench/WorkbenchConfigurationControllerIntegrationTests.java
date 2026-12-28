@@ -97,6 +97,9 @@ public class WorkbenchConfigurationControllerIntegrationTests extends AbstractIn
         List<String> rightPanelViewsIDs = JsonPath.read(result.data(), "$.data.viewer.editingContext.workbenchConfiguration.workbenchPanels[?(@['id']=='right')].views[*].id");
         assertThat(rightPanelViews.size()).isPositive();
         assertThat(rightPanelViewsIDs).containsExactlyInAnyOrder("details", "query", "related-views", "related-elements", "papaya-view");
+
+        List<Integer> viewsExplorerDefaultExpandedDepth = JsonPath.read(result.data(), "$.data.viewer.editingContext.workbenchConfiguration.workbenchPanels[?(@['id']=='left')].views[?(@['id']=='views-explorer')].defaultExpandedDepth");
+        assertThat(viewsExplorerDefaultExpandedDepth).containsExactly(2);
     }
 
 }

@@ -29,6 +29,7 @@
 ** xref:integration-development:hands-on/how-tos/allow-large-uploads.adoc[]
 ** xref:integration-development:hands-on/how-tos/custom-diagram-node.adoc[]
 ** xref:integration-development:hands-on/how-tos/extend-frontend.adoc[]
+** xref:integration-development:hands-on/how-tos/configure-workbench.adoc[]
 ** xref:integration-development:hands-on/how-tos/test-sirius-web-apps.adoc[]
 ** xref:integration-development:hands-on/how-tos/debug-elasticsearch.adoc[]
 ** xref:integration-development:hands-on/how-tos/debug-performance.adoc[]

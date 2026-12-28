@@ -84,6 +84,7 @@ A new `configuration-properties` page has been added in the `getting-module`.
 - [sirius-web] Cleanup unused `spring.jpa.*` configuration properties and remove them from the documentation.
 - https://github.com/eclipse-sirius/sirius-web/issues/6887[#6887] Fix the stale deprecation Javadocs of `VariableManager.SELF` and `IEditingContext.EDITING_CONTEXT`.
 - [doc] Document how to contribute a GraphQL subscription.
+- https://github.com/eclipse-sirius/sirius-web/issues/7283[#7283] [sirius-web] Allow applications to specify the default expanded depth of the _Views_ view with `ViewsExplorerViewConfiguration`.
 
 
 
