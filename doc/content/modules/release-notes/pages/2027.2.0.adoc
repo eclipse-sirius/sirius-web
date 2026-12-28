@@ -26,7 +26,7 @@
 
 == Breaking changes
 
-
+- Custom tree event processor factories must supply a search value when building `TreeCreationParameters`. Use an empty string for trees without text filtering.
 
 
 == Bug fixes
@@ -38,7 +38,7 @@
 
 == New features
 
-
+- The Explorer text filter now searches inside the whole tree when the filter button inside the filter is activated.
 
 
 == Improvements
