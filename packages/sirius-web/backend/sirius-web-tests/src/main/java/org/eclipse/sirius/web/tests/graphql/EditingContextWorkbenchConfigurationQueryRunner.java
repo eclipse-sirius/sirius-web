@@ -44,13 +44,9 @@ public class EditingContextWorkbenchConfigurationQueryRunner implements IQueryRu
                       id
                       isOpen
                       views {
-                        ... on DefaultViewConfiguration {
-                          id
-                          isActive
-                        }
+                        id
+                        isActive
                         ... on ViewsExplorerViewConfiguration {
-                          id
-                          isActive
                           defaultExpandedDepth
                         }
                       }
