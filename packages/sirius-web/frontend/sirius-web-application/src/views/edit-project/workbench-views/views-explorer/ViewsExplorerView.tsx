@@ -38,6 +38,7 @@ import React, { ForwardedRef, forwardRef, ReactElement, useCallback, useEffect, 
 import { useTranslation } from 'react-i18next';
 import { makeStyles } from 'tss-react/mui';
 import { expandByDefault } from './expandByDefault';
+import { normalizeExpandedDepth } from './normalizeExpandedDepth';
 import { ViewsExplorerViewConfiguration, ViewsExplorerViewState } from './ViewsExplorerView.types';
 import { useViewsExplorerViewHandle } from './useViewsExplorerViewHandle';
 import { useViewsExplorerViewSubscription } from './useViewsExplorerViewSubscription';
@@ -71,7 +72,7 @@ export const ViewsExplorerView = forwardRef<WorkbenchViewHandle, WorkbenchViewCo
     ref: ForwardedRef<WorkbenchViewHandle>
   ) => {
     const viewsExplorerViewConfiguration = initialConfiguration as ViewsExplorerViewConfiguration | null;
-    const defaultExpandedDepth = viewsExplorerViewConfiguration?.defaultExpandedDepth ?? 0;
+    const defaultExpandedDepth: number = normalizeExpandedDepth(viewsExplorerViewConfiguration?.defaultExpandedDepth);
 
     const { classes } = useStyles();
     const { t } = useTranslation('sirius-web-application', { keyPrefix: 'viewsExplorerView' });

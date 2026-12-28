@@ -12,9 +12,15 @@
  *******************************************************************************/
 import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
 import { afterEach, expect, test, vi } from 'vitest';
 import { Workbench } from '../Workbench';
-import { RepresentationMetadata, WorkbenchConfiguration } from '../Workbench.types';
+import {
+  RepresentationMetadata,
+  WorkbenchConfiguration,
+  WorkbenchHandle,
+  WorkbenchViewConfiguration,
+} from '../Workbench.types';
 import { WorkbenchTestEnvironment } from './WorkbenchTestEnvironment';
 
 afterEach(() => {
@@ -168,4 +174,69 @@ test('given a workbench, when ask for data across workbench views, then we can r
 
   await userEvent.click(screen.getByTestId('details-view-refresh'));
   expect(screen.getByTestId('details-view-content').textContent).toContain('Value from the explorer');
+});
+
+const getExplorerViewConfiguration = (workbenchHandle: WorkbenchHandle | null): WorkbenchViewConfiguration | null =>
+  workbenchHandle
+    ?.getConfiguration()
+    .workbenchPanels.find((panel) => panel.id === 'left')
+    ?.views.find((view) => view.id === 'explorer-view') ?? null;
+
+const renderWorkbenchWithExplorerConfiguration = (isOpen: boolean, isActive: boolean) => {
+  const explorerViewConfiguration = {
+    __typename: 'ExplorerViewConfiguration',
+    id: 'explorer-view',
+    isActive,
+    key: 'Initial value',
+  };
+  const workbenchConfiguration: WorkbenchConfiguration = {
+    mainPanel: null,
+    workbenchPanels: [{ id: 'left', isOpen, views: [explorerViewConfiguration] }],
+  };
+  const workbenchHandle = createRef<WorkbenchHandle>();
+  render(
+    <WorkbenchTestEnvironment initialSelection={null}>
+      <Workbench
+        editingContextId="editing-context-id"
+        initialRepresentationSelected={null}
+        initialWorkbenchConfiguration={workbenchConfiguration}
+        onRepresentationSelected={() => {}}
+        readOnly={false}
+        ref={workbenchHandle}
+      />
+    </WorkbenchTestEnvironment>
+  );
+  return workbenchHandle;
+};
+
+test('given a displayed view, when the configuration is requested, then the properties come from the view', () => {
+  const workbenchHandle = renderWorkbenchWithExplorerConfiguration(true, true);
+
+  expect(getExplorerViewConfiguration(workbenchHandle.current)).toEqual({
+    id: 'explorer-view',
+    isActive: true,
+    key: 'Value from the explorer',
+  });
+});
+
+test('given a hidden view, when the configuration is requested, then its initial properties are preserved', () => {
+  const workbenchHandle = renderWorkbenchWithExplorerConfiguration(true, false);
+
+  expect(screen.queryByTestId('explorer-view')).toBeNull();
+  expect(getExplorerViewConfiguration(workbenchHandle.current)).toEqual({
+    id: 'explorer-view',
+    isActive: false,
+    key: 'Initial value',
+  });
+});
+
+test('given a closed panel, when the configuration is requested, then the initial properties of its views are preserved', () => {
+  const workbenchHandle = renderWorkbenchWithExplorerConfiguration(false, true);
+
+  expect(screen.queryByTestId('explorer-view')).toBeNull();
+  expect(getExplorerViewConfiguration(workbenchHandle.current)).toEqual({
+    id: 'explorer-view',
+    isActive: true,
+    key: 'Initial value',
+  });
 });

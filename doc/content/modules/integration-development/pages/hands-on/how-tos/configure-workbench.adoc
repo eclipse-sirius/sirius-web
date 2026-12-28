@@ -26,8 +26,10 @@ The last parameter is the number of levels to expand:
 * `0`: everything is collapsed.
 * `1`: the kinds of representations are expanded, for example _Diagram_.
 * `2`: the types of representations are also expanded, which makes the representations visible.
+This is the maximum: greater values have the same effect.
 
 Groups which appear later, for example when the first diagram of a project is created, are expanded too.
-A group collapsed by the end user stays collapsed until the page is reloaded.
+A group collapsed by the end user stays collapsed when the tree is refreshed.
+The default depth is applied again when the _Views_ view is hidden and then displayed, or when the page is reloaded.
 
 See `PapayaWorkbenchConfigurationProvider` for a complete example.
