@@ -37,10 +37,7 @@ import org.xml.sax.SAXException;
  */
 public class BackendCheckstyleMetadataTests {
 
-    private static final Path SHARED_CHECKSTYLE_CONFIGURATION =
-            Path.of("../../../releng/backend/sirius-components-resources/checkstyle/CheckstyleConfiguration.xml");
-
-    private static final Set<String> MODULES_WITH_OPTIONAL_CHECKSTYLE = Set.of(
+    public static final Set<String> MODULES_WITH_OPTIONAL_CHECKSTYLE = Set.of(
             "sirius-components-domain",
             "sirius-components-domain-edit",
             "sirius-components-papaya",
@@ -70,6 +67,9 @@ public class BackendCheckstyleMetadataTests {
             "sirius-components-widget-table-view",
             "sirius-components-widget-table-view-edit",
             "sirius-web-frontend");
+
+    private static final Path SHARED_CHECKSTYLE_CONFIGURATION =
+            Path.of("../../../releng/backend/sirius-components-resources/checkstyle/CheckstyleConfiguration.xml");
 
     private static final Set<String> MODULES_WITH_GENERATED_CODE_FILTER = Set.of(
             "sirius-components-view-builder",
