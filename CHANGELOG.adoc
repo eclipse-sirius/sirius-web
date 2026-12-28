@@ -59,6 +59,7 @@ To preserve the previous layout, set both required fields, `alignItems` and `jus
 - https://github.com/eclipse-sirius/sirius-web/issues/7167[#7167] [diagram] Display the current zoom level in the diagram toolbar.
 Clicking on it opens a menu to zoom directly to a predefined level (25%, 50%, 75%, 100%, 150%, 200% or 400%).
 The actions of the diagram toolbar can now be scrolled horizontally when there is not enough space to display them, so that the toolbar never overflows the diagram.
+- https://github.com/eclipse-sirius/sirius-web/issues/6498[#6498] [workbench] Add a menu on representation tabs to close the tab, the other tabs, the tabs before or after it, or all tabs.
 
 
 === Improvements
