@@ -110,6 +110,8 @@ When all tabs are closed, the main area displays the available representations a
 
 image::editor-editor.png[{workbench} Main Editor]
 
+xref:how-tos-tutorials:how-tos/user-interface-navigation.adoc#close-representation-tabs[Close several representation tabs...]
+
 Discover the diverse range of representation options available and find the most suitable ones for your specific modeling needs.
 
 xref:features-capabilities:index.adoc[Explore various types of representations...]

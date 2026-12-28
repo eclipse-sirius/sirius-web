@@ -41,3 +41,18 @@ By clicking on the respective icons, you can easily toggle between the views, al
 ====
 The panel can be toggled by clicking on the icon of the active view.
 ====
+
+[#close-representation-tabs]
+== Close several representation tabs
+
+To close several representation tabs at once in the main area of {product}, use the following steps:
+
+. Locate the tab to use as a reference, for example the one you want to keep.
+. Right-click this tab, or focus it and press *Shift+F10*, to open its menu.
+. Click on `Close Others`, `Close Tabs Before`, `Close Tabs After` or `Close All`.
+
+[NOTE]
+====
+Closing a tab does not delete its representation.
+Select the representation in the Explorer view to open it again.
+====
