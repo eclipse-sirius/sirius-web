@@ -46,6 +46,8 @@ Click on it to zoom directly to a predefined level, from 25% to 400%.
 When the diagram is too narrow to display all its actions, the toolbar can now be scrolled horizontally instead of overflowing the diagram.
 +
 image::diagram-toolbar-zoom-level.png[Display the zoom level menu opened from the diagram toolbar with the current zoom level highlighted, width=85%,height=85%]
+* *Representation tabs.* Right-click a tab, or focus it and press *Shift+F10*, to close the tab, the other tabs, the tabs before or after it, or all tabs.
+Closing a tab keeps its representation available in the project.
 
 
 == Improvements
