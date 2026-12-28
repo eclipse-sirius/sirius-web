@@ -57,6 +57,9 @@
 - The structure and organization of the documentation has been improved.
 - Configuration properties are now documented in a dedicated page `configuration-properties` in `Getting Started`, with tests added to ensure that all configuration properties are properly documented.
 - Cleanup unused `spring.jpa.*` configuration properties and remove them from the documentation.
+- Applications can now specify how many levels of the _Views_ view are expanded by default, using `ViewsExplorerViewConfiguration` in their workbench configuration.
+The view is still collapsed by default.
+GraphQL clients retrieving the workbench configuration should select `id` and `isActive` directly on `ViewConfiguration`, since the _Views_ view may now be described by `ViewsExplorerViewConfiguration` instead of `DefaultViewConfiguration`.
 
 
 == Technical details

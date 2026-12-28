@@ -20,6 +20,7 @@ import org.eclipse.sirius.components.collaborative.workbenchconfiguration.dto.De
 import org.eclipse.sirius.components.collaborative.workbenchconfiguration.dto.WorkbenchConfiguration;
 import org.eclipse.sirius.components.collaborative.workbenchconfiguration.dto.WorkbenchMainPanelConfiguration;
 import org.eclipse.sirius.components.collaborative.workbenchconfiguration.dto.WorkbenchSidePanelConfiguration;
+import org.eclipse.sirius.web.application.views.viewsexplorer.dto.ViewsExplorerViewConfiguration;
 import org.eclipse.sirius.web.papaya.services.api.IPapayaCapableEditingContextPredicate;
 import org.springframework.stereotype.Service;
 
@@ -49,7 +50,7 @@ public class PapayaWorkbenchConfigurationProvider implements IWorkbenchConfigura
                 List.of(
                         new WorkbenchSidePanelConfiguration("left", true, List.of(
                                 new DefaultViewConfiguration("explorer", true),
-                                new DefaultViewConfiguration("views-explorer", true),
+                                new ViewsExplorerViewConfiguration("views-explorer", true, 2),
                                 new DefaultViewConfiguration("validation", false),
                                 new DefaultViewConfiguration("search", false)
                         )),

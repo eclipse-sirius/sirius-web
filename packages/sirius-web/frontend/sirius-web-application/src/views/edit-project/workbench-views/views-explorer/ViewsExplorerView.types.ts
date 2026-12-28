@@ -11,10 +11,16 @@
  *     Obeo - initial API and implementation
  *******************************************************************************/
 
+import { WorkbenchViewConfiguration } from '@eclipse-sirius/sirius-components-core';
 import { GQLTree } from '@eclipse-sirius/sirius-components-trees';
+
+export interface ViewsExplorerViewConfiguration extends WorkbenchViewConfiguration {
+  defaultExpandedDepth: number;
+}
 
 export interface ViewsExplorerViewState {
   expanded: string[];
+  expandedByDefault: string[];
   tree: GQLTree | null;
   selectedTreeItemIds: string[];
   filterBar: boolean;

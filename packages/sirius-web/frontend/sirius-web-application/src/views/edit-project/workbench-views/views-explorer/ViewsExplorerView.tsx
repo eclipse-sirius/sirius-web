@@ -37,7 +37,8 @@ import Typography from '@mui/material/Typography';
 import React, { ForwardedRef, forwardRef, ReactElement, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { makeStyles } from 'tss-react/mui';
-import { ViewsExplorerViewState } from './ViewsExplorerView.types';
+import { expandByDefault } from './expandByDefault';
+import { ViewsExplorerViewConfiguration, ViewsExplorerViewState } from './ViewsExplorerView.types';
 import { useViewsExplorerViewHandle } from './useViewsExplorerViewHandle';
 import { useViewsExplorerViewSubscription } from './useViewsExplorerViewSubscription';
 import { GQLTreeEventPayload, GQLTreeRefreshedEventPayload } from './useViewsExplorerViewSubscription.types';
@@ -65,25 +66,36 @@ const isTreeRefreshedEventPayload = (payload: GQLTreeEventPayload): payload is G
   payload && payload.__typename === 'TreeRefreshedEventPayload';
 
 export const ViewsExplorerView = forwardRef<WorkbenchViewHandle, WorkbenchViewComponentProps>(
-  ({ editingContextId, id, readOnly }: WorkbenchViewComponentProps, ref: ForwardedRef<WorkbenchViewHandle>) => {
+  (
+    { editingContextId, id, initialConfiguration, readOnly }: WorkbenchViewComponentProps,
+    ref: ForwardedRef<WorkbenchViewHandle>
+  ) => {
+    const viewsExplorerViewConfiguration = initialConfiguration as ViewsExplorerViewConfiguration | null;
+    const defaultExpandedDepth = viewsExplorerViewConfiguration?.defaultExpandedDepth ?? 0;
+
     const { classes } = useStyles();
     const { t } = useTranslation('sirius-web-application', { keyPrefix: 'viewsExplorerView' });
 
     const [state, setState] = useState<ViewsExplorerViewState>({
       expanded: [],
+      expandedByDefault: [],
       tree: null,
       selectedTreeItemIds: [],
       filterBar: false,
       filterBarText: '',
       filterBarTreeFiltering: false,
-      maxDepth: 1,
+      maxDepth: Math.max(1, defaultExpandedDepth),
     });
 
     const { payload } = useViewsExplorerViewSubscription(editingContextId, state.expanded, state.maxDepth);
 
     useEffect(() => {
       if (isTreeRefreshedEventPayload(payload)) {
-        setState((prevState) => ({ ...prevState, tree: payload.tree }));
+        setState((prevState) => ({
+          ...prevState,
+          ...expandByDefault(payload.tree.children, defaultExpandedDepth, prevState),
+          tree: payload.tree,
+        }));
       }
     }, [payload]);
 
@@ -110,7 +122,7 @@ export const ViewsExplorerView = forwardRef<WorkbenchViewHandle, WorkbenchViewCo
       }
     };
 
-    useViewsExplorerViewHandle(id, state.tree?.id, applySelection, ref);
+    useViewsExplorerViewHandle(id, state.tree?.id, defaultExpandedDepth, applySelection, ref);
 
     const selectionKey: string = selection?.entries
       .map((entry) => entry.id)
