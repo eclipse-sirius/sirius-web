@@ -94,6 +94,7 @@ A new `configuration-properties` page has been added in the `getting-module`.
 - https://github.com/eclipse-sirius/sirius-web/issues/2161[#2161] [form] Improves flexbox customization possibilities by adding the following CSS properties:
 `margin`, `padding`, `gap`, `alignItems` and `justifyContent`, including their preview in the form description editor.
 - https://github.com/eclipse-sirius/sirius-web/issues/7288[#7288] [test] Run the unit tests of `sirius-components-diagrams` with the `test` and `coverage` scripts, like the other frontend packages.
+- [test] Add some tests to ensure the consistency of the checkstyle configuration across the codebase.
 
 
 
