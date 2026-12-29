@@ -208,4 +208,3 @@ sp_cleanup.use_var=false
 sp_cleanup.useless_continue=false
 sp_cleanup.useless_return=false
 sp_cleanup.valueof_rather_than_instantiation=false
-
