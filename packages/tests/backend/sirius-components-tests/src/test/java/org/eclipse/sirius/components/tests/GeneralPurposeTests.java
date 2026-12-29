@@ -24,6 +24,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
@@ -72,10 +73,11 @@ public class GeneralPurposeTests {
             "@SuppressWarnings(\"checkstyle:JavaNCSS\")",
             "@SuppressWarnings(\"checkstyle:InterfaceIsType\")");
 
-    private static final String CHECKSTYLE_REGEX_BAD_PRACTICES = "@SuppressWarnings(\"checkstyle:illegal.regex.badpractices\")";
-
-    private static final Path BACKEND_SETTINGS_METADATA_TESTS = Path.of(
-            "packages/sirius-web/backend/sirius-web/src/test/java/org/eclipse/sirius/web/architecture/BackendSettingsMetadataTests.java");
+    private static final Map<String, Path> FILE_SPECIFIC_CHECKSTYLE_SUPPRESSIONS = Map.of(
+            "@SuppressWarnings(\"checkstyle:illegal.regex.badpractices\")",
+            Path.of("packages/sirius-web/backend/sirius-web/src/test/java/org/eclipse/sirius/web/architecture/BackendSettingsMetadataTests.java"),
+            "@SuppressWarnings(\"checkstyle:illegal.regex.encoding\")",
+            Path.of("packages/sirius-web/backend/sirius-web/src/test/java/org/eclipse/sirius/web/architecture/FrontendViteMetadataTests.java"));
 
     private static final String NON_NLS = "$NON-NLS-";
 
@@ -278,6 +280,7 @@ public class GeneralPurposeTests {
 
     private void testNoSuppressWarnings(int index, String line, Path javaFilePath, List<String> lines) {
         if (line.contains(SUPPRESS_WARNINGS)) {
+            var allowedPath = FILE_SPECIFIC_CHECKSTYLE_SUPPRESSIONS.get(line.strip());
             boolean isValidUsage = false;
             if (line.contains(CHECKSTYLE_HIDDEN_FIELD)) {
                 isValidUsage = true;
@@ -285,8 +288,8 @@ public class GeneralPurposeTests {
                 isValidUsage = isValidUsage && lines.get(index + 1).contains(BUILDER);
             } else if (ALLOWED_CHECKSTYLE_SUPPRESSIONS.stream().anyMatch(line::contains)) {
                 isValidUsage = true;
-            } else if (line.strip().equals(CHECKSTYLE_REGEX_BAD_PRACTICES)) {
-                isValidUsage = javaFilePath.endsWith(BACKEND_SETTINGS_METADATA_TESTS);
+            } else if (allowedPath != null) {
+                isValidUsage = javaFilePath.endsWith(allowedPath);
             }
             if (!isValidUsage) {
                 fail(this.createErrorMessage("@SuppressWarnings", javaFilePath, index));
