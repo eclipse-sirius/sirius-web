@@ -12,6 +12,7 @@
 
 
 - [ADR-247] Notify clients when project semantic data is deleted
+- [ADR-248] Propagate the inside label background to its footprint
 
 
 === Deprecation warning
@@ -21,7 +22,14 @@
 
 === Breaking changes
 
-
+- https://github.com/eclipse-sirius/sirius-web/issues/7153[#7153] [diagram] When using `NodeInsideLabel` with a header, set `isolation: isolate` on the parent node’s DOM element.
+Without this stacking context, the header background can be painted behind the node’s own background and become hidden.
+The header background is clipped to the node’s inner border radius so its color stays inside the rounded corners.
+Property `nodeBorderWidths` is now required on `NodeData`.
+Downstream project extending `NodeData` will need to provide `null` to `nodeBorderWidths`.
+This property is used during the pre-layout to give the value of border widths computed by the browser.
+The component `NodeInsideLabel` now requires the props `innerBorderRadius`.
+The value for this props can be computed by `getNodeInnerBorderRadius` from `@eclipse-sirius/sirius-components-diagrams`.
 
 
 === Dependency update
@@ -85,7 +93,9 @@ A new `configuration-properties` page has been added in the `getting-module`.
 - https://github.com/eclipse-sirius/sirius-web/issues/6887[#6887] Fix the stale deprecation Javadocs of `VariableManager.SELF` and `IEditingContext.EDITING_CONTEXT`.
 - [doc] Document how to contribute a GraphQL subscription.
 - https://github.com/eclipse-sirius/sirius-web/issues/7283[#7283] [sirius-web] Allow applications to specify the default expanded depth of the _Views_ view with `ViewsExplorerViewConfiguration`.
-
+- https://github.com/eclipse-sirius/sirius-web/issues/7153[#7153] [diagram] Propagate inside label header backgrounds across the full header area of list and free-form nodes, following the rounded corners of the node.
+It now uses the pre-layout measured border widths to size these nodes, including when the header fills the entire interior.
+- [doc] Document how to contribute project style customizations
 
 
 == 2026.12.0

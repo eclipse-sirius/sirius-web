@@ -48,7 +48,13 @@ export { useConnectorNodeStyle } from './renderer/connector/useConnectorNodeStyl
 export { DecoratorContainer } from './renderer/decorators/DecoratorContainer';
 export type { DecoratorContainerProps } from './renderer/decorators/DecoratorContainer.types';
 export { BorderNodePosition as BorderNodePosition } from './renderer/DiagramRenderer.types';
-export type { Diagram, EdgeData, NodeData, ReactFlowPropsCustomizer } from './renderer/DiagramRenderer.types';
+export type {
+  Diagram,
+  EdgeData,
+  NodeBorderWidths,
+  NodeData,
+  ReactFlowPropsCustomizer,
+} from './renderer/DiagramRenderer.types';
 export { diagramRendererReactFlowPropsCustomizerExtensionPoint } from './renderer/DiagramRendererExtensionPoints';
 export { DiagramDirectEditInput } from './renderer/direct-edit/DiagramDirectEditInput';
 export type { DiagramDirectEditInputProps } from './renderer/direct-edit/DiagramDirectEditInput.types';
@@ -72,16 +78,18 @@ export type {
 export { computePreviousPosition, computePreviousSize } from './renderer/layout/bounds';
 export { useElkLayout } from './renderer/layout/elk/useElkLayout';
 export type { UseElkLayoutValue } from './renderer/layout/elk/useElkLayout.types';
-export { getNodeBorderWidth } from './renderer/layout/getNodeBorderWidth';
+export { getNodeBorderWidth, getNodeBorderWidths } from './renderer/layout/getNodeBorderWidth';
 export type { ForcedDimensions, LabelSize, RawDiagram } from './renderer/layout/layout.types';
 export * from './renderer/layout/layoutBorderNodes';
 export type { ILayoutEngine, INodeLayoutHandler } from './renderer/layout/LayoutEngine.types';
 export * from './renderer/layout/layoutNode';
 export { defaultHeight, defaultWidth } from './renderer/layout/layoutParams';
-export { updateInsideLabelSize } from './renderer/layout/updateInsideLabelSize';
 export { computeNodeHeight, computeNodeWidth } from './renderer/layout/nodeDimensions';
+export { updateInsideLabelSize } from './renderer/layout/updateInsideLabelSize';
 export { useLayout } from './renderer/layout/useLayout';
 export { useSynchronizeLayoutData } from './renderer/layout/useSynchronizeLayoutData';
+export { getNodeInnerBorderRadius } from './renderer/node/getNodeInnerBorderRadius';
+export type { BorderRadius } from './renderer/node/getNodeInnerBorderRadius.types';
 export { NodeContext } from './renderer/node/NodeContext';
 export type { NodeContextValue } from './renderer/node/NodeContext.types';
 export { NodeInsideLabel } from './renderer/node/NodeInsideLabel';

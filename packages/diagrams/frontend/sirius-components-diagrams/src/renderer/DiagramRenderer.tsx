@@ -196,6 +196,7 @@ export const DiagramRenderer = memo(({ diagramRefreshedEventPayload }: DiagramRe
             convertedNode.data.isDragNodeSource = previousNode.data.isDragNodeSource;
             convertedNode.data.isDropNodeTarget = previousNode.data.isDropNodeTarget;
             convertedNode.data.isDropNodeCandidate = previousNode.data.isDropNodeCandidate;
+            convertedNode.data.nodeBorderWidths = previousNode.data.nodeBorderWidths;
           }
           return convertedNode;
         });

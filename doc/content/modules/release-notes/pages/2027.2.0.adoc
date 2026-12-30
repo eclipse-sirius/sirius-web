@@ -2,7 +2,9 @@
 
 == Key highlights
 
-
+* The background color of an inside label configured as a header now fills the entire node header, following the node’s rounded corners.
++
+image::inside-label-background-color-propagation.png[Two nodes one with children the other without, width=85%,height=85%]
 
 
 == Dependency updates
@@ -35,6 +37,7 @@
 - New diagram descriptions in studios now include their required default style.
 - Fix an issue where creation handles were not aligned with their node or edge owner when an Arrange All action was triggered.
 - When the branch currently open in a project is deleted, the workbench automatically switches to `main`.
+- Fix the small gap appearing when an inside labels used as headers had defined a background color different from its node.
 
 
 == New features
@@ -54,12 +57,14 @@
   * how to contribute GraphQL queries, mutations, and subscriptions
   * the `Collapse all` action in the explorer
   * how to duplicate semantic elements and representations from the Explorer
+  * how to contribute project style customizations
 - The structure and organization of the documentation has been improved.
 - Configuration properties are now documented in a dedicated page `configuration-properties` in `Getting Started`, with tests added to ensure that all configuration properties are properly documented.
 - Cleanup unused `spring.jpa.*` configuration properties and remove them from the documentation.
 - Applications can now specify how many levels of the _Views_ view are expanded by default, using `ViewsExplorerViewConfiguration` in their workbench configuration.
 The view is still collapsed by default.
 GraphQL clients retrieving the workbench configuration should select `id` and `isActive` directly on `ViewConfiguration`, since the _Views_ view may now be described by `ViewsExplorerViewConfiguration` instead of `DefaultViewConfiguration`.
+- Inside labels used as headers now fill the full header area of list and free-form nodes with their background color, following the rounded corners of the node.
 
 
 == Technical details

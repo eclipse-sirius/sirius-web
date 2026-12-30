@@ -15,11 +15,11 @@ import { ServerContext, ServerContextValue, getCSSColor } from '@eclipse-sirius/
 import { Theme, useTheme } from '@mui/material/styles';
 import { Node, NodeProps } from '@xyflow/react';
 import React, { memo, useContext, useMemo } from 'react';
-import { BorderNodePosition } from '../DiagramRenderer.types';
 import { ActionsContainer } from '../actions/ActionsContainer';
 import { useConnectionLineNodeStyle } from '../connector/useConnectionLineNodeStyle';
 import { useConnectorNodeStyle } from '../connector/useConnectorNodeStyle';
 import { DecoratorContainer } from '../decorators/DecoratorContainer';
+import { BorderNodePosition } from '../DiagramRenderer.types';
 import { useDrop } from '../drop/useDrop';
 import { useDropNodeStyle } from '../dropNode/useDropNodeStyle';
 import { ConnectionCreationHandles } from '../handles/ConnectionCreationHandles';
@@ -28,6 +28,7 @@ import { ConnectionTargetHandle } from '../handles/ConnectionTargetHandle';
 import { useRefreshConnectionHandles } from '../handles/useRefreshConnectionHandles';
 import { DraggableResizableOutsideLabel } from './DraggableResizableOutsideLabel';
 import { FreeFormNodeData } from './FreeFormNode.types';
+import { getNodeInnerBorderRadius } from './getNodeInnerBorderRadius';
 import { NodeInsideLabel } from './NodeInsideLabel';
 import { NodeComponentsMap } from './NodeTypes';
 import { Resizer } from './Resizer';
@@ -45,6 +46,7 @@ const freeFormNodeStyle = (
     position: 'relative',
     opacity: faded ? '0.4' : '',
     ...style,
+    isolation: 'isolate',
     borderColor: getCSSColor(String(style.borderColor), theme),
   };
   if (selected || hovered) {
@@ -53,34 +55,17 @@ const freeFormNodeStyle = (
   return freeFormNodeStyle;
 };
 
-const innerRadius = (radius: string | number | undefined, borderWidth: string | number | undefined): number => {
-  return Math.max(0, Number.parseFloat(String(radius ?? 0)) - Number.parseFloat(String(borderWidth ?? 0)));
-};
-
 const backgroundNodeStyle = (
   theme: Theme,
   style: React.CSSProperties,
   rotation: string | undefined,
   imageURL: string | undefined
 ): React.CSSProperties => {
-  const topLeft = style.borderTopLeftRadius ?? style.borderRadius;
-  const topRight = style.borderTopRightRadius ?? style.borderRadius;
-  const bottomRight = style.borderBottomRightRadius ?? style.borderRadius;
-  const bottomLeft = style.borderBottomLeftRadius ?? style.borderRadius;
-  // The absolutely positioned background fills the padding box, inside the node's borders.
-  const topWidth = style.borderTopWidth ?? style.borderWidth;
-  const rightWidth = style.borderRightWidth ?? style.borderWidth;
-  const bottomWidth = style.borderBottomWidth ?? style.borderWidth;
-  const leftWidth = style.borderLeftWidth ?? style.borderWidth;
   const freeFormNodeStyle: React.CSSProperties = {
     width: '100%',
     height: '100%',
     transform: rotation,
     background: getCSSColor(String(style.background), theme),
-    borderTopLeftRadius: `${innerRadius(topLeft, leftWidth)}px ${innerRadius(topLeft, topWidth)}px`,
-    borderTopRightRadius: `${innerRadius(topRight, rightWidth)}px ${innerRadius(topRight, topWidth)}px`,
-    borderBottomRightRadius: `${innerRadius(bottomRight, rightWidth)}px ${innerRadius(bottomRight, bottomWidth)}px`,
-    borderBottomLeftRadius: `${innerRadius(bottomLeft, leftWidth)}px ${innerRadius(bottomLeft, bottomWidth)}px`,
     position: 'absolute',
     top: 0,
     left: 0,
@@ -151,6 +136,10 @@ export const FreeFormNode: NodeComponentsMap['freeFormNode'] = memo(
       () => backgroundNodeStyle(theme, data.style, rotation, imageURL),
       [data.style, rotation, imageURL]
     );
+    const innerBorderRadius = useMemo(
+      () => getNodeInnerBorderRadius(data.style, data.nodeBorderWidths),
+      [data.style, data.nodeBorderWidths]
+    );
 
     const handleOnDrop = (event: React.DragEvent) => {
       onDrop(event, id);
@@ -178,11 +167,16 @@ export const FreeFormNode: NodeComponentsMap['freeFormNode'] = memo(
           onDragOver={onDragOver}
           onDrop={handleOnDrop}
           data-testid={`FreeForm - ${data?.targetObjectLabel}`}>
-          <div data-svg="image" style={{ ...backgroundStyle }} />
+          <div data-svg="image" style={{ ...backgroundStyle, ...innerBorderRadius }} />
           <DecoratorContainer decorators={data.decorators} />
           {actionsSection}
           {data.insideLabel ? (
-            <NodeInsideLabel diagramElementId={id} insideLabel={data.insideLabel} faded={data.faded} />
+            <NodeInsideLabel
+              diagramElementId={id}
+              insideLabel={data.insideLabel}
+              faded={data.faded}
+              innerBorderRadius={innerBorderRadius}
+            />
           ) : null}
           {selected && width && height ? (
             <ConnectionCreationHandles
