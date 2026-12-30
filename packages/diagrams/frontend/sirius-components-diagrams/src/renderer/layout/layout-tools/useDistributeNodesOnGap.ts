@@ -10,25 +10,15 @@
  * Contributors:
  *     Obeo - initial API and implementation
  *******************************************************************************/
-import { Edge, Node, useReactFlow, XYPosition } from '@xyflow/react';
+import { Edge, Node, useReactFlow } from '@xyflow/react';
 import { useCallback } from 'react';
 import { EdgeData, NodeData } from '../../DiagramRenderer.types';
 import { DiagramNodeType } from '../../node/NodeTypes.types';
 import { RawDiagram } from '../layout.types';
 import { useLayout } from '../useLayout';
 import { useSynchronizeLayoutData } from '../useSynchronizeLayoutData';
+import { distributeNodes } from './distributeNodes';
 import { UseDistributeNodesOnGapValue } from './useDistributeNodesOnGap.types';
-
-function getComparePositionFn(direction: 'horizontal' | 'vertical') {
-  return (node1: Node, node2: Node) => {
-    const positionNode1: XYPosition = node1.position;
-    const positionNode2: XYPosition = node2.position;
-    if (positionNode1 && positionNode2) {
-      return direction === 'horizontal' ? positionNode1.x - positionNode2.x : positionNode1.y - positionNode2.y;
-    }
-    return 0;
-  };
-}
 
 export const useDistributeNodesOnGap = (): UseDistributeNodesOnGapValue => {
   const distributeNodesOnGap = (direction: 'horizontal' | 'vertical') => {
@@ -48,62 +38,19 @@ export const useDistributeNodesOnGap = (): UseDistributeNodesOnGapValue => {
         return;
       }
 
-      selectedNodes.sort(getComparePositionFn(direction));
-
-      const firstNode = selectedNodes[0];
-      const lastNode = selectedNodes[selectedNodes.length - 1];
-
-      if (firstNode && lastNode) {
-        const totalSize: number = selectedNodes
-          .filter((node) => node.id !== firstNode.id && node.id !== lastNode.id)
-          .reduce((total, node) => total + (direction === 'horizontal' ? node.width ?? 0 : node.height ?? 0), 0);
-        const numberOfGap: number = selectedNodes.length - 1;
-        const gap: number =
-          ((direction === 'horizontal'
-            ? lastNode.position.x - firstNode.position.x - (firstNode.width ?? 0)
-            : lastNode.position.y - firstNode.position.y - (firstNode.height ?? 0)) -
-            totalSize) /
-          numberOfGap;
-        const updatedNodes = getNodes().map((node) => {
-          if (!selectedNodeIds.includes(node.id) || node.data.pinned) {
-            return node;
-          }
-
-          const index: number = selectedNodes.findIndex((selectedNode) => selectedNode.id === node.id);
-          const currentSelectedNode = selectedNodes[index];
-          const previousNode = selectedNodes[index - 1];
-
-          let newPosition: number = direction === 'horizontal' ? node.position.x : node.position.y;
-
-          if (index > 0 && index < selectedNodes.length - 1 && previousNode && currentSelectedNode) {
-            newPosition =
-              direction === 'horizontal'
-                ? previousNode.position.x + (previousNode.width ?? 0) + gap
-                : previousNode.position.y + (previousNode.height ?? 0) + gap;
-            currentSelectedNode.position[direction === 'horizontal' ? 'x' : 'y'] = newPosition;
-          }
-
-          return {
-            ...node,
-            position: {
-              ...node.position,
-              [direction === 'horizontal' ? 'x' : 'y']: newPosition,
-            },
-          };
-        });
-        const diagramToLayout: RawDiagram = {
-          nodes: [...updatedNodes] as Node<NodeData, DiagramNodeType>[],
-          edges: getEdges(),
+      const updatedNodes = distributeNodes(getNodes(), selectedNodeIds, direction);
+      const diagramToLayout: RawDiagram = {
+        nodes: [...updatedNodes] as Node<NodeData, DiagramNodeType>[],
+        edges: getEdges(),
+      };
+      layout(diagramToLayout, diagramToLayout, null, 'UNDEFINED', (laidOutDiagram) => {
+        setNodes(laidOutDiagram.nodes);
+        const finalDiagram: RawDiagram = {
+          nodes: laidOutDiagram.nodes,
+          edges: laidOutDiagram.edges,
         };
-        layout(diagramToLayout, diagramToLayout, null, 'UNDEFINED', (laidOutDiagram) => {
-          setNodes(laidOutDiagram.nodes);
-          const finalDiagram: RawDiagram = {
-            nodes: laidOutDiagram.nodes,
-            edges: laidOutDiagram.edges,
-          };
-          synchronizeLayoutData(crypto.randomUUID(), 'layout', finalDiagram, 'UNCHANGED');
-        });
-      }
+        synchronizeLayoutData(crypto.randomUUID(), 'layout', finalDiagram, 'UNCHANGED');
+      });
     }, []);
   };
 
