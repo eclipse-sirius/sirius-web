@@ -36,7 +36,7 @@ export class ImageElementSVGExportHandler implements IElementSVGExportHandler {
         // It removes {url("} at start and {")} at the end
         const imageContent = style.backgroundImage.substring(5, style.backgroundImage.length - 2);
         image.setAttribute('href', imageContent);
-        image.setAttribute('preserveAspectRatio', 'xMaxYMax');
+        image.setAttribute('preserveAspectRatio', 'none');
         // Prevent image background corner to extends beyond the node border.
         image.setAttribute('clip-path', `inset(0 0 round ${style.borderRadius})`);
         parentSvgElement.appendChild(image);
