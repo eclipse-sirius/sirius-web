@@ -25,6 +25,8 @@
 The GraphQL `FlexboxContainer` type exposes the matching `alignItems: String!`, `justifyContent: String!`, `margin: String`, `padding: String` and `gap: String` fields.
 To preserve the previous layout, set both required fields, `alignItems` and `justifyContent`, to `stretch` when building a `FlexboxContainer`.
 - https://github.com/eclipse-sirius/sirius-web/issues/7299[#7299] [sirius-web] The `previousCommits` property of the commits returned by the REST API is now named `previousCommit`, as required by the Systems Modeling API specification.
+- https://github.com/eclipse-sirius/sirius-web/issues/7300[#7300] [sirius-web] The canonical constructors of `RestProject`, `RestBranch`, `RestCommit`, `RestDataVersion` and `RestDataIdentity` have new parameters for the properties required by the specification.
+Their other constructors are unchanged.
 
 
 
@@ -55,6 +57,7 @@ To preserve the previous layout, set both required fields, `alignItems` and `jus
 - https://github.com/eclipse-sirius/sirius-web/issues/7288[#7288] [diagram] Fix an issue where the distribute spacing tools could misplace some nodes when four or more nodes were selected.
 - https://github.com/eclipse-sirius/sirius-web/issues/7298[#7298] [sirius-web] Return `404` when the elements of an unknown commit are requested with the REST API.
 - https://github.com/eclipse-sirius/sirius-web/issues/7299[#7299] [sirius-web] Use the name of the specification for the `previousCommit` property in the REST API.
+- https://github.com/eclipse-sirius/sirius-web/issues/7300[#7300] [sirius-web] Return all the properties required by the specification for projects, branches, commits and changes in the REST API.
 
 
 === New Features

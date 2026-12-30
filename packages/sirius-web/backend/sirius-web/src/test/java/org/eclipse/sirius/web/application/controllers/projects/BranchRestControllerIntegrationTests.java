@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025 Obeo.
+ * Copyright (c) 2025, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -213,5 +213,26 @@ public class BranchRestControllerIntegrationTests extends AbstractIntegrationTes
                 .exchange()
                 .expectStatus()
                 .isNotFound();
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for a specific branch, then all the properties required by the specification should be returned")
+    public void givenSiriusWebRestAPIWhenWeAskForASpecificBranchThenAllThePropertiesRequiredByTheSpecificationShouldBeReturned() {
+        var webTestClient = WebTestClient.bindToServer()
+                .baseUrl(this.getHTTPBaseUrl())
+                .build();
+
+        var uri = String.format("/api/rest/projects/%s/branches/%s", TestIdentifiers.UML_SAMPLE_PROJECT, TestIdentifiers.UML_SAMPLE_PROJECT);
+        webTestClient
+                .get()
+                .uri(uri)
+                .exchange()
+                .expectStatus()
+                .isOk()
+                .expectBody()
+                .jsonPath("$.alias").isArray()
+                .jsonPath("$.deleted").hasJsonPath()
+                .jsonPath("$.description").hasJsonPath();
     }
 }

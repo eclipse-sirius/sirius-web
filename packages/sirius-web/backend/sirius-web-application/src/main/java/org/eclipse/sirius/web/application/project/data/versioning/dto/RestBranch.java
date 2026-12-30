@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2025 Obeo.
+ * Copyright (c) 2024, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -15,6 +15,7 @@ package org.eclipse.sirius.web.application.project.data.versioning.dto;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.time.OffsetDateTime;
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -38,8 +39,17 @@ public record RestBranch(
         @JsonProperty("@type")
         String type,
 
+        @Schema(requiredMode = RequiredMode.REQUIRED, description = "Other identifiers for the record, especially if the record was created or represented in other software applications or databases")
+        List<String> alias,
+
         @Schema(requiredMode = RequiredMode.REQUIRED, description = "The timestamp at which the Branch was created, in ISO8601DateTime format")
         OffsetDateTime created,
+
+        @Schema(requiredMode = RequiredMode.REQUIRED, types = { "string", "null" }, description = "The timestamp at which the Branch was deleted, in ISO8601DateTime format")
+        OffsetDateTime deleted,
+
+        @Schema(requiredMode = RequiredMode.REQUIRED, types = { "string", "null" }, description = "The statement that provides details about the record")
+        String description,
 
         @Schema(description = "The Commit to which the Branch is currently pointing. It represents the latest state of the Project on the given Branch")
         Identified head,
@@ -56,7 +66,10 @@ public record RestBranch(
     public RestBranch {
         Objects.requireNonNull(id);
         Objects.requireNonNull(type);
+        Objects.requireNonNull(alias);
         Objects.requireNonNull(created);
+        // deleted can be null
+        // description can be null
         // head can be null
         Objects.requireNonNull(name);
         Objects.requireNonNull(owningProject);
@@ -70,6 +83,6 @@ public record RestBranch(
             String name,
             Identified owningProject,
             Identified referencedCommit) {
-        this(id, "Branch", created, head, name, owningProject, referencedCommit);
+        this(id, "Branch", List.of(), created, null, null, head, name, owningProject, referencedCommit);
     }
 }

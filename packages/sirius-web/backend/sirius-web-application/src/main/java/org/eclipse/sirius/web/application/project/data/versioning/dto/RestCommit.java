@@ -39,11 +39,17 @@ public record RestCommit(
         @JsonProperty("@type")
         String type,
 
+        @Schema(requiredMode = RequiredMode.REQUIRED, description = "Other identifiers for the record, especially if the record was created or represented in other software applications or databases")
+        List<String> alias,
+
         @Schema(requiredMode = RequiredMode.REQUIRED, description = "The timestamp at which the Commit was created, in ISO8601DateTime format")
         OffsetDateTime created,
 
-        @Schema(description = "The statement that provides details about the record")
+        @Schema(requiredMode = RequiredMode.REQUIRED, types = { "string", "null" }, description = "The statement that provides details about the record")
         String description,
+
+        @Schema(requiredMode = RequiredMode.REQUIRED, types = { "string", "null" }, description = "The human-friendly identifier of the record")
+        String name,
 
         @Schema(requiredMode = RequiredMode.REQUIRED, description = "The Project that owns the Commit")
         Identified owningProject,
@@ -55,8 +61,10 @@ public record RestCommit(
     public RestCommit {
         Objects.requireNonNull(id);
         Objects.requireNonNull(type);
+        Objects.requireNonNull(alias);
         Objects.requireNonNull(created);
         // description can be null
+        // name can be null
         Objects.requireNonNull(owningProject);
         Objects.requireNonNull(previousCommits);
     }
@@ -67,6 +75,6 @@ public record RestCommit(
             String description,
             Identified owningProject,
             List<Identified> previousCommits) {
-        this(id, "Commit", created, description, owningProject, previousCommits);
+        this(id, "Commit", List.of(), created, description, null, owningProject, previousCommits);
     }
 }

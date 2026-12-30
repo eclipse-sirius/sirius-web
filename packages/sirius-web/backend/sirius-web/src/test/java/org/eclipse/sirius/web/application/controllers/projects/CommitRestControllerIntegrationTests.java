@@ -448,6 +448,51 @@ public class CommitRestControllerIntegrationTests extends AbstractIntegrationTes
 
     @Test
     @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for a specific commit, then all the properties required by the specification should be returned")
+    public void givenSiriusWebRestAPIWhenWeAskForASpecificCommitThenAllThePropertiesRequiredByTheSpecificationShouldBeReturned() {
+        var webTestClient = WebTestClient.bindToServer()
+                .baseUrl(this.getHTTPBaseUrl())
+                .build();
+
+        var uri = String.format("/api/rest/projects/%s/commits/%s", TestIdentifiers.UML_SAMPLE_PROJECT, TestIdentifiers.UML_SAMPLE_PROJECT);
+        webTestClient
+                .get()
+                .uri(uri)
+                .exchange()
+                .expectStatus()
+                .isOk()
+                .expectBody()
+                .jsonPath("$.alias").isArray()
+                .jsonPath("$.description").hasJsonPath()
+                .jsonPath("$.name").hasJsonPath();
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for the changes of a commit, then all the properties required by the specification should be returned")
+    public void givenSiriusWebRestAPIWhenWeAskForTheChangesOfACommitThenAllThePropertiesRequiredByTheSpecificationShouldBeReturned() {
+        var webTestClient = WebTestClient.bindToServer()
+                .baseUrl(this.getHTTPBaseUrl())
+                .build();
+
+        var uri = String.format("/api/rest/projects/%s/commits/%s/changes", TestIdentifiers.ECORE_SAMPLE_PROJECT, TestIdentifiers.ECORE_SAMPLE_PROJECT);
+        webTestClient
+                .get()
+                .uri(uri)
+                .exchange()
+                .expectStatus()
+                .isOk()
+                .expectBody()
+                .jsonPath("$[0].alias").isArray()
+                .jsonPath("$[0].description").hasJsonPath()
+                .jsonPath("$[0].name").hasJsonPath()
+                .jsonPath("$[0].identity.alias").isArray()
+                .jsonPath("$[0].identity.description").hasJsonPath()
+                .jsonPath("$[0].identity.name").hasJsonPath();
+    }
+
+    @Test
+    @GivenSiriusWebServer
     @DisplayName("Given the Sirius Web REST API, when we ask for a specific commit, then the previousCommit property should be named as in the specification")
     public void givenSiriusWebRestAPIWhenWeAskForASpecificCommitThenThePreviousCommitPropertyShouldBeNamedAsInTheSpecification() {
         var webTestClient = WebTestClient.bindToServer()
