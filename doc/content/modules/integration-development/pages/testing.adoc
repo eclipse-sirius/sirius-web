@@ -30,6 +30,22 @@ Most of Sirius Web’s complexity is the integration between components, so it i
 Reserve them for pure frontend logic that does not need server state (for example a custom hook manipulating complex DOM state).
 If a test requires mocking `useQuery`, `useMutation`, or large chunks of the DOM, consider a backend integration or E2E test instead—the mocks make the result hard to trust.
 
+==== Running and type-checking frontend unit tests
+
+Run `npm test` from the repository root to execute the frontend unit tests with Vitest.
+Run `npm run coverage` to execute the same suites and collect their coverage reports.
+Both commands build the required frontend packages first.
+The build checks the TypeScript types of the tests, their fixtures, and their helper components, so incompatible API changes fail before the tests run.
+Vitest transforms TypeScript for execution, but its transformation alone does not check types.
+Run `npm run typecheck-tests` to request the type checks without executing the tests.
+This command also builds workspace dependencies needed to resolve their declarations.
+The `build-dev` scripts run the same check after building the sources, including when those scripts are invoked while starting the application through Turbo.
+These checks run once per build; they do not start a TypeScript watcher.
+The test configuration extends each package's `tsconfig.json`, includes `src/**/*`, and sets `noEmit: true` and `emitDeclarationOnly: false`.
+This preserves the package's compiler rules without publishing test declarations in `dist`.
+When adding tests to another frontend package, provide this `tsconfig.tests.json` and a `typecheck-tests` script running `tsc --project tsconfig.tests.json`.
+Append `&& npm run typecheck-tests` to that package's `build-dev` script, and add `test` and `coverage` scripts so Turbo executes the suite.
+
 === Backend integration tests
 
 Default to these when the behaviour is mostly on the backend and the UI side is simple.

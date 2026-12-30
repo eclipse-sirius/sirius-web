@@ -11,7 +11,7 @@
  *     Obeo - initial API and implementation
  *******************************************************************************/
 import { gql } from '@apollo/client';
-import { expect, test } from 'vitest';
+import { assert, expect, test } from 'vitest';
 import { getTreeEventSubscription } from '../getTreeEventSubscription';
 
 const getDocumentSubscription = gql`
@@ -71,13 +71,14 @@ const getDocumentSubscription = gql`
       label
     }
   }
-`.loc.source.body.trim();
+`;
 
 test('looks like the graphql subscription loaded from graphql test subscription file', () => {
   // apply getTreeEventSubscription with depth 2
   const getBuiltSubscription = getTreeEventSubscription(2, 'explorerEvent', 'ExplorerEventInput');
   // compare results
   const received = getBuiltSubscription.trim().replace(/\s+/g, ' ');
-  const expected = getDocumentSubscription.replace(/\s+/g, ' ');
+  assert.isDefined(getDocumentSubscription.loc);
+  const expected = getDocumentSubscription.loc.source.body.trim().replace(/\s+/g, ' ');
   expect(received).toBe(expected);
 });

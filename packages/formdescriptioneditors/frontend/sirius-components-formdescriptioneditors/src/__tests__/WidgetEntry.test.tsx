@@ -38,7 +38,7 @@ import { WidgetEntry } from '../WidgetEntry';
 import { FormDescriptionEditorContext } from '../hooks/FormDescriptionEditorContext';
 import { DataTransfer } from './DataTransfer';
 
-crypto.randomUUID = vi.fn(() => '48be95fc-3422-45d3-b1f9-d590e847e9e1');
+crypto.randomUUID = vi.fn<typeof crypto.randomUUID>(() => '48be95fc-3422-45d3-b1f9-d590e847e9e1');
 
 afterEach(() => {
   cleanup();
@@ -47,6 +47,7 @@ afterEach(() => {
 
 const successPayload: GQLSuccessPayload = {
   __typename: 'SuccessPayload',
+  messages: [],
   id: '48be95fc-3422-45d3-b1f9-d590e847e9e1',
 };
 
@@ -147,6 +148,7 @@ test('should drop the Textfield in the drop area', async () => {
     diagnostics: [],
     stringValue: '',
     style: {
+      widgetGridLayout: null,
       backgroundColor: null,
       foregroundColor: null,
       fontSize: null,
@@ -233,6 +235,7 @@ test('should delete the Textfield from the drop area', async () => {
     diagnostics: [],
     stringValue: '',
     style: {
+      widgetGridLayout: null,
       backgroundColor: null,
       foregroundColor: null,
       fontSize: null,
@@ -315,10 +318,6 @@ test('should delete the Textfield from the drop area', async () => {
 test('should delete the PieChart from the drop area', async () => {
   const pieChart: GQLPieChart = {
     __typename: 'PieChart',
-    metadata: {
-      label: 'PieChart1',
-    },
-    label: 'PieChart1',
     entries: [{ key: 'entry1', value: 1 }],
     style: {
       fontSize: null,
@@ -418,6 +417,7 @@ test('should move the existing Textfield from/into the drop area', async () => {
     diagnostics: [],
     stringValue: '',
     style: {
+      widgetGridLayout: null,
       backgroundColor: null,
       foregroundColor: null,
       fontSize: null,

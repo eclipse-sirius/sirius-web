@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025 Obeo.
+ * Copyright (c) 2025, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -30,6 +30,8 @@ const buildEdgeData = (overrides: Partial<MultiLabelEdgeData> = {}): MultiLabelE
     targetObjectLabel: overrides.targetObjectLabel ?? 'Edge',
     descriptionId: overrides.descriptionId ?? 'edge-description',
     label: overrides.label ?? null,
+    deletable: overrides.deletable ?? false,
+    relativePositionBendingPoints: overrides.relativePositionBendingPoints ?? null,
     beginLabel: overrides.beginLabel,
     endLabel: overrides.endLabel,
     faded: overrides.faded ?? false,
@@ -87,6 +89,13 @@ const buildNode = (id: string, x: number, y: number, width = 40, height = 40): T
     isBorderNode: false,
     borderNodePosition: null,
     labelEditable: false,
+    deletable: false,
+    isDragNodeSource: false,
+    isLastNodeSelected: false,
+    minComputedWidth: null,
+    minComputedHeight: null,
+    moving: false,
+    decorators: [],
     style: {},
     connectionHandles: [],
     isNew: false,
@@ -137,7 +146,8 @@ describe('detectEdgeCrossings', () => {
     const horizontalWindows = windows.get('horizontal');
     assert.isDefined(horizontalWindows, 'should store windows on the horizontal edge id');
     assert.lengthOf(horizontalWindows ?? [], 1, 'should emit exactly one window for a single crossing');
-    const [window] = horizontalWindows!;
+    const window = horizontalWindows[0];
+    assert.isDefined(window, 'should contain the crossing window');
     assert.deepEqual(window.intersection, { x: 0, y: 20 }, 'should capture the precise intersection coordinates');
     assert.approximately(window.startRatio, 0.275, 0.001, 'should start fading roughly 9 units before the crossing');
     assert.approximately(window.endRatio, 0.725, 0.001, 'should end fading roughly 9 units after the crossing');
@@ -203,7 +213,8 @@ describe('detectEdgeCrossings', () => {
     const underEdgeWindows = windows.get('edge-b');
     assert.isDefined(underEdgeWindows, 'should select the lexicographically higher id as the under-edge');
     assert.lengthOf(underEdgeWindows ?? [], 1, 'should emit exactly one window for the single intersection');
-    const [window] = underEdgeWindows!;
+    const window = underEdgeWindows[0];
+    assert.isDefined(window, 'should contain the crossing window');
     assert.approximately(window.startRatio, 0.375, 0.001, 'should honor the custom fade length when computing ratios');
     assert.approximately(window.endRatio, 0.625, 0.001, 'should span an equal distance after the crossing point');
   });

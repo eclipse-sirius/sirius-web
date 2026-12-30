@@ -24,6 +24,7 @@
     "build": "turbo run build --output-logs=errors-only",
     "build-verbose": "turbo run build",
     "start": "turbo run start",
+    "typecheck-tests": "turbo run typecheck-tests",
     "test": "turbo run test",
     "coverage": "turbo run coverage"
   },

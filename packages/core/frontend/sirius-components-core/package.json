@@ -23,7 +23,8 @@
     }
   },
   "scripts": {
-    "build-dev": "vite build --mode 'development' && tsc",
+    "build-dev": "vite build --mode 'development' && tsc && npm run typecheck-tests",
+    "typecheck-tests": "tsc --project tsconfig.tests.json",
     "build": "vite build && tsc",
     "format": "prettier --write \"src/**/*.{js,ts,tsx,css}\"",
     "format-lint": "prettier --list-different \"src/**/*.{js,ts,tsx,css}\"",

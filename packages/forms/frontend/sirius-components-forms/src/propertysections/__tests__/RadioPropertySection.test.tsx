@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2023, 2025 Obeo.
+ * Copyright (c) 2023, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -14,7 +14,7 @@ import { MockedProvider } from '@apollo/client/testing';
 import { MessageOptions, ToastContext, ToastContextValue } from '@eclipse-sirius/sirius-components-core';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, expect, test, vi } from 'vitest';
+import { afterEach, assert, expect, test, vi } from 'vitest';
 import { RadioPropertySection } from '../RadioPropertySection';
 import { editRadioErrorMock, editRadioSuccessMock, radio } from './RadioPropertySection.data';
 
@@ -23,7 +23,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-const mockEnqueue = vi.fn<[string, MessageOptions?], void>();
+const mockEnqueue = vi.fn<(body: string, options?: MessageOptions) => void>();
 
 const toastContextMock: ToastContextValue = {
   enqueueSnackbar: mockEnqueue,
@@ -44,6 +44,7 @@ test('should send mutation when clicked', async () => {
   const active: HTMLInputElement | null = screen.getByTestId('active').querySelector('input');
   expect(active && active.checked).toBe(false);
 
+  assert.isNotNull(active);
   await userEvent.click(active);
   await waitFor(() => {
     expect(editRadioSuccessMock.result).toHaveBeenCalledTimes(1);
@@ -65,6 +66,7 @@ test('should display the error received', async () => {
   const active: HTMLInputElement | null = screen.getByTestId('active').querySelector('input');
   expect(active && active.checked).toBe(false);
 
+  assert.isNotNull(active);
   await userEvent.click(active);
 
   await waitFor(() => {
