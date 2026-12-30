@@ -188,7 +188,13 @@ export const Workbench = forwardRef<WorkbenchHandle | null, WorkbenchProps>(
       }
     }, [editingContextEventPayload]);
 
+    const { selection, setSelection } = useSelection();
     const onClose = (representationToHide: RepresentationMetadata) => {
+      const remainingSelection = selection.entries.filter((entry) => entry.id !== representationToHide.id);
+      if (remainingSelection.length !== selection.entries.length) {
+        setSelection({ ...selection, entries: remainingSelection });
+      }
+
       const previousIndex = state.representationsMetadata.findIndex(
         (representation) =>
           state.displayedRepresentationMetadata && representation.id === state.displayedRepresentationMetadata.id
@@ -282,7 +288,6 @@ export const Workbench = forwardRef<WorkbenchHandle | null, WorkbenchProps>(
     const { Component: MainComponent } = useComponent(workbenchMainAreaExtensionPoint);
     let main = <MainComponent editingContextId={editingContextId} readOnly={readOnly} />;
 
-    const { setSelection } = useSelection();
     const onRepresentationClick = (representation: RepresentationMetadata) => {
       setSelection({ entries: [{ id: representation.id }] });
     };
