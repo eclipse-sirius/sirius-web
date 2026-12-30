@@ -14,6 +14,7 @@ import { memo, useMemo, useEffect } from 'react';
 import { MultiLabelEdgeData } from '../MultiLabelEdge.types';
 import { Edge, BaseEdge, XYPosition } from '@xyflow/react';
 import { useTheme } from '@mui/material/styles';
+import { useDiagramDescription } from '../../../contexts/useDiagramDescription';
 import { useStore } from '../../../representation/useStore';
 import { buildCrossingDashArray } from '../crossings/buildCrossingDashArray';
 import { BendPoint } from '../BendPoint';
@@ -40,6 +41,7 @@ export const MultiLabelObliqueEditableEdge = memo(
     bendingPoints,
   }: MultiLabelObliqueEditableEdgeProps<Edge<MultiLabelEdgeData>>) => {
     const faded = !!data?.faded;
+    const { diagramDescription } = useDiagramDescription();
     const theme = useTheme();
     const { setEdges } = useStore();
 
@@ -134,6 +136,7 @@ export const MultiLabelObliqueEditableEdge = memo(
       <>
         <BaseEdge
           id={id}
+          data-description-id={diagramDescription.debug ? data?.descriptionId : undefined}
           path={edgePath}
           style={edgeStyle}
           markerEnd={selected ? `${markerEnd?.slice(0, markerEnd.length - 2)}--selected')` : markerEnd}

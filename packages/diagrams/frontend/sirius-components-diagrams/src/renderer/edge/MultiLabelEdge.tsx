@@ -15,6 +15,7 @@ import { getCSSColor } from '@eclipse-sirius/sirius-components-core';
 import { Theme, useTheme } from '@mui/material/styles';
 import { BaseEdge, Edge } from '@xyflow/react';
 import { memo, useEffect, useMemo } from 'react';
+import { useDiagramDescription } from '../../contexts/useDiagramDescription';
 import { useStore } from '../../representation/useStore';
 import { DraggableEdgeLabels } from './DraggableEdgeLabels';
 import { MultiLabelEdgeData, MultiLabelEdgeProps } from './MultiLabelEdge.types';
@@ -58,6 +59,7 @@ export const MultiLabelEdge = memo(
     svgPathString,
   }: MultiLabelEdgeProps<Edge<MultiLabelEdgeData>>) => {
     const faded = !!data?.faded;
+    const { diagramDescription } = useDiagramDescription();
     const theme = useTheme();
     const { setEdges } = useStore();
     const baseEdgeStyle = useMemo(() => multiLabelEdgeStyle(theme, style, selected, faded), [style, selected, faded]);
@@ -103,6 +105,7 @@ export const MultiLabelEdge = memo(
       <>
         <BaseEdge
           id={id}
+          data-description-id={diagramDescription.debug ? data?.descriptionId : undefined}
           path={svgPathString}
           style={edgeStyle}
           markerEnd={selected ? `${markerEnd?.slice(0, markerEnd.length - 2)}--selected')` : markerEnd}

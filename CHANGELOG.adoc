@@ -90,6 +90,8 @@ A new `configuration-properties` page has been added in the `getting-module`.
 - https://github.com/eclipse-sirius/sirius-web/issues/7283[#7283] [sirius-web] Allow applications to specify the default expanded depth of the _Views_ view with `ViewsExplorerViewConfiguration`.
 - https://github.com/eclipse-sirius/sirius-web/issues/2161[#2161] [form] Improves flexbox customization possibilities by adding the following CSS properties:
 `margin`, `padding`, `gap`, `alignItems` and `justifyContent`, including their preview in the form description editor.
+- [enh] [diagram] Expose node and edge description IDs through `data-description-id` when `sirius.components.diagram.debug=true`.
+The `useDiagramDescription` hook is now exported so custom renderers can expose the same attribute.
 
 
 

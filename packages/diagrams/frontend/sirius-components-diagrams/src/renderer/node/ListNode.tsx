@@ -15,6 +15,7 @@ import { getCSSColor } from '@eclipse-sirius/sirius-components-core';
 import { Theme, useTheme } from '@mui/material/styles';
 import { Node, NodeProps } from '@xyflow/react';
 import { memo, useMemo } from 'react';
+import { useDiagramDescription } from '../../contexts/useDiagramDescription';
 
 import { ActionsContainer } from '../actions/ActionsContainer';
 import { useConnectionLineNodeStyle } from '../connector/useConnectionLineNodeStyle';
@@ -66,6 +67,7 @@ export const ListNode: NodeComponentsMap['listNode'] = memo(
     height,
   }: NodeProps<Node<ListNodeData>>) => {
     const theme = useTheme();
+    const { diagramDescription } = useDiagramDescription();
     const { onDrop, onDragOver } = useDrop();
     const { style: connectionFeedbackStyle } = useConnectorNodeStyle(id, data.nodeDescription.id);
     const { style: dropFeedbackStyle } = useDropNodeStyle(
@@ -105,7 +107,8 @@ export const ListNode: NodeComponentsMap['listNode'] = memo(
           data-svg={data.isListChild ? 'rect:compartment' : 'rect'}
           onDragOver={onDragOver}
           onDrop={handleOnDrop}
-          data-testid={`List - ${data?.insideLabel?.text}`}>
+          data-testid={`List - ${data?.insideLabel?.text}`}
+          data-description-id={diagramDescription.debug ? data.descriptionId : undefined}>
           <DecoratorContainer decorators={data.decorators} />
           {actionsSection}
           {data.insideLabel ? (

@@ -21,6 +21,7 @@ import {
   Resizer,
   useConnectionLineNodeStyle,
   useConnectorNodeStyle,
+  useDiagramDescription,
   useDrop,
   useDropNodeStyle,
   useRefreshConnectionHandles,
@@ -69,6 +70,7 @@ export const EllipseNode: NodeComponentsMap['ellipseNode'] = memo(
     height,
   }: NodeProps<Node<EllipseNodeData>>) => {
     const theme = useTheme();
+    const { diagramDescription } = useDiagramDescription();
     const { onDrop, onDragOver } = useDrop();
     const { style: connectionFeedbackStyle } = useConnectorNodeStyle(id, data.nodeDescription.id);
     const { style: dropFeedbackStyle } = useDropNodeStyle(
@@ -98,7 +100,8 @@ export const EllipseNode: NodeComponentsMap['ellipseNode'] = memo(
           data-svg="rect"
           onDragOver={onDragOver}
           onDrop={handleOnDrop}
-          data-testid={`Ellipse - ${data?.insideLabel?.text}`}>
+          data-testid={`Ellipse - ${data?.insideLabel?.text}`}
+          data-description-id={diagramDescription.debug ? data.descriptionId : undefined}>
           <DecoratorContainer decorators={data.decorators}></DecoratorContainer>
           {data.insideLabel ? <Label diagramElementId={id} label={data.insideLabel} faded={data.faded} /> : null}
           {!!selected && width && height ? (
