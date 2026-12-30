@@ -87,6 +87,7 @@ export const TreeItemContextMenu = ({
         open={!!menuAnchor}
         anchorEl={menuAnchor}
         placement="right-start"
+        sx={{ zIndex: (theme) => theme.zIndex.modal - 1 }}
         popperRef={popperInstanceRef}
         modifiers={[
           {
