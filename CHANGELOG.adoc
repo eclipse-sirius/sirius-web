@@ -99,6 +99,7 @@ A new `configuration-properties` page has been added in the `getting-module`.
 - [test] Add some tests to ensure the consistency of the checkstyle, classpath and project configuration across the codebase.
 - [test] Add some tests to ensure the consistency of the checkstyle, classpath, settings and project configuration across the codebase.
 - [test] Add some tests to ensure the consistency of the metadata of our npm packages.
+- [doc] Document how to contribute a workbench view.
 
 
 

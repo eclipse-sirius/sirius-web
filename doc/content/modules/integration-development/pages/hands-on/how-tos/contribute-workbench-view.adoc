@@ -1,0 +1,107 @@
+= Contribute a workbench view
+
+A workbench view is a React component that appears in the left or right side panel of the workbench.
+To contribute one, register the component in the frontend and include its ID in the backend workbench configuration for the editing contexts where it should be available.
+This example adds a *Summary* view to the right panel.
+
+== Register the view in the frontend
+
+Implement a component that forwards a `WorkbenchViewHandle` ref and receives `WorkbenchViewComponentProps`.
+Use `editingContextId` to load context-specific data and `readOnly` to control editing actions.
+`ViewAccordion` provides the standard collapsible header.
+
+[source,tsx]
+----
+import {
+  ExtensionRegistry,
+  ViewAccordion,
+  ViewAccordionContent,
+  workbenchViewContributionExtensionPoint,
+  type WorkbenchViewComponentProps,
+  type WorkbenchViewHandle,
+} from '@eclipse-sirius/sirius-components-core';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import { forwardRef } from 'react';
+
+const viewId = 'example-summary';
+const title = 'Summary';
+
+const SummaryView = forwardRef<WorkbenchViewHandle, WorkbenchViewComponentProps>(
+  ({ id, editingContextId }, _ref) => (
+    <ViewAccordion id={id} title={title}>
+      <ViewAccordionContent>Editing context: {editingContextId}</ViewAccordionContent>
+    </ViewAccordion>
+  )
+);
+
+export const summaryRegistry = new ExtensionRegistry();
+summaryRegistry.putData(workbenchViewContributionExtensionPoint, {
+  identifier: 'example-workbench-views',
+  data: [{ id: viewId, title, icon: <InfoOutlinedIcon />, component: SummaryView }],
+});
+----
+
+Pass `summaryRegistry` to `SiriusWebApplication` through its `extensionRegistry` prop.
+If your application already has a contribution registry, merge the new registry into it with `ExtensionRegistry.addAll`.
+Use an `extensionRegistryMergeStrategy` that concatenates the arrays for `workbenchViewContributionExtensionPoint` so built-in views remain available.
+Use the contribution's `id` in the backend configuration. The registry entry's `identifier` identifies the array of contributions.
+
+The example has no view-specific state or selection behavior.
+For a view that shares state through the workbench URL, expose a handle with `useImperativeHandle`, return serializable state from `getWorkbenchViewConfiguration()`, and restore it from `initialConfiguration`.
+The handle's `applySelection` can be a callback that applies a workbench selection to the view, or `null`.
+
+== Choose a backend extension point
+
+The GraphQL field `EditingContext.workbenchConfiguration` obtains the base layout from `IWorkbenchConfigurationProvider#getWorkbenchConfiguration(String editingContextId)`.
+The standard provider selects the first `IWorkbenchConfigurationProviderDelegate` whose `canHandle(editingContextId)` returns `true`.
+It falls back to `IDefaultWorkbenchConfigurationProvider` when no delegate matches.
+The data fetcher then applies each `IWorkbenchConfigurationCustomizer` in Spring injection order, passing the result of each customizer to the next.
+These interfaces are in `org.eclipse.sirius.components.collaborative.workbenchconfiguration.api`.
+
+* Implement `IWorkbenchConfigurationCustomizer` to add or change a view in the selected layout. This also works for layouts supplied by delegates.
+* Implement `IWorkbenchConfigurationProviderDelegate` as a Spring bean to supply a complete layout for a group of editing contexts. Use `canHandle` to scope the delegate and return the main panel and all desired side panels from `getWorkbenchConfiguration`.
+* Supply your own `IWorkbenchConfigurationProvider` when the application needs to replace base layout selection globally. Configure Spring to select your bean for the data fetcher, for example with `@Primary`. The data fetcher still applies the customizers to its result.
+
+== Add the view to the right panel
+
+Register the following customizer as a Spring bean.
+It adds the view to existing right panels and preserves the main panel, the side panel's open state, and the order of the existing views.
+For a context-specific view, check the relevant capability using `editingContextId` and return the supplied configuration unchanged when the capability is absent.
+
+[source,java]
+----
+@Service
+public class SummaryWorkbenchConfigurationCustomizer implements IWorkbenchConfigurationCustomizer {
+    private static final String VIEW_ID = "example-summary";
+
+    @Override
+    public WorkbenchConfiguration customize(String editingContextId, WorkbenchConfiguration configuration) {
+        var panels = configuration.workbenchPanels().stream()
+                .map(this::addViewToRightPanel)
+                .toList();
+        return new WorkbenchConfiguration(configuration.mainPanel(), panels);
+    }
+
+    private WorkbenchSidePanelConfiguration addViewToRightPanel(WorkbenchSidePanelConfiguration panel) {
+        if (!"right".equals(panel.id()) || panel.views().stream().anyMatch(view -> VIEW_ID.equals(view.id()))) {
+            return panel;
+        }
+
+        var views = new ArrayList<>(panel.views());
+        views.add(new DefaultViewConfiguration(VIEW_ID, false));
+        return new WorkbenchSidePanelConfiguration(panel.id(), panel.isOpen(), views);
+    }
+}
+----
+
+Use the panel ID `left` or `right` to choose the side.
+The order of entries in the panel's view list determines their order in the workbench.
+`DefaultViewConfiguration(VIEW_ID, false)` makes the view available without initially activating it.
+Set the second argument to `true` to activate it by default. The panel's `isOpen` flag separately controls whether the panel starts open.
+
+== Verify the contribution
+
+Open a project with a fresh URL and select *Summary* from the right panel.
+If the view is missing, check that `EditingContext.workbenchConfiguration` contains `example-summary` in the expected panel and that the frontend registry contains a contribution with the same ID.
+If you scope the customizer to a capability, also open a project without that capability and confirm that the view is absent.
+A shared workbench URL can restore state for views already in the backend configuration.
