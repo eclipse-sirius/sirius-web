@@ -33,6 +33,10 @@ const projectEventSubscription = gql`
       ... on ProjectSemanticDataDeletionEventPayload {
         editingContextId
       }
+      ... on ProjectSemanticDataRenamedEventPayload {
+        editingContextId
+        newName
+      }
     }
   }
 `;

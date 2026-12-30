@@ -121,7 +121,7 @@ input ProjectEventInput {
   projectId: ID!
 }
 
-union ProjectEventPayload = ErrorPayload | ProjectRenamedEventPayload | ProjectSemanticDataDeletionEventPayload
+union ProjectEventPayload = ErrorPayload | ProjectRenamedEventPayload | ProjectSemanticDataDeletionEventPayload | ProjectSemanticDataRenamedEventPayload
 
 type ProjectRenamedEventPayload {
   id: ID!
@@ -132,6 +132,12 @@ type ProjectRenamedEventPayload {
 type ProjectSemanticDataDeletionEventPayload {
   id: ID!
   editingContextId: ID!
+}
+
+type ProjectSemanticDataRenamedEventPayload {
+  id: ID!
+  editingContextId: ID!
+  newName: String!
 }
 
 input RenameRepresentationInput {

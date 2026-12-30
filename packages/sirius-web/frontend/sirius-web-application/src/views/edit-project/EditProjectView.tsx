@@ -27,7 +27,7 @@ import {
   TreeToolBarContribution,
 } from '@eclipse-sirius/sirius-components-trees';
 import { RefObject, useEffect, useRef, useState } from 'react';
-import { Navigate, useParams, useSearchParams } from 'react-router-dom';
+import { generatePath, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { makeStyles } from 'tss-react/mui';
 import { ConfirmationDialogSettingsContextProvider } from '../../confirmationDialogSettings/ConfirmationDialogSettingsContext';
 import { EditProjectViewParams, EditProjectViewState, TreeToolBarProviderProps } from './EditProjectView.types';
@@ -63,6 +63,7 @@ export const EditProjectView = () => {
 const EditProjectViewContent = () => {
   const { projectId: rawProjectId, representationId } = useParams<EditProjectViewParams>();
   const { classes } = useEditProjectViewStyles();
+  const { search } = useLocation();
   const [urlSearchParams] = useSearchParams();
 
   const separatorIndex = rawProjectId.indexOf(PROJECT_ID_SEPARATOR);
@@ -142,6 +143,18 @@ const EditProjectViewContent = () => {
     payload.editingContextId === state.project?.currentEditingContext?.id
   ) {
     return <Navigate to={`/projects/${projectId}/edit`} replace />;
+  }
+
+  if (
+    payload?.__typename === 'ProjectSemanticDataRenamedEventPayload' &&
+    payload.editingContextId === state.project?.currentEditingContext?.id &&
+    payload.newName !== name
+  ) {
+    const pathname = generatePath('/projects/:projectId/edit/:representationId?', {
+      projectId: projectId + PROJECT_ID_SEPARATOR + payload.newName,
+      representationId,
+    });
+    return <Navigate to={{ pathname, search }} replace />;
   }
 
   const isMissing = !loading && (!data || !data.viewer.project || !data.viewer.project.currentEditingContext);

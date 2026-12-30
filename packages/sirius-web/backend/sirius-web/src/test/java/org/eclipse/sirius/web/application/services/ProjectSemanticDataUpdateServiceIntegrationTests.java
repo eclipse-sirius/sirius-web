@@ -14,8 +14,15 @@ package org.eclipse.sirius.web.application.services;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.jayway.jsonpath.JsonPath;
+
+import java.time.Duration;
+import java.util.Map;
+import java.util.UUID;
+
 import org.eclipse.sirius.components.events.ICause;
 import org.eclipse.sirius.web.AbstractIntegrationTests;
+import org.eclipse.sirius.web.application.project.dto.ProjectEventInput;
 import org.eclipse.sirius.web.core.domain.results.Failure;
 import org.eclipse.sirius.web.core.domain.results.Success;
 import org.eclipse.sirius.web.data.MultiEditingContextFlowIdentifiers;
@@ -27,6 +34,7 @@ import org.eclipse.sirius.web.projects.semanticdata.domain.services.api.IProject
 import org.eclipse.sirius.web.projects.semanticdata.domain.services.api.IProjectSemanticDataUpdateService;
 import org.eclipse.sirius.web.services.api.IDomainEventCollector;
 import org.eclipse.sirius.web.tests.data.GivenSiriusWebServer;
+import org.eclipse.sirius.web.tests.graphql.ProjectEventSubscriptionRunner;
 import org.eclipse.sirius.web.tests.services.api.IGivenInitialServerState;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -36,6 +44,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.data.jdbc.core.mapping.AggregateReference;
 import org.springframework.test.context.transaction.TestTransaction;
 import org.springframework.transaction.annotation.Transactional;
+import reactor.test.StepVerifier;
 
 /**
  * Integration tests of the project semantic data update service.
@@ -51,6 +60,9 @@ public class ProjectSemanticDataUpdateServiceIntegrationTests extends AbstractIn
     private static final String SECONDARY_NAME = "main2";
 
     private static final String RENAMED_NAME = "renamed";
+
+    @Autowired
+    private ProjectEventSubscriptionRunner projectEventSubscriptionRunner;
 
     @Autowired
     private IProjectSemanticDataUpdateService projectSemanticDataUpdateService;
@@ -114,6 +126,44 @@ public class ProjectSemanticDataUpdateServiceIntegrationTests extends AbstractIn
                     assertThat(event.createdOn()).isEqualTo(event.projectSemanticData().getLastModifiedOn());
                     assertThat(event.projectSemanticData().getName()).isEqualTo(RENAMED_NAME);
                 });
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given a project subscription, when a branch is renamed, then clients receive its editing context identifier and new name")
+    public void givenProjectSubscriptionWhenBranchIsRenamedThenClientsReceiveItsEditingContextIdAndNewName() {
+        AggregateReference<Project, String> project = AggregateReference.to(MultiEditingContextFlowIdentifiers.PROJECT_ID);
+        var secondaryEditingContextId = this.projectSemanticDataSearchService.findByProjectIdAndName(project, SECONDARY_NAME)
+                .map(ProjectSemanticData::getSemanticData)
+                .map(AggregateReference::getId)
+                .orElseThrow().toString();
+        var subscription = this.projectEventSubscriptionRunner.runToSpecification(new ProjectEventInput(UUID.randomUUID(), project.getId()));
+        assertThat(subscription.errors()).isEmpty();
+
+        StepVerifier.create(subscription.flux())
+                .then(() -> {
+                    var causeId = UUID.randomUUID();
+                    var result = this.projectSemanticDataUpdateService.renameProjectSemanticData(
+                            () -> causeId, project.getId(), SECONDARY_NAME, " renamed ");
+                    assertThat(result).isInstanceOf(Success.class);
+                    TestTransaction.flagForCommit();
+                    TestTransaction.end();
+                    TestTransaction.start();
+                })
+                .consumeNextWith(response -> {
+                    var json = JsonPath.parse((String) response);
+                    assertThat(json.<Map<String, Object>>json()).doesNotContainKey("errors");
+                    assertThat(json.read("$.data.projectEvent.__typename", String.class)).isEqualTo("ProjectSemanticDataRenamedEventPayload");
+                    assertThat(json.read("$.data.projectEvent.editingContextId", String.class)).isEqualTo(secondaryEditingContextId);
+                    assertThat(json.read("$.data.projectEvent.newName", String.class)).isEqualTo(RENAMED_NAME);
+                    var eventId = json.read("$.data.projectEvent.id", String.class);
+                    assertThat(this.domainEventCollector.getDomainEvents())
+                            .filteredOn(ProjectSemanticDataNameUpdatedEvent.class::isInstance)
+                            .singleElement()
+                            .satisfies(event -> assertThat(eventId).isEqualTo(event.id().toString()));
+                })
+                .thenCancel()
+                .verify(Duration.ofSeconds(10));
     }
 
     @Test

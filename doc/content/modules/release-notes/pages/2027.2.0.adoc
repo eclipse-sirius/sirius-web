@@ -34,7 +34,8 @@
 
 - New diagram descriptions in studios now include their required default style.
 - Fix an issue where creation handles were not aligned with their node or edge owner when an Arrange All action was triggered.
-- When the branch currently open in a project is deleted, the workbench automatically switches to `main`.
+- When the project semantic data currently open in a project is deleted, the workbench automatically switches to `main`.
+- When a project semantic data is renamed, the workbench updates the URL in each tab open on it.
 
 
 == New features

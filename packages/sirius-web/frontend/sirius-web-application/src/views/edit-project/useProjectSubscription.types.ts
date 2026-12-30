@@ -39,6 +39,7 @@ export interface GQLProjectEventInput {
 export type GQLProjectEventPayload =
   | GQLProjectRenamedEventPayload
   | GQLProjectSemanticDataDeletionEventPayload
+  | GQLProjectSemanticDataRenamedEventPayload
   | GQLErrorPayload;
 
 export interface GQLProjectRenamedEventPayload {
@@ -50,6 +51,12 @@ export interface GQLProjectRenamedEventPayload {
 export interface GQLProjectSemanticDataDeletionEventPayload {
   __typename: 'ProjectSemanticDataDeletionEventPayload';
   editingContextId: string;
+}
+
+export interface GQLProjectSemanticDataRenamedEventPayload {
+  __typename: 'ProjectSemanticDataRenamedEventPayload';
+  editingContextId: string;
+  newName: string;
 }
 
 export interface GQLErrorPayload {
