@@ -14,6 +14,7 @@
 import { useTheme } from '@mui/material/styles';
 import { BaseEdge, Edge } from '@xyflow/react';
 import { memo, useContext, useMemo } from 'react';
+import { useDiagramDescription } from '../../../contexts/useDiagramDescription';
 import { EdgeGeometryContext } from '../../../contexts/EdgeGeometryContext';
 import { EdgeGeometryContextValue } from '../../../contexts/EdgeGeometryContext.types';
 import { useConnectorEdgeStyle } from '../../connector/useConnectorEdgeStyle';
@@ -39,6 +40,7 @@ export const MultiLabelRectilinearEditableEdge = memo(
     geometry,
   }: MultiLabelEditableEdgeProps<Edge<MultiLabelEdgeData>>) => {
     const faded = !!data?.faded;
+    const { diagramDescription } = useDiagramDescription();
     const { onDragStart, onBendingPointDrag, onBendingPointDragStop, onTemporaryLineDrag, onTemporaryLineDragStop } =
       useContext<EdgeGeometryContextValue>(EdgeGeometryContext);
     const theme = useTheme();
@@ -80,6 +82,7 @@ export const MultiLabelRectilinearEditableEdge = memo(
       <>
         <BaseEdge
           id={id}
+          data-description-id={diagramDescription.debug ? data?.descriptionId : undefined}
           path={edgePath}
           style={strokeStyle}
           className={`target_handle_${targetPosition} source_handle_${sourcePosition}`}

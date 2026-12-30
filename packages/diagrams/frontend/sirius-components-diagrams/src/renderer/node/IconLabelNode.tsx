@@ -14,6 +14,7 @@
 import { Theme, useTheme } from '@mui/material/styles';
 import { Node, NodeProps } from '@xyflow/react';
 import { memo, useMemo } from 'react';
+import { useDiagramDescription } from '../../contexts/useDiagramDescription';
 import { Label } from '../Label';
 import { useConnectionLineNodeStyle } from '../connector/useConnectionLineNodeStyle';
 import { useConnectorNodeStyle } from '../connector/useConnectorNodeStyle';
@@ -58,6 +59,7 @@ export const IconLabelNode: NodeComponentsMap['iconLabelNode'] = memo(
     height,
   }: NodeProps<Node<IconLabelNodeData>>) => {
     const theme = useTheme();
+    const { diagramDescription } = useDiagramDescription();
     const { onDrop, onDragOver } = useDrop();
     const { style: connectionFeedbackStyle } = useConnectorNodeStyle(id, data.nodeDescription.id);
     const { style: dropFeedbackStyle } = useDropNodeStyle(
@@ -89,7 +91,8 @@ export const IconLabelNode: NodeComponentsMap['iconLabelNode'] = memo(
         data-svg="rect"
         onDragOver={onDragOver}
         onDrop={handleOnDrop}
-        data-testid={`IconLabel - ${data?.insideLabel?.text}`}>
+        data-testid={`IconLabel - ${data?.insideLabel?.text}`}
+        data-description-id={diagramDescription.debug ? data.descriptionId : undefined}>
         <DecoratorContainer decorators={data.decorators} />
         {data.insideLabel ? <Label diagramElementId={id} label={data.insideLabel} faded={data.faded} /> : null}
         {selected && width && height ? (

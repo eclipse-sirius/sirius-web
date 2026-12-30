@@ -15,6 +15,7 @@ import { ServerContext, ServerContextValue, getCSSColor } from '@eclipse-sirius/
 import { Theme, useTheme } from '@mui/material/styles';
 import { Node, NodeProps } from '@xyflow/react';
 import React, { memo, useContext, useMemo } from 'react';
+import { useDiagramDescription } from '../../contexts/useDiagramDescription';
 import { BorderNodePosition } from '../DiagramRenderer.types';
 import { ActionsContainer } from '../actions/ActionsContainer';
 import { useConnectionLineNodeStyle } from '../connector/useConnectionLineNodeStyle';
@@ -122,6 +123,7 @@ export const FreeFormNode: NodeComponentsMap['freeFormNode'] = memo(
     height,
   }: NodeProps<Node<FreeFormNodeData>>) => {
     const { httpOrigin } = useContext<ServerContextValue>(ServerContext);
+    const { diagramDescription } = useDiagramDescription();
 
     const theme = useTheme();
     const { onDrop, onDragOver } = useDrop();
@@ -177,7 +179,8 @@ export const FreeFormNode: NodeComponentsMap['freeFormNode'] = memo(
           className="custom-drag-handle"
           onDragOver={onDragOver}
           onDrop={handleOnDrop}
-          data-testid={`FreeForm - ${data?.targetObjectLabel}`}>
+          data-testid={`FreeForm - ${data?.targetObjectLabel}`}
+          data-description-id={diagramDescription.debug ? data.descriptionId : undefined}>
           <div data-svg="image" style={{ ...backgroundStyle }} />
           <DecoratorContainer decorators={data.decorators} />
           {actionsSection}
