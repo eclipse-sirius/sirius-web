@@ -36,6 +36,7 @@ To preserve the previous layout, set both required fields, `alignItems` and `jus
 - New diagram descriptions in studios now include their required default style.
 - Fix an issue where creation handles were not aligned with their node or edge owner when an Arrange All action was triggered.
 - When the branch currently open in a project is deleted, the workbench automatically switches to `main`.
+- Fix an issue where the distribute spacing tools could misplace some nodes when four or more nodes were selected.
 
 
 == New features
