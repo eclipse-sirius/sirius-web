@@ -163,6 +163,7 @@ export const Label = memo(({ diagramElementId, label, faded, width, height }: La
     ) : (
       <div
         ref={labelElementRef}
+        data-svg={label.contentStyle.background ? 'rect' : undefined}
         data-id={`${label.id}-content`}
         data-testid={`Label content - ${label.text}`}
         style={labelContentStyle(theme, label, width, height)}>
