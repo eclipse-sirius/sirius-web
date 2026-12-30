@@ -1,0 +1,28 @@
+= {views-view}
+
+include::ROOT:partial$before-you-start-experimental-all.adoc[]
+
+Open *{views-view}* in the left panel of the xref:features/workbench.adoc[{workbench}] to browse the representations in your project.
+Use it when you know which diagram or table you want to open but do not know which model element owns it.
+
+== Find a representation
+
+. Expand a representation *kind*, such as `DIAGRAM` or `TABLE`.
+. Expand a *description* to see the representations created from it.
+. Click the name of a representation to open it in the editor.
+
+The number next to each group tells you how many representations it contains.
+
+If the project has no representations, the panel displays _No representation available_.
+
+== Filter the tree
+
+Click inside the tree and press *Ctrl+F* (*Cmd+F* on macOS) to open the filter bar.
+Type part of a name to highlight matches in the expanded tree.
+Enable the filter in the bar to hide unrelated entries.
+Close the bar to clear the filter.
+
+== Locate the selected representation
+
+If you have already selected a representation in the xref:features/explorer-view.adoc[{explorer-view}], click the target icon in the *{views-view}* toolbar.
+The tree expands the corresponding kind and description to reveal the selected representation.

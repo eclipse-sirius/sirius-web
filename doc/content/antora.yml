@@ -34,6 +34,7 @@ asciidoc:
 
     details-view: "Details View"
     explorer-view: "Explorer View"
+    views-view: "Views"
     explorer-filter-bar: "Explorer Filter Bar"
     explorer-menu: "Explorer Contextual Menu"
     query-view: "Query View"

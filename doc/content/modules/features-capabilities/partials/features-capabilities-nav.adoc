@@ -5,6 +5,7 @@
 ** Workbench views
 *** xref:features-capabilities:features/workbench.adoc[]
 *** xref:features-capabilities:features/explorer-view.adoc[]
+*** xref:features-capabilities:features/views-view.adoc[]
 *** xref:features-capabilities:features/details-view.adoc[]
 *** xref:features-capabilities:features/related-elements-view.adoc[]
 *** xref:features-capabilities:features/representations-view.adoc[]
