@@ -266,6 +266,25 @@ a|image::contextual-palette-make-same-size.png[Make same size]
 | Sets all selected elements to have the same width and/or height as the last selected one.
 |===
 
+===== Distribute Elements Evenly
+
+Use the *Distribute* tools to get the same gap between several elements, for example in a column of nodes:
+
+. Move the first and the last elements to their final positions, since they define the space to fill.
+. Select at least three elements which have the same container.
+. Right-click one of them, open the *Layout* section, then select *Distribute vertical spacing* or *Distribute horizontal spacing*.
+
+The elements in between are moved along the chosen direction only.
+The tool makes the gaps equal, not the distances between the centers, so it also works with elements of different sizes.
+Combine it with an alignment tool such as *Align left* to get a regular column.
+
+[NOTE]
+====
+* The tool has no effect with fewer than three elements, or if the elements do not have the same container.
+* Pinned elements are not moved.
+If one of the elements in between is pinned, the gaps can be different and another element can be moved to the other side of it.
+====
+
 === Alignment helpers and auto-sizing
 
 The toolbar offers visual aids for precise positioning:
