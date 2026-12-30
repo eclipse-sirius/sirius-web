@@ -2,6 +2,7 @@
 
 {product} is itself an application built on top of Sirius Components.
 You can customize many aspects of the UI by contributing components to its extension points.
+To add a view to a workbench side panel, see xref:integration-development:hands-on/how-tos/contribute-workbench-view.adoc[].
 
 == Palette tool extension point
 
