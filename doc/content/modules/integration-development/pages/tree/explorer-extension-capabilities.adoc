@@ -99,3 +99,14 @@ A delegate that handles an object owns the complete rename behavior for it.
 
 `IExplorerLabelService` and `IExplorerLabelServiceDelegate` do not control the text displayed by a tree item.
 The displayed label is provided by the core label service (`ILabelService`).
+
+== Supporting search in a custom Explorer description
+
+When a user enables the filter button and enters text, the Explorer sends the text as `searchedValue` in the subscription's `representationId`.
+`TreeService` exposes it to the tree description through `TreeRenderer.SEARCHED_VALUE`.
+Custom tree event processor factories must call `searchedValue(...)` on the `TreeCreationParameters` builder.
+Pass the search text or an empty string if the tree does not support text filtering.
+After rendering, `ITreeLabelFilter` filters the resulting tree.
+The default implementation keeps items whose labels contain the search text, ignoring case, and the ancestors of those items.
+
+If the children provider returns an empty list for a collapsed branch, the filter cannot find matches inside it.

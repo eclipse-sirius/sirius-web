@@ -21,7 +21,9 @@
 
 === Breaking changes
 
-
+- https://github.com/eclipse-sirius/sirius-web/issues/6991[#6991] [tree] Custom tree event processor factories must now call `TreeCreationParameters.Builder.searchedValue(String)` before `build()`.
+Pass an empty string to disable text filtering.
+Applications that instantiate `TreeService` directly must also provide an `ITreeLabelFilter`.
 
 
 === Dependency update
@@ -52,7 +54,7 @@
 
 === New Features
 
-
+- https://github.com/eclipse-sirius/sirius-web/issues/6991[#6991] [tree] The Explorer text filter now searches inside the whole tree when the filter button inside the filter is activated.
 
 
 === Improvements
