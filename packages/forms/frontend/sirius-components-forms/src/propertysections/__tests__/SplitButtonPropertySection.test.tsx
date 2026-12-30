@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2025 Obeo.
+ * Copyright (c) 2024, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -23,7 +23,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-const mockEnqueue = vi.fn<[string, MessageOptions?], void>();
+const mockEnqueue = vi.fn<(body: string, options?: MessageOptions) => void>();
 
 const toastContextMock: ToastContextValue = {
   enqueueSnackbar: mockEnqueue,

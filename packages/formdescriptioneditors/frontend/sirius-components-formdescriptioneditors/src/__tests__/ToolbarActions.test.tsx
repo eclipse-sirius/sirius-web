@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2022, 2025 Obeo.
+ * Copyright (c) 2022, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -34,7 +34,7 @@ import { ToolbarActions } from '../ToolbarActions';
 import { FormDescriptionEditorContext } from '../hooks/FormDescriptionEditorContext';
 import { DataTransfer } from './DataTransfer';
 
-crypto.randomUUID = vi.fn(() => '48be95fc-3422-45d3-b1f9-d590e847e9e1');
+crypto.randomUUID = vi.fn<typeof crypto.randomUUID>(() => '48be95fc-3422-45d3-b1f9-d590e847e9e1');
 
 afterEach(() => {
   cleanup();
@@ -43,6 +43,7 @@ afterEach(() => {
 
 const successPayload: GQLSuccessPayload = {
   __typename: 'SuccessPayload',
+  messages: [],
   id: '48be95fc-3422-45d3-b1f9-d590e847e9e1',
 };
 
@@ -141,6 +142,8 @@ test('add ToolbarAction by clicking on the Add Toolbar Action button', async () 
     label: 'ToolbarAction1',
     iconURL: [],
     __typename: 'ToolbarAction',
+    hasHelpText: false,
+    readOnly: false,
     diagnostics: [],
     buttonLabel: 'ToolbarAction1',
     imageURL: null,
@@ -159,6 +162,7 @@ test('add ToolbarAction by clicking on the Add Toolbar Action button', async () 
     id: 'group1',
     displayMode: 'LIST',
     __typename: 'Group',
+    borderStyle: { color: null, lineStyle: 'solid', size: 1, radius: 0 },
     label: 'group1',
     widgets: [],
     toolbarActions: [toolbarAction],
@@ -213,6 +217,8 @@ test('delete the ToolbarAction from the ToolbarActions', async () => {
     label: 'ToolbarAction1',
     iconURL: [],
     __typename: 'ToolbarAction',
+    hasHelpText: false,
+    readOnly: false,
     diagnostics: [],
     buttonLabel: 'ToolbarAction1',
     imageURL: null,
@@ -231,6 +237,8 @@ test('delete the ToolbarAction from the ToolbarActions', async () => {
     label: 'ToolbarAction2',
     iconURL: [],
     __typename: 'ToolbarAction',
+    hasHelpText: false,
+    readOnly: false,
     diagnostics: [],
     buttonLabel: 'ToolbarAction2',
     imageURL: null,
@@ -249,6 +257,7 @@ test('delete the ToolbarAction from the ToolbarActions', async () => {
     id: 'group1',
     displayMode: 'LIST',
     __typename: 'Group',
+    borderStyle: { color: null, lineStyle: 'solid', size: 1, radius: 0 },
     label: 'group1',
     widgets: [],
     toolbarActions: [toolbarAction1, toolbarAction2],
@@ -305,6 +314,8 @@ test('move the existing ToolbarAction from/into the drop area', async () => {
     label: 'ToolbarAction1',
     iconURL: [],
     __typename: 'ToolbarAction',
+    hasHelpText: false,
+    readOnly: false,
     diagnostics: [],
     buttonLabel: 'ToolbarAction1',
     imageURL: null,
@@ -323,6 +334,8 @@ test('move the existing ToolbarAction from/into the drop area', async () => {
     label: 'ToolbarAction2',
     iconURL: [],
     __typename: 'ToolbarAction',
+    hasHelpText: false,
+    readOnly: false,
     diagnostics: [],
     buttonLabel: 'ToolbarAction2',
     imageURL: null,
@@ -341,6 +354,7 @@ test('move the existing ToolbarAction from/into the drop area', async () => {
     id: 'group1',
     displayMode: 'LIST',
     __typename: 'Group',
+    borderStyle: { color: null, lineStyle: 'solid', size: 1, radius: 0 },
     label: 'group1',
     widgets: [],
     toolbarActions: [toolbarAction1, toolbarAction2],
@@ -399,6 +413,8 @@ test('move the existing ToolbarAction from/into the drop area located at the end
     label: 'ToolbarAction1',
     iconURL: [],
     __typename: 'ToolbarAction',
+    hasHelpText: false,
+    readOnly: false,
     diagnostics: [],
     buttonLabel: 'ToolbarAction1',
     imageURL: null,
@@ -417,6 +433,8 @@ test('move the existing ToolbarAction from/into the drop area located at the end
     label: 'ToolbarAction2',
     iconURL: [],
     __typename: 'ToolbarAction',
+    hasHelpText: false,
+    readOnly: false,
     diagnostics: [],
     buttonLabel: 'ToolbarAction2',
     imageURL: null,
@@ -435,6 +453,7 @@ test('move the existing ToolbarAction from/into the drop area located at the end
     id: 'group1',
     displayMode: 'LIST',
     __typename: 'Group',
+    borderStyle: { color: null, lineStyle: 'solid', size: 1, radius: 0 },
     label: 'group1',
     widgets: [],
     toolbarActions: [toolbarAction1, toolbarAction2],
@@ -493,6 +512,8 @@ test('add ToolbarAction by clicking on the Add Toolbar Action button for a page'
     label: 'ToolbarAction1',
     iconURL: [],
     __typename: 'ToolbarAction',
+    hasHelpText: false,
+    readOnly: false,
     diagnostics: [],
     buttonLabel: 'ToolbarAction1',
     imageURL: null,

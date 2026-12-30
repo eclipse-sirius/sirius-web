@@ -19,7 +19,7 @@ import {
   ListNode,
 } from '@lexical/list';
 import { $convertFromMarkdownString } from '@lexical/markdown';
-import { $createParagraphNode, $createTextNode, $getRoot, $isTextNode, createEditor } from 'lexical';
+import { $createParagraphNode, $createTextNode, $getRoot, $isElementNode, $isTextNode, createEditor } from 'lexical';
 import { expect, test } from 'vitest';
 import { registerMarkdownChecklistTransformer } from '../MarkdownChecklistTransformer';
 import { markdownTransformers } from '../MarkdownTransformers';
@@ -64,7 +64,7 @@ test('should turn a corrected checklist marker into a checklist without remounti
   editor.update(
     () => {
       const paragraph = $getRoot().getFirstChild();
-      const textNode = paragraph?.getFirstChild();
+      const textNode = $isElementNode(paragraph) ? paragraph.getFirstChild() : null;
       if ($isTextNode(textNode)) {
         textNode.spliceText(1, 0, ' ', true);
       }
@@ -74,7 +74,7 @@ test('should turn a corrected checklist marker into a checklist without remounti
   editor.update(
     () => {
       const paragraph = $getRoot().getFirstChild();
-      const textNode = paragraph?.getFirstChild();
+      const textNode = $isElementNode(paragraph) ? paragraph.getFirstChild() : null;
       if ($isTextNode(textNode)) {
         textNode.spliceText(3, 0, ' ', true);
       }
@@ -84,7 +84,7 @@ test('should turn a corrected checklist marker into a checklist without remounti
   editor.update(
     () => {
       const paragraph = $getRoot().getFirstChild();
-      const textNode = paragraph?.getFirstChild();
+      const textNode = $isElementNode(paragraph) ? paragraph.getFirstChild() : null;
       if ($isTextNode(textNode)) {
         textNode.spliceText(5, 0, ' ', true);
       }
@@ -144,7 +144,7 @@ test('should turn a corrected checklist marker in a bullet list into a checklist
   editor.update(
     () => {
       const list = $getRoot().getFirstChild();
-      const textNode = list?.getFirstChild()?.getFirstChild();
+      const textNode = $isListNode(list) ? list.getFirstChild<ListItemNode>()?.getFirstChild() : null;
       if ($isTextNode(textNode)) {
         textNode.spliceText(2, 0, ' ', true);
       }
@@ -154,7 +154,7 @@ test('should turn a corrected checklist marker in a bullet list into a checklist
   editor.update(
     () => {
       const list = $getRoot().getFirstChild();
-      const textNode = list?.getFirstChild()?.getFirstChild();
+      const textNode = $isListNode(list) ? list.getFirstChild<ListItemNode>()?.getFirstChild() : null;
       if ($isTextNode(textNode)) {
         textNode.spliceText(1, 0, ' ', true);
       }

@@ -23,11 +23,14 @@
     }
   },
   "scripts": {
-    "build-dev": "vite build --mode 'development' && tsc",
+    "build-dev": "vite build --mode 'development' && tsc && npm run typecheck-tests",
+    "typecheck-tests": "tsc --project tsconfig.tests.json",
     "build": "vite build && tsc",
     "format": "prettier --write \"src/**/*.{js,ts,tsx,css}\"",
     "format-lint": "prettier --list-different \"src/**/*.{js,ts,tsx,css}\"",
-    "publish:local": "yalc push"
+    "publish:local": "yalc push",
+    "test": "vitest --run --config vite.config.js",
+    "coverage": "vitest run --config vite.config.js --coverage"
   },
   "peerDependencies": {
     "@apollo/client": "3.14.1",

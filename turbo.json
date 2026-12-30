@@ -9,8 +9,12 @@
       "outputLogs": "errors-only"
     },
     "build": {
-      "dependsOn": ["format-lint", "^build"],
+      "dependsOn": ["format-lint", "^build", "typecheck-tests"],
       "outputs": ["dist/**"]
+    },
+    "typecheck-tests": {
+      "dependsOn": ["^build"],
+      "outputs": []
     },
     "test": {
       "dependsOn": ["build"]

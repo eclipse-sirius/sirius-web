@@ -119,7 +119,11 @@ npx turbo run build
 ----
 +
 
-NOTE: In order to run tests, use `npx turbo run coverage`
+NOTE: In order to run tests, use `npx turbo run coverage`.
+Both `build` and `build-dev` check the TypeScript types of unit tests and their fixtures, without emitting test declarations into the published packages.
+To run this check separately, use `npm run typecheck-tests`.
+When adding unit tests to another frontend package, add a `tsconfig.tests.json` extending its `tsconfig.json` with `noEmit: true`, `emitDeclarationOnly: false`, and `include: ["src/**/*"]`, and a `typecheck-tests` script running `tsc --project tsconfig.tests.json`.
+Also append `&& npm run typecheck-tests` to its `build-dev` script.
 +
 
 [WARNING]

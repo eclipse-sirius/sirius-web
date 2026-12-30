@@ -91,6 +91,7 @@ const ExplorerView = forwardRef<WorkbenchViewHandle, WorkbenchViewComponentProps
       () => {
         return {
           id,
+          applySelection: null,
           getWorkbenchViewConfiguration: () => {
             return {
               key: 'Value from the explorer',
@@ -139,6 +140,7 @@ const DetailsView = forwardRef<WorkbenchViewHandle, WorkbenchViewComponentProps>
       () => {
         return {
           id,
+          applySelection: null,
           getWorkbenchViewConfiguration: () => {
             return {};
           },

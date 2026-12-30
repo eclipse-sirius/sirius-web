@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2022, 2025 Obeo.
+ * Copyright (c) 2022, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -12,7 +12,7 @@
  *******************************************************************************/
 import { MockedProvider } from '@apollo/client/testing';
 import { cleanup, render } from '@testing-library/react';
-import { afterEach, expect, test, vi } from 'vitest';
+import { afterEach, assert, expect, test, vi } from 'vitest';
 import { ImagePropertySection } from '../ImagePropertySection';
 import { imageWithMaxWidth, imageWithNoMaxWidth } from './ImagePropertySection.data';
 
@@ -32,7 +32,9 @@ test('render image widget with maxWidth', () => {
       />
     </MockedProvider>
   );
-  const containerStyle = window.getComputedStyle(document.querySelectorAll('div[class$="container"]')[0]);
+  const container = document.querySelector('div[class$="container"]');
+  assert.isNotNull(container);
+  const containerStyle = window.getComputedStyle(container);
   expect(containerStyle.display).toEqual('grid');
   expect(containerStyle['grid-template-columns']).toEqual('minmax(auto, 42px)');
 });
@@ -48,7 +50,9 @@ test('render image widget without maxWidth', () => {
       />
     </MockedProvider>
   );
-  const containerStyle = window.getComputedStyle(document.querySelectorAll('div[class$="container"]')[0]);
+  const container = document.querySelector('div[class$="container"]');
+  assert.isNotNull(container);
+  const containerStyle = window.getComputedStyle(container);
   expect(containerStyle.display).toEqual('grid');
   expect(containerStyle['grid-template-columns']).toEqual('1fr');
 });
@@ -64,7 +68,9 @@ test('render image widget with help hint', () => {
       />
     </MockedProvider>
   );
-  const containerStyle = window.getComputedStyle(document.querySelectorAll('div[class$="container"]')[0]);
+  const container = document.querySelector('div[class$="container"]');
+  assert.isNotNull(container);
+  const containerStyle = window.getComputedStyle(container);
   expect(containerStyle.display).toEqual('grid');
   expect(containerStyle['grid-template-columns']).toEqual('minmax(auto, 42px)');
 });

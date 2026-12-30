@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2023, 2025 Obeo.
+ * Copyright (c) 2023, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -31,7 +31,7 @@ import { PageList } from '../PageList';
 import { FormDescriptionEditorContext } from '../hooks/FormDescriptionEditorContext';
 import { DataTransfer } from './DataTransfer';
 
-crypto.randomUUID = vi.fn(() => '48be95fc-3422-45d3-b1f9-d590e847e9e1');
+crypto.randomUUID = vi.fn<typeof crypto.randomUUID>(() => '48be95fc-3422-45d3-b1f9-d590e847e9e1');
 
 afterEach(() => {
   cleanup();
@@ -73,6 +73,7 @@ const TestContextProvider = ({ mocks, formDescriptionEditor, children }) => {
 
 const successPayload: GQLSuccessPayload = {
   __typename: 'SuccessPayload',
+  messages: [],
   id: '48be95fc-3422-45d3-b1f9-d590e847e9e1',
 };
 
