@@ -79,15 +79,21 @@ public class CursorBasedNavigationServices {
             if (cursorIndex >= 0) {
                 if ("NEXT".equals(direction)) {
                     int startIndex = cursorIndex + 1;
+                    if (startIndex == objects.size() && size > 0) {
+                        // The rows after the cursor were removed. Show the last available page.
+                        startIndex = Math.max(objects.size() - size, 0);
+                    }
                     int endIndex = Math.min(startIndex + size, objects.size());
                     subList = objects.subList(startIndex, endIndex);
-                    hasPrevious = cursorIndex > 0;
+                    hasPrevious = startIndex > 0;
                     hasNext = endIndex < objects.size();
                 } else if ("PREV".equalsIgnoreCase(direction)) {
                     int startIndex = Math.max(cursorIndex - size, 0);
-                    subList = objects.subList(startIndex, cursorIndex);
+                    // If the rows before the cursor were removed, show the first available page.
+                    int endIndex = cursorIndex == 0 && size > 0 ? Math.min(size, objects.size()) : cursorIndex;
+                    subList = objects.subList(startIndex, endIndex);
                     hasPrevious = startIndex > 0;
-                    hasNext = cursorIndex < objects.size();
+                    hasNext = endIndex < objects.size();
                 }
             }
         } else {
