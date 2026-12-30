@@ -28,6 +28,8 @@ import org.eclipse.sirius.web.application.object.dto.GetRelationshipsByRelatedEl
 import org.eclipse.sirius.web.application.object.dto.GetRelationshipsByRelatedElementRestSuccessPayload;
 import org.eclipse.sirius.web.application.object.dto.GetRootElementsRestInput;
 import org.eclipse.sirius.web.application.object.dto.GetRootElementsRestSuccessPayload;
+import org.eclipse.sirius.web.application.project.data.versioning.dto.GetCommitByIdRestInput;
+import org.eclipse.sirius.web.application.project.data.versioning.dto.GetCommitByIdRestSuccessPayload;
 import org.eclipse.sirius.web.application.project.services.api.IProjectEditingContextService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -74,7 +76,7 @@ public class ObjectRestController {
     @GetMapping(path = "/elements")
     public ResponseEntity<List<Object>> getElements(@PathVariable String projectId, @PathVariable UUID commitId) {
         var optionalEditingContextId = this.projectEditingContextService.getEditingContextId(projectId);
-        if (optionalEditingContextId.isPresent()) {
+        if (optionalEditingContextId.isPresent() && this.commitExists(optionalEditingContextId.get(), commitId)) {
             var editingContextId = optionalEditingContextId.get();
             var payload = this.editingContextDispatcher.dispatchQuery(editingContextId, new GetElementsRestInput(UUID.randomUUID()))
                     .block(Duration.ofSeconds(TIMEOUT));
@@ -97,7 +99,7 @@ public class ObjectRestController {
     @GetMapping(path = "/elements/{elementId}")
     public ResponseEntity<Object> getElementById(@PathVariable String projectId, @PathVariable UUID commitId, @PathVariable UUID elementId) {
         var optionalEditingContextId = this.projectEditingContextService.getEditingContextId(projectId);
-        if (optionalEditingContextId.isPresent()) {
+        if (optionalEditingContextId.isPresent() && this.commitExists(optionalEditingContextId.get(), commitId)) {
             var editingContextId = optionalEditingContextId.get();
             var payload = this.editingContextDispatcher.dispatchQuery(editingContextId, new GetElementByIdRestInput(UUID.randomUUID(), elementId.toString()))
                     .block(Duration.ofSeconds(TIMEOUT));
@@ -121,7 +123,7 @@ public class ObjectRestController {
     public ResponseEntity<List<Object>> getRelationshipsByRelatedElement(@PathVariable String projectId, @PathVariable UUID commitId, @PathVariable UUID relatedElementId, Optional<Direction> direction) {
         Direction directionParam = direction.orElse(Direction.BOTH);
         var optionalEditingContextId = this.projectEditingContextService.getEditingContextId(projectId);
-        if (optionalEditingContextId.isPresent()) {
+        if (optionalEditingContextId.isPresent() && this.commitExists(optionalEditingContextId.get(), commitId)) {
             var editingContextId = optionalEditingContextId.get();
             var payload = this.editingContextDispatcher.dispatchQuery(editingContextId, new GetRelationshipsByRelatedElementRestInput(UUID.randomUUID(), relatedElementId.toString(), directionParam))
                     .block(Duration.ofSeconds(TIMEOUT));
@@ -145,7 +147,7 @@ public class ObjectRestController {
     @GetMapping(path = "/roots")
     public ResponseEntity<List<Object>> getRootElements(@PathVariable String projectId, @PathVariable UUID commitId) {
         var optionalEditingContextId = this.projectEditingContextService.getEditingContextId(projectId);
-        if (optionalEditingContextId.isPresent()) {
+        if (optionalEditingContextId.isPresent() && this.commitExists(optionalEditingContextId.get(), commitId)) {
             var editingContextId = optionalEditingContextId.get();
             var payload = this.editingContextDispatcher.dispatchQuery(editingContextId, new GetRootElementsRestInput(UUID.randomUUID()))
                     .block(Duration.ofSeconds(TIMEOUT));
@@ -154,5 +156,11 @@ public class ObjectRestController {
             }
         }
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+
+    private boolean commitExists(String editingContextId, UUID commitId) {
+        var payload = this.editingContextDispatcher.dispatchQuery(editingContextId, new GetCommitByIdRestInput(UUID.randomUUID(), commitId))
+                .block(Duration.ofSeconds(TIMEOUT));
+        return payload instanceof GetCommitByIdRestSuccessPayload;
     }
 }
