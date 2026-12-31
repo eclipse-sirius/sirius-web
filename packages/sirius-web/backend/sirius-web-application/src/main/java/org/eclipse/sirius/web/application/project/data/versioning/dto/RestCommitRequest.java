@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025 Obeo.
+ * Copyright (c) 2025, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -27,7 +27,7 @@ import io.swagger.v3.oas.annotations.media.Schema.RequiredMode;
  */
 @Schema(name = "CommitRequest", description = "CommitRequest is used as the body of the createCommit POST request.")
 public record RestCommitRequest(
-        @Schema(requiredMode = RequiredMode.REQUIRED, description = "Commit")
+        @Schema(description = "Commit")
         @JsonProperty("@type")
         String type,
 
@@ -58,7 +58,8 @@ public record RestCommitRequest(
         String description) {
 
     public RestCommitRequest {
-        Objects.requireNonNull(type);
+        // type is optional in the specification
+        type = Objects.requireNonNullElse(type, "Commit");
         Objects.requireNonNull(change);
         // description can be null
     }

@@ -58,6 +58,7 @@ Their other constructors are unchanged.
 - https://github.com/eclipse-sirius/sirius-web/issues/7298[#7298] [sirius-web] Return `404` when the elements of an unknown commit are requested with the REST API.
 - https://github.com/eclipse-sirius/sirius-web/issues/7299[#7299] [sirius-web] Use the name of the specification for the `previousCommit` property in the REST API.
 - https://github.com/eclipse-sirius/sirius-web/issues/7300[#7300] [sirius-web] Return all the properties required by the specification for projects, branches, commits and changes in the REST API.
+- https://github.com/eclipse-sirius/sirius-web/issues/7302[#7302] [sirius-web] Make `@type` optional in the request of the createCommit REST API, as in the specification.
 
 
 === New Features

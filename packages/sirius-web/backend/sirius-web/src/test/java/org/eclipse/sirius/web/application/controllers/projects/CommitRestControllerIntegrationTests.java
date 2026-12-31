@@ -510,4 +510,47 @@ public class CommitRestControllerIntegrationTests extends AbstractIntegrationTes
                 .jsonPath("$.previousCommit").isArray()
                 .jsonPath("$.previousCommits").doesNotExist();
     }
+
+    private void assertPackageName(WebTestClient webTestClient, String expectedName) {
+        webTestClient
+                .get()
+                .uri(String.format("/api/rest/projects/%s/commits/%s/elements", TestIdentifiers.ECORE_SAMPLE_PROJECT, TestIdentifiers.ECORE_SAMPLE_PROJECT))
+                .exchange()
+                .expectStatus()
+                .isOk()
+                .expectBody()
+                .jsonPath("$.length()").isEqualTo(2)
+                .jsonPath("$[0].name").isEqualTo(expectedName);
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for the creation of a commit without the optional types, then the changes should be applied")
+    public void givenSiriusWebRestAPIWhenWeAskForTheCreationOfACommitWithoutTheOptionalTypesThenTheChangesShouldBeApplied() {
+        var webTestClient = WebTestClient.bindToServer()
+                .baseUrl(this.getHTTPBaseUrl())
+                .build();
+
+        var requestBody = """
+                {
+                    "change": [
+                        {
+                            "identity": { "@id": "%s" },
+                            "payload": { "@type": "EPackage", "name": "updatedPackageName" }
+                        }
+                    ]
+                }
+                """.formatted(TestIdentifiers.EPACKAGE_OBJECT.toString());
+
+        webTestClient
+                .post()
+                .uri(String.format("/api/rest/projects/%s/commits", TestIdentifiers.ECORE_SAMPLE_PROJECT))
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue(requestBody)
+                .exchange()
+                .expectStatus()
+                .isCreated();
+
+        this.assertPackageName(webTestClient, "updatedPackageName");
+    }
 }
