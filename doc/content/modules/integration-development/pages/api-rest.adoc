@@ -36,6 +36,30 @@ Highlights include:
 * **Object**: manage objects within projects.
 
 
+== Modify a project
+
+Send a `POST` request to `/api/rest/projects/projectId/commits` to create, update or delete objects:
+
+[source,json]
+----
+{
+  "change": [
+    {
+      "identity": { "@id": "<id of an existing object>" },
+      "payload": { "@type": "EPackage", "name": "newName" }
+    }
+  ]
+}
+----
+
+* Without `identity`, the object described by the `payload` is created.
+* With both `identity` and `payload`, the existing object is updated.
+* Without `payload`, the existing object is deleted.
+* An attribute with a `null` value in the `payload` is reset to its default value.
+
+If a change targets or references an unknown object, creates an object of an unknown type or contains a value of the wrong type, the API returns a `400` status and none of the changes are applied.
+
+
 == Usage tips
 
 * For advanced interactions, consider the GraphQL API instead.
