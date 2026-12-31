@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2025 Obeo.
+ * Copyright (c) 2024, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 
 import org.eclipse.emf.ecore.EClass;
@@ -62,6 +63,8 @@ public class DefaultProjectDataVersiongRestService implements IDefaultProjectDat
 
     private static final String DEFAULT_COMMIT_DESCRIPTION = "The one and only commit for this project";
 
+    private static final String TYPE_PROPERTY = "@type";
+
     private static final String DEFAULT_BRANCH_NAME = "defaultBranch";
 
     private final IDefaultObjectRestService defaultObjectRestService;
@@ -78,6 +81,8 @@ public class DefaultProjectDataVersiongRestService implements IDefaultProjectDat
 
     private final IEObjectRestDeserializer objectRestDeserializer;
 
+    private final RestChangesValidator changesValidator;
+
     public DefaultProjectDataVersiongRestService(IDefaultObjectRestService defaultObjectRestService, IIdentityService identityService, IObjectSearchService objectSearchService, IProjectEditingContextService projectEditingContextService, IEditService editService, IEObjectRestSerializer eObjectRestSerializer, IEObjectRestDeserializer objectRestDeserializer) {
         this.defaultObjectRestService = Objects.requireNonNull(defaultObjectRestService);
         this.identityService = Objects.requireNonNull(identityService);
@@ -86,6 +91,7 @@ public class DefaultProjectDataVersiongRestService implements IDefaultProjectDat
         this.editService = Objects.requireNonNull(editService);
         this.eObjectRestSerializer = Objects.requireNonNull(eObjectRestSerializer);
         this.objectRestDeserializer = Objects.requireNonNull(objectRestDeserializer);
+        this.changesValidator = new RestChangesValidator(objectSearchService);
     }
 
     /**
@@ -105,12 +111,14 @@ public class DefaultProjectDataVersiongRestService implements IDefaultProjectDat
 
     /**
      * The default implementation does not allow several commits per project. An amend commit is then executed.
+     * If one of the changes cannot be applied, none of them are applied and <code>null</code> is returned.
      */
     @Override
     public RestCommit createCommit(IEditingContext editingContext, Optional<UUID> branchId, List<RestDataVersion> changes) {
-        var objectsToDelete = new HashSet<>();
+        var objectsToDelete = new HashSet<Object>();
         var emptyNewObjects = new HashMap<EObject, Map<String, Object>>();
         var objectsToUpdate = new HashMap<EObject, Map<String, Object>>();
+        var invalidChanges = new ArrayList<RestDataVersion>();
         var optionalProjectId = this.projectEditingContextService.getProjectId(editingContext.getId()).flatMap(new UUIDParser()::parse);
         if (optionalProjectId.isPresent()) {
             for (RestDataVersion dataVersion : changes) {
@@ -118,44 +126,50 @@ public class DefaultProjectDataVersiongRestService implements IDefaultProjectDat
                 var identity = dataVersion.identity();
 
                 if (payload == null && identity != null && identity.id() != null) {
-                    this.objectSearchService.getObject(editingContext, identity.id().toString()).ifPresent(objectsToDelete::add);
+                    this.objectSearchService.getObject(editingContext, identity.id().toString())
+                            .ifPresentOrElse(objectsToDelete::add, () -> invalidChanges.add(dataVersion));
                 } else if (payload != null && identity == null) {
-                    var rawType = payload.get("@type");
-                    if (rawType instanceof String type) {
-                        this.createEmptyEObject(editingContext, type).ifPresent(newEObject -> {
-                            emptyNewObjects.put(newEObject, payload);
-                        });
-                    }
+                    Optional.ofNullable(payload.get(TYPE_PROPERTY))
+                            .filter(String.class::isInstance)
+                            .map(String.class::cast)
+                            .flatMap(type -> this.createEmptyEObject(editingContext, type))
+                            .ifPresentOrElse(newEObject -> emptyNewObjects.put(newEObject, payload), () -> invalidChanges.add(dataVersion));
                 } else if (payload != null && identity != null && identity.id() != null) {
                     this.objectSearchService.getObject(editingContext, identity.id().toString())
                         .filter(EObject.class::isInstance)
                         .map(EObject.class::cast)
-                        .ifPresent(existingObject -> {
-                            objectsToUpdate.put(existingObject, payload);
-                        });
+                        .ifPresentOrElse(existingObject -> objectsToUpdate.put(existingObject, payload), () -> invalidChanges.add(dataVersion));
+                } else {
+                    invalidChanges.add(dataVersion);
                 }
             }
-            objectsToDelete.forEach(this.editService::delete);
-
-            var newObjectsAttached = new HashSet<EObject>();
-            emptyNewObjects.forEach((newEObject, payload) -> this.objectRestDeserializer.fromMap(editingContext, payload, newEObject, emptyNewObjects, newObjectsAttached));
-            objectsToUpdate.forEach((existingObject, payload) -> this.objectRestDeserializer.fromMap(editingContext, payload, existingObject, emptyNewObjects, newObjectsAttached));
-
-            emptyNewObjects.forEach((newObject, payload) -> {
-                if (!newObjectsAttached.contains(newObject)) {
-                    // object with no container, so add it as root object to the first sirius document found
-                    this.getResourceSet(editingContext).map(ResourceSet::getResources).stream()
-                        .flatMap(Collection::stream)
-                        .filter(resource -> resource.getURI().scheme().equals(IEMFEditingContext.RESOURCE_SCHEME))
-                        .findFirst()
-                        .ifPresent(resource -> {
-                            resource.getContents().add(newObject);
-                        });
-                }
-            });
-            return new RestCommit(optionalProjectId.get(), DEFAULT_CREATED, DEFAULT_COMMIT_DESCRIPTION, new Identified(optionalProjectId.get()), List.of());
+            if (invalidChanges.isEmpty() && this.changesValidator.areValid(editingContext, emptyNewObjects, objectsToUpdate)) {
+                this.applyChanges(editingContext, objectsToDelete, emptyNewObjects, objectsToUpdate);
+                return new RestCommit(optionalProjectId.get(), DEFAULT_CREATED, DEFAULT_COMMIT_DESCRIPTION, new Identified(optionalProjectId.get()), List.of());
+            }
         }
         return null;
+    }
+
+    private void applyChanges(IEditingContext editingContext, Set<Object> objectsToDelete, Map<EObject, Map<String, Object>> emptyNewObjects, Map<EObject, Map<String, Object>> objectsToUpdate) {
+        objectsToDelete.forEach(this.editService::delete);
+
+        var newObjectsAttached = new HashSet<EObject>();
+        emptyNewObjects.forEach((newEObject, payload) -> this.objectRestDeserializer.fromMap(editingContext, payload, newEObject, emptyNewObjects, newObjectsAttached));
+        objectsToUpdate.forEach((existingObject, payload) -> this.objectRestDeserializer.fromMap(editingContext, payload, existingObject, emptyNewObjects, newObjectsAttached));
+
+        emptyNewObjects.forEach((newObject, payload) -> {
+            if (!newObjectsAttached.contains(newObject)) {
+                // object with no container, so add it as root object to the first sirius document found
+                this.getResourceSet(editingContext).map(ResourceSet::getResources).stream()
+                    .flatMap(Collection::stream)
+                    .filter(resource -> resource.getURI().scheme().equals(IEMFEditingContext.RESOURCE_SCHEME))
+                    .findFirst()
+                    .ifPresent(resource -> {
+                        resource.getContents().add(newObject);
+                    });
+            }
+        });
     }
 
     @Override
