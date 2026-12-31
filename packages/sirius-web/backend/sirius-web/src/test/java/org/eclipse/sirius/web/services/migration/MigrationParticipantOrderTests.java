@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2026 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -67,8 +67,8 @@ public class MigrationParticipantOrderTests extends AbstractIntegrationTests {
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a project with an old hierarchy representation, when the representation is loaded, then the most recent representation migration participant is the last applied.")
-    public void testRepresentationMigrationParticipantExecutionOrder() {
+    @DisplayName("Given an old hierarchy, when it is loaded, then the latest representation migration runs last")
+    public void givenAnOldHierarchyWhenItIsLoadedThenTheLatestRepresentationMigrationRunsLast() {
         var optionalEditingContext = this.editingContextSearchService.findById(MigrationIdentifiers.MIGRATION_NODE_DESCRIPTION_LABEL_EXPRESSION_STUDIO.toString());
         assertThat(optionalEditingContext).isPresent();
 
@@ -100,8 +100,8 @@ public class MigrationParticipantOrderTests extends AbstractIntegrationTests {
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a project, when a new Hierarchy representation is created, then the initial representation migration participant is the most recent representation migration participant.")
-    public void testRepresentationMigrationParticipantOnCreatedRepresentation() {
+    @DisplayName("Given a project, when a hierarchy is created, then it records the latest representation migration version")
+    public void givenAProjectWhenAHierarchyIsCreatedThenItRecordsTheLatestRepresentationMigrationVersion() {
         var optionalEditingContext = this.editingContextSearchService.findById(MigrationIdentifiers.MIGRATION_NODE_DESCRIPTION_LABEL_EXPRESSION_STUDIO.toString());
         assertThat(optionalEditingContext).isPresent();
 
@@ -139,8 +139,8 @@ public class MigrationParticipantOrderTests extends AbstractIntegrationTests {
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given an old model, when the model is retrieved, then the last migration participant applied is the most recent one.")
-    public void testMigrationParticipantExecutionOrder() {
+    @DisplayName("Given an old model, when it is loaded, then the latest model migration runs last")
+    public void givenAnOldModelWhenItIsLoadedThenTheLatestModelMigrationRunsLast() {
         var optionalEditingContext = this.editingContextSearchService.findById(MigrationIdentifiers.MIGRATION_NODE_DESCRIPTION_LABEL_EXPRESSION_STUDIO.toString());
         assertThat(optionalEditingContext).isPresent();
         if (optionalEditingContext.get() instanceof EditingContext siriusWebEditingContext) {

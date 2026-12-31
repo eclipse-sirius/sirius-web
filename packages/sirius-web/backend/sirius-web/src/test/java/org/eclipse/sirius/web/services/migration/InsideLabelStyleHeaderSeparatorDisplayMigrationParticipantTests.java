@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2025 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -42,8 +42,8 @@ public class InsideLabelStyleHeaderSeparatorDisplayMigrationParticipantTests ext
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a project with an old model, InsideLabelStyleHeaderSeparatorDisplayMigrationParticipant migrates the model correctly")
-    public void givenAnOldModelMigrationParticipantCanBeContributedToUpdateTheModel() {
+    @DisplayName("Given a legacy inside label style, when the document is loaded, then the header separator uses the corresponding display mode")
+    public void givenALegacyInsideLabelStyleWhenTheDocumentIsLoadedThenTheHeaderSeparatorUsesTheCorrespondingDisplayMode() {
         var optionalEditingContext = this.editingContextSearchService.findById(MigrationIdentifiers.MIGRATION_INSIDE_LABEL_STYLE_HEADER_SEPARATOR_DISPLAY_STUDIO.toString());
         assertThat(optionalEditingContext).isPresent();
         this.testIsMigrationSuccessful(optionalEditingContext.get());

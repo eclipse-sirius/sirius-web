@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2026 Obeo.
+ * Copyright (c) 2026, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -109,8 +109,8 @@ public class UndoEditInsideLabelAppearanceControllerTests extends AbstractIntegr
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a node with an already customised appearance, when we delete the node and undo the change, the customized property is kept")
-    public void givenDiagramWithAnAlreadyCustomisedAppearanceWhenWeDeleteTheNodeAndUndoTheChangeThenCustomizedPropertyIsKept() {
+    @DisplayName("Given a customized node, when its deletion is undone, then its customized appearance is restored")
+    public void givenACustomizedNodeWhenItsDeletionIsUndoneThenItsCustomizedAppearanceIsRestored() {
         var flux = this.givenDiagramSubscription();
         var diagramId = new AtomicReference<String>();
         var siriusWebApplicationNodeId = new AtomicReference<String>();

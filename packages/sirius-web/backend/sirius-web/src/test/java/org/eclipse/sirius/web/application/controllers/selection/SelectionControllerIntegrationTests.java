@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2026 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -316,8 +316,8 @@ public class SelectionControllerIntegrationTests extends AbstractIntegrationTest
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a selection dialog, then the status message is requested while an element has been selected, then the status message is returned")
-    public void givenSelectionDialogWhenStatusMessageIsRequestedWhileAnElementHasBeenSelectedThenTheStatusMessageIsReturned() {
+    @DisplayName("Given a selection dialog, when the status message is requested while an element has been selected, then the status message is returned")
+    public void givenASelectionDialogWhenTheStatusMessageIsRequestedWhileAnElementHasBeenSelectedThenTheStatusMessageIsReturned() {
         String representationId = "selectionDialog://?representationDescription=" + URLEncoder.encode(this.selectionDescriptionProvider.getSelectionDialogDescriptionId(), StandardCharsets.UTF_8);
         Map<String, Object> variables = Map.of(
                 "editingContextId", PapayaIdentifiers.PAPAYA_EDITING_CONTEXT_ID.toString(),
@@ -346,8 +346,8 @@ public class SelectionControllerIntegrationTests extends AbstractIntegrationTest
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a selection dialog, then the status message is requested while many elements have been selected, then the status message is returned")
-    public void givenSelectionDialogWhenStatusMessageIsRequestedWhileManyElementsHaveBeenSelectedThenTheStatusMessageIsReturned() {
+    @DisplayName("Given a selection dialog, when the status message is requested while many elements have been selected, then the status message is returned")
+    public void givenASelectionDialogWhenTheStatusMessageIsRequestedWhileManyElementsHaveBeenSelectedThenTheStatusMessageIsReturned() {
         String representationId = "selectionDialog://?representationDescription=" + URLEncoder.encode(this.selectionDescriptionProvider.getSelectionDialogDescriptionId(), StandardCharsets.UTF_8);
         Map<String, Object> variables = Map.of(
                 "editingContextId", PapayaIdentifiers.PAPAYA_EDITING_CONTEXT_ID.toString(),
@@ -473,8 +473,8 @@ public class SelectionControllerIntegrationTests extends AbstractIntegrationTest
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("given a selectionDescription then the image and the label are the expected ones")
-    public void givenASelectionDescriptionThenTheImageAndLabelAreTheExpectedOnes() {
+    @DisplayName("Given a selection dialog description, when its dialog and tree labels and icons are requested, then their expressions and icons are returned")
+    public void givenASelectionDialogDescriptionWhenItsDialogAndTreeLabelsAndIconsAreRequestedThenTheirExpressionsAndIconsAreReturned() {
         SelectionDialogDescription selectionDialogDescription = this.selectionDescriptionProvider.getSelectionDialog();
         String selectionDialogLabel = this.labelService.getStyledLabel(selectionDialogDescription).toString();
         assertThat(selectionDialogLabel).isEqualTo(selectionDialogDescription.getDefaultTitleExpression());

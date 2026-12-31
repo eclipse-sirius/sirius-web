@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2026 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -184,8 +184,8 @@ public class DiagramLabelStyleBorderSizeMigrationParticipantTests extends Abstra
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a project with an old model, DiagramLabelStyleBorderSizeMigrationParticipant migrates the model correctly")
-    public void givenAnOldModelMigrationParticipantCanBeContributedToUpdateTheModel() {
+    @DisplayName("Given a legacy diagram description, when the document is loaded, then label borders have zero width")
+    public void givenALegacyDiagramDescriptionWhenTheDocumentIsLoadedThenLabelBordersHaveZeroWidth() {
         var optionalEditingContext = this.editingContextSearchService.findById(MigrationIdentifiers.MIGRATION_DIAGRAM_LABEL_STYLE_BORDER_SIZE_STUDIO.toString());
         assertThat(optionalEditingContext).isPresent();
         this.testIsMigrationSuccessful(optionalEditingContext.get());
@@ -193,8 +193,8 @@ public class DiagramLabelStyleBorderSizeMigrationParticipantTests extends Abstra
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given an uploaded project with an old model, DiagramLabelStyleBorderSizeMigrationParticipant migrates the model correctly")
-    public void givenAnOldViewDiagramMigrationServiceIsExecutedProperly() {
+    @DisplayName("Given a legacy diagram description, when the document is uploaded, then label borders have zero width")
+    public void givenALegacyDiagramDescriptionWhenTheDocumentIsUploadedThenLabelBordersHaveZeroWidth() {
         this.uploadDocument(MigrationIdentifiers.MIGRATION_DIAGRAM_LABEL_STYLE_BORDER_SIZE_STUDIO.toString(), "test_upload", DOCUMENT_CONTENT);
     }
 

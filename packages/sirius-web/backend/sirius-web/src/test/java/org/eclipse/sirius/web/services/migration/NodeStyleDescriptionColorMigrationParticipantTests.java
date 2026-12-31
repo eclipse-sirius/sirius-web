@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2026 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -78,8 +78,8 @@ public class NodeStyleDescriptionColorMigrationParticipantTests extends Abstract
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a project with an old model, NodeStyleDescriptionColorMigrationParticipant migrates the model correctly")
-    public void givenAnOldModelMigrationParticipantCanBeContributedToUpdateTheModel() {
+    @DisplayName("Given a legacy node style color, when the document is loaded, then the node background references the original color")
+    public void givenALegacyNodeStyleColorWhenTheDocumentIsLoadedThenTheNodeBackgroundReferencesTheOriginalColor() {
         var optionalEditingContext = this.editingContextSearchService.findById(MigrationIdentifiers.MIGRATION_NODE_STYLE_DESCRIPTION_COLOR_STUDIO.toString());
         assertThat(optionalEditingContext).isPresent();
         this.testIsMigrationSuccessful(optionalEditingContext.get());
@@ -87,8 +87,8 @@ public class NodeStyleDescriptionColorMigrationParticipantTests extends Abstract
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given an uploaded project with an old model, NodeStyleDescriptionColorMigrationParticipant migrates the model correctly")
-    public void givenAnOldViewDiagramMigrationServiceIsExecutedProperly() {
+    @DisplayName("Given a legacy node style color, when the document is uploaded, then the node background references the original color")
+    public void givenALegacyNodeStyleColorWhenTheDocumentIsUploadedThenTheNodeBackgroundReferencesTheOriginalColor() {
         var content = """
                 {
                   "json": { "version": "1.0", "encoding": "utf-8" },

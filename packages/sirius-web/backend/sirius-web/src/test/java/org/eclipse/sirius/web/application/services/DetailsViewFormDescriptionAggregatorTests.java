@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2022, 2026 Obeo.
+ * Copyright (c) 2022, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -26,6 +26,7 @@ import org.eclipse.sirius.components.forms.description.FormDescription;
 import org.eclipse.sirius.components.forms.description.GroupDescription;
 import org.eclipse.sirius.components.forms.description.PageDescription;
 import org.eclipse.sirius.web.application.views.details.services.DetailsViewFormDescriptionAggregator;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -38,7 +39,8 @@ public class DetailsViewFormDescriptionAggregatorTests {
     private static final String LABEL = "Label";
 
     @Test
-    public void testAggregatorWithMatchingPages() {
+    @DisplayName("Given three matching pages, when the pages are aggregated, then the form contains three pages")
+    public void givenThreeMatchingPagesWhenThePagesAreAggregatedThenTheFormContainsThreePages() {
         Object object = new Object();
         List<PageDescription> pageDescriptions = new ArrayList<>();
 
@@ -56,7 +58,8 @@ public class DetailsViewFormDescriptionAggregatorTests {
     }
 
     @Test
-    public void testAggregatorWithNoMatchingPages() {
+    @DisplayName("Given no matching pages, when the pages are aggregated, then no form is returned")
+    public void givenNoMatchingPagesWhenThePagesAreAggregatedThenNoFormIsReturned() {
         Object object = new Object();
         List<PageDescription> pageDescriptions = new ArrayList<>();
 

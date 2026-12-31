@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2026 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -284,8 +284,8 @@ public class ProjectControllerIntegrationTests extends AbstractIntegrationTests 
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a set of projects, when a project filter is applied then only wanted projects are returned")
-    public void givenSetOfProjectsWhenAProjectFilterIsAppliedThenOnlyWantedProjectsAreReturned() {
+    @DisplayName("Given a set of projects, when a project filter is applied, then only wanted projects are returned")
+    public void givenASetOfProjectsWhenAProjectFilterIsAppliedThenOnlyWantedProjectsAreReturned() {
         Map<String, Object> variables = Map.of("filter", Map.of("name", Map.of("contains", "UML Sample")));
         var result = this.projectsQueryRunner.run(variables);
 

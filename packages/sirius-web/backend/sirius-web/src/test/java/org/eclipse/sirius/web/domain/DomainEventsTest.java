@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2026 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -98,8 +98,8 @@ public class DomainEventsTest extends AbstractIntegrationTests {
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a project, changing its name produces a domain event")
-    public void givenProjectWhenNameModifiedDomainEventPublished() {
+    @DisplayName("Given a project, when its name changes, then a project name updated event is published")
+    public void givenAProjectWhenItsNameChangesThenAProjectNameUpdatedEventIsPublished() {
         assertThat(this.domainEventCollector.getDomainEvents()).isEmpty();
 
         var sampleProject = this.projectSearchService.findById(TestIdentifiers.ECORE_SAMPLE_PROJECT).get();
@@ -119,8 +119,8 @@ public class DomainEventsTest extends AbstractIntegrationTests {
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a project, updating its name with the same value does not produce a domain event")
-    public void givenProjectWhenNameNotModifiedNoDomainEventPublished() {
+    @DisplayName("Given a project, when its name stays the same, then no domain event is published")
+    public void givenAProjectWhenItsNameStaysTheSameThenNoDomainEventIsPublished() {
         assertThat(this.domainEventCollector.getDomainEvents()).isEmpty();
 
         var sampleProject = this.projectSearchService.findById(TestIdentifiers.ECORE_SAMPLE_PROJECT).get();
@@ -134,8 +134,8 @@ public class DomainEventsTest extends AbstractIntegrationTests {
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a document, changing its name produces a domain event")
-    public void givenDocumentWhenNameModifiedDomainEventPublished() {
+    @DisplayName("Given a document, when its name changes, then a semantic data updated event is published")
+    public void givenADocumentWhenItsNameChangesThenASemanticDataUpdatedEventIsPublished() {
         assertThat(this.domainEventCollector.getDomainEvents()).isEmpty();
         AggregateReference<Project, String> projectId = AggregateReference.to(TestIdentifiers.ECORE_SAMPLE_PROJECT);
 
@@ -166,8 +166,8 @@ public class DomainEventsTest extends AbstractIntegrationTests {
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a document, updating its name and content with the same value does not produce a domain event")
-    public void givenDocumentWhenNameAndContentNotModifiedNoDomainEventPublished() {
+    @DisplayName("Given a document, when its name and content stay the same, then no domain event is published")
+    public void givenADocumentWhenItsNameAndContentStayTheSameThenNoDomainEventIsPublished() {
         assertThat(this.domainEventCollector.getDomainEvents()).isEmpty();
         AggregateReference<Project, String> projectId = AggregateReference.to(TestIdentifiers.ECORE_SAMPLE_PROJECT);
 
@@ -197,8 +197,8 @@ public class DomainEventsTest extends AbstractIntegrationTests {
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a document, when its content is updated with a different value then a domain event is published")
-    public void givenDocumentWhenContentModifiedDomainEventPublished() {
+    @DisplayName("Given a document, when its content changes, then a semantic data updated event is published")
+    public void givenADocumentWhenItsContentChangesThenASemanticDataUpdatedEventIsPublished() {
         assertThat(this.domainEventCollector.getDomainEvents()).isEmpty();
         AggregateReference<Project, String> projectId = AggregateReference.to(TestIdentifiers.ECORE_SAMPLE_PROJECT);
 
@@ -230,8 +230,8 @@ public class DomainEventsTest extends AbstractIntegrationTests {
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a representations, updating its content with a different value produces a domain event")
-    public void givenRepresentationWhenContentModifiedDomainEventPublished() {
+    @DisplayName("Given a representation, when its content changes, then a representation content updated event is published")
+    public void givenARepresentationWhenItsContentChangesThenARepresentationContentUpdatedEventIsPublished() {
         assertThat(this.domainEventCollector.getDomainEvents()).isEmpty();
 
         var semanticData = AggregateReference.<SemanticData, UUID>to(UUID.fromString(TestIdentifiers.ECORE_SAMPLE_EDITING_CONTEXT_ID));
@@ -256,8 +256,8 @@ public class DomainEventsTest extends AbstractIntegrationTests {
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a representations, updating its content with the same value does not produce a domain event")
-    public void givenRepresentationWhenContentNotModifiedNoDomainEventPublished() {
+    @DisplayName("Given a representation, when its content stays the same, then no domain event is published")
+    public void givenARepresentationWhenItsContentStaysTheSameThenNoDomainEventIsPublished() {
         assertThat(this.domainEventCollector.getDomainEvents()).isEmpty();
 
         var semanticData = AggregateReference.<SemanticData, UUID>to(UUID.fromString(TestIdentifiers.ECORE_SAMPLE_EDITING_CONTEXT_ID));
@@ -278,8 +278,8 @@ public class DomainEventsTest extends AbstractIntegrationTests {
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a representation metadata, when its targetObjectId is updated, then a domain event is published")
-    public void givenARepresentationMetadataWhenItsTargetObjectIdIsUpdatedThenADomainEventIsPublished() {
+    @DisplayName("Given representation metadata, when its target object ID changes, then a representation metadata updated event is published")
+    public void givenRepresentationMetadataWhenItsTargetObjectIDChangesThenARepresentationMetadataUpdatedEventIsPublished() {
         assertThat(this.domainEventCollector.getDomainEvents()).isEmpty();
 
         var semanticData = AggregateReference.<SemanticData, UUID> to(UUID.fromString(TestIdentifiers.ECORE_SAMPLE_EDITING_CONTEXT_ID));
