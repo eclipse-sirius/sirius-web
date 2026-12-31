@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2026 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -107,8 +107,8 @@ public class RepresentationMigrationParticipantTests extends AbstractIntegration
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a project with an old diagram representation, when the representation is loaded, then the position of diagram, nodes and edges have been removed, but not from layout data")
-    public void testRemovePositionFromDiagramPresentOnDiagramAndNodesAndEdges() {
+    @DisplayName("Given an old diagram, when it is loaded, then diagram node and edge positions remain only in layout data")
+    public void givenAnOldDiagramWhenItIsLoadedThenDiagramNodeAndEdgePositionsRemainOnlyInLayoutData() {
         var semanticData = AggregateReference.<SemanticData, UUID>to(MigrationIdentifiers.MIGRATION_NODE_DESCRIPTION_USER_RESIZABLE_STUDIO);
         var representationMetadata = AggregateReference.<RepresentationMetadata, UUID>to(MigrationIdentifiers.MIGRATION_STUDIO_DIAGRAM);
 
@@ -162,8 +162,8 @@ public class RepresentationMigrationParticipantTests extends AbstractIntegration
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a project with an old diagram representation, when the representation is loaded, then the size and size of diagram, nodes and edges have been removed, but not from layout data")
-    public void testRemoveSizeFromDiagramPresentOnDiagramAndNodesAndEdges() {
+    @DisplayName("Given an old diagram, when it is loaded, then diagram and node sizes are removed while edge and layout sizes are preserved")
+    public void givenAnOldDiagramWhenItIsLoadedThenDiagramAndNodeSizesAreRemovedWhileEdgeAndLayoutSizesArePreserved() {
         var semanticData = AggregateReference.<SemanticData, UUID>to(MigrationIdentifiers.MIGRATION_NODE_DESCRIPTION_USER_RESIZABLE_STUDIO);
         var representationMetadata = AggregateReference.<RepresentationMetadata, UUID>to(MigrationIdentifiers.MIGRATION_STUDIO_DIAGRAM);
 
@@ -218,8 +218,8 @@ public class RepresentationMigrationParticipantTests extends AbstractIntegration
     @ParameterizedTest
     @GivenSiriusWebServer
     @ValueSource(strings = { "alignment", "routingPoints", "sourceAnchorRelativePosition", "targetAnchorRelativePosition", "userResizable", "customizedProperties" })
-    @DisplayName("Given a project with an old diagram representation, when the representation is loaded, then the position and size of diagram and nodes have been removed, but not from layout data")
-    public void testRemoveAttributeFromDiagramContent(String attribute) {
+    @DisplayName("Given an old diagram with a legacy attribute, when it is loaded, then the attribute is removed from the diagram content")
+    public void givenAnOldDiagramWithALegacyAttributeWhenItIsLoadedThenTheAttributeIsRemovedFromTheDiagramContent(String attribute) {
         var semanticData = AggregateReference.<SemanticData, UUID>to(MigrationIdentifiers.MIGRATION_NODE_DESCRIPTION_USER_RESIZABLE_STUDIO);
         var representationMetadata = AggregateReference.<RepresentationMetadata, UUID>to(MigrationIdentifiers.MIGRATION_STUDIO_DIAGRAM);
 
@@ -254,8 +254,8 @@ public class RepresentationMigrationParticipantTests extends AbstractIntegration
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a project with an old diagram representation, when the representation is loaded, then the size of label is added to the layout data")
-    public void testLabelLayoutDataSizeMigration() {
+    @DisplayName("Given an old diagram, when it is loaded, then label size is added to the layout data")
+    public void givenAnOldDiagramWhenItIsLoadedThenLabelSizeIsAddedToTheLayoutData() {
         var semanticData = AggregateReference.<SemanticData, UUID>to(MigrationIdentifiers.MIGRATION_NODE_DESCRIPTION_USER_RESIZABLE_STUDIO);
         var representationMetadata = AggregateReference.<RepresentationMetadata, UUID>to(MigrationIdentifiers.MIGRATION_STUDIO_DIAGRAM);
 

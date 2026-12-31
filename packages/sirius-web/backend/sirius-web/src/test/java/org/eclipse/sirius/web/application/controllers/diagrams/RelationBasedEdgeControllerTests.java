@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025, 2026 Obeo.
+ * Copyright (c) 2025, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -86,8 +86,8 @@ public class RelationBasedEdgeControllerTests extends AbstractIntegrationTests {
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a diagram with composition edges, when creating the diagram, then there is only one edge between an Entity and its subEntity")
-    public void givenDiagramWithCompoistionEdgesWhenThenItWorksAsExpected() {
+    @DisplayName("Given an entity with a subentity, when the diagram is created, then a single composition edge connects them")
+    public void givenAnEntityWithASubentityWhenTheDiagramIsCreatedThenASingleCompositionEdgeConnectsThem() {
         var input = new ExecuteEditingContextFunctionInput(UUID.randomUUID(), TestIdentifiers.SYSML_SAMPLE_EDITING_CONTEXT_ID.toString(), this.relationBasedEdgeInstanceProvider);
         var payload = this.executeEditingContextFunctionRunner.execute(input).block();
         assertThat(payload).isInstanceOf(RelationBasedEdgeInstanceCreatedPayload.class);

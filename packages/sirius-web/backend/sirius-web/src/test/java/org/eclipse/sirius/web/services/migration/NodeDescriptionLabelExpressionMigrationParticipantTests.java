@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2026 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -79,8 +79,8 @@ public class NodeDescriptionLabelExpressionMigrationParticipantTests extends Abs
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a project with an old model, NodeDescriptionLabelExpressionMigrationParticipant migrates the model correctly")
-    public void givenAnOldModelMigrationParticipantCanBeContributedToUpdateTheModel() {
+    @DisplayName("Given a legacy node label expression, when the document is loaded, then the expression moves to the corresponding label")
+    public void givenALegacyNodeLabelExpressionWhenTheDocumentIsLoadedThenTheExpressionMovesToTheCorrespondingLabel() {
         var optionalEditingContext = this.editingContextSearchService.findById(MigrationIdentifiers.MIGRATION_NODE_DESCRIPTION_LABEL_EXPRESSION_STUDIO.toString());
         assertThat(optionalEditingContext).isPresent();
         this.testIsMigrationSuccessful(optionalEditingContext.get());
@@ -88,8 +88,8 @@ public class NodeDescriptionLabelExpressionMigrationParticipantTests extends Abs
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given an uploaded project with an old model, NodeDescriptionLabelExpressionMigrationParticipant migrates the model correctly")
-    public void givenAnOldViewDiagramMigrationServiceIsExecutedProperly() {
+    @DisplayName("Given a legacy node label expression, when the document is uploaded, then the expression moves to the corresponding label")
+    public void givenALegacyNodeLabelExpressionWhenTheDocumentIsUploadedThenTheExpressionMovesToTheCorrespondingLabel() {
         var content = """
                 {
                   "json": { "version": "1.0", "encoding": "utf-8" },

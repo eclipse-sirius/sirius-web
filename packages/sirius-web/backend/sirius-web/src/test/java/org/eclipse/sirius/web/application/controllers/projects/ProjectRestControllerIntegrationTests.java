@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2026 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -340,7 +340,7 @@ public class ProjectRestControllerIntegrationTests extends AbstractIntegrationTe
     @Test
     @GivenSiriusWebServer
     @DisplayName("Given the Sirius Web REST API, when we update the name of a project, then it should be updated")
-    public void givenSiriusWebRestAPIWhenWeUpdateTheNameOfProjectTheItShouldBeUpdated() {
+    public void givenTheSiriusWebRESTAPIWhenWeUpdateTheNameOfAProjectThenItShouldBeUpdated() {
         var webTestClient = WebTestClient.bindToServer()
                 .baseUrl(this.getHTTPBaseUrl())
                 .build();
@@ -364,7 +364,7 @@ public class ProjectRestControllerIntegrationTests extends AbstractIntegrationTe
     @Test
     @GivenSiriusWebServer
     @DisplayName("Given the Sirius Web REST API, when we update the name of an unknown project, then it should return an error")
-    public void givenSiriusWebRestAPIWhenWeUpdateTheNameOfUnknownProjectTheItShouldReturnAnError() {
+    public void givenTheSiriusWebRESTAPIWhenWeUpdateTheNameOfAnUnknownProjectThenItShouldReturnAnError() {
         var webTestClient = WebTestClient.bindToServer()
                 .baseUrl(this.getHTTPBaseUrl())
                 .build();

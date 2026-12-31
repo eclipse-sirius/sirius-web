@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2026 Obeo.
+ * Copyright (c) 2026, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -103,9 +103,9 @@ public class SiriusWebArchitectureTests {
         var classes = new ClassFileImporter()
                 .importPackages(SIRIUS_WEB_PACKAGE, SIRIUS_COMPONENTS_PACKAGE);
 
-        FreezingArchRule.freeze(SiriusWebTestingRules.testMethodsShouldHaveADisplayName()).check(classes);
-        FreezingArchRule.freeze(SiriusWebTestingRules.testMethodDisplayNamesShouldFollowGivenWhenThenPattern()).check(classes);
-        FreezingArchRule.freeze(SiriusWebTestingRules.testMethodNamesShouldFollowGivenWhenThenPattern()).check(classes);
+        SiriusWebTestingRules.testMethodsShouldHaveADisplayName().check(classes);
+        SiriusWebTestingRules.testMethodDisplayNamesShouldFollowGivenWhenThenPattern().check(classes);
+        SiriusWebTestingRules.testMethodNamesShouldFollowGivenWhenThenPattern().check(classes);
         SiriusWebTestingRules.testClassesShouldNotDependOnJdbcTemplate().check(classes);
         FreezingArchRule.freeze(SiriusWebTestingRules.testClassesShouldNotUseMockito()).check(classes);
         FreezingArchRule.freeze(SiriusWebTestingRules.testMethodsShouldBePublic()).check(classes);

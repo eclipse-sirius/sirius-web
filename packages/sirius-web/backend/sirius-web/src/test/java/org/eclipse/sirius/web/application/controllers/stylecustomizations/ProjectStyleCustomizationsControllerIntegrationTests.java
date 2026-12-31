@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2026 Obeo.
+ * Copyright (c) 2026, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -73,8 +73,8 @@ public class ProjectStyleCustomizationsControllerIntegrationTests extends Abstra
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a set of style customizations of a project, When a valid first query is performed, then the style customizations are returned")
-    public void givenSetOfStyleCustomizationsOfProjectWhenValidFirstQueryIsPerformedThenStyleCustomizationsAreReturned() {
+    @DisplayName("Given project style customizations, when the first customization is requested, then the first customization is returned")
+    public void givenProjectStyleCustomizationsWhenTheFirstCustomizationIsRequestedThenTheFirstCustomizationIsReturned() {
         Map<String, Object> variables = Map.of("projectId", FlowIdentifier.PROJECT_ID, "first", 1);
         var result = this.projectStyleCustomizationsQueryRunner.run(variables);
 
@@ -91,8 +91,8 @@ public class ProjectStyleCustomizationsControllerIntegrationTests extends Abstra
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a set of style customizations of a project, When a valid last query is performed, then the style customizations are returned")
-    public void givenSetOfStyleCustomizationsOfProjectWhenValidLastQueryIsPerformedThenStyleCustomizationsAreReturned() {
+    @DisplayName("Given project style customizations, when the last customization is requested, then the last customization is returned")
+    public void givenProjectStyleCustomizationsWhenTheLastCustomizationIsRequestedThenTheLastCustomizationIsReturned() {
         Map<String, Object> variables = Map.of("projectId", FlowIdentifier.PROJECT_ID, "last", 1);
         var result = this.projectStyleCustomizationsQueryRunner.run(variables);
 
@@ -109,8 +109,8 @@ public class ProjectStyleCustomizationsControllerIntegrationTests extends Abstra
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a set of style customizations of a project, When a 0 first query is performed, then the style customizations are returned")
-    public void givenSetOfStyleCustomizationsOfProjectWhenA0FirstQueryIsPerformedThenStyleCustomizationsAreReturned() {
+    @DisplayName("Given project style customizations, when first is zero, then the page is empty")
+    public void givenProjectStyleCustomizationsWhenFirstIsZeroThenThePageIsEmpty() {
         Map<String, Object> variables = Map.of("projectId", FlowIdentifier.PROJECT_ID, "first", 0);
         var result = this.projectStyleCustomizationsQueryRunner.run(variables);
 
@@ -127,8 +127,8 @@ public class ProjectStyleCustomizationsControllerIntegrationTests extends Abstra
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a set of style customizations of a project, When a 0 last query is performed, then the style customizations are returned")
-    public void givenSetOfStyleCustomizationsOfProjectWhenA0LastQueryIsPerformedThenStyleCustomizationsAreReturned() {
+    @DisplayName("Given project style customizations, when last is zero, then the page is empty")
+    public void givenProjectStyleCustomizationsWhenLastIsZeroThenThePageIsEmpty() {
         Map<String, Object> variables = Map.of("projectId", FlowIdentifier.PROJECT_ID, "last", 0);
         var result = this.projectStyleCustomizationsQueryRunner.run(variables);
 
@@ -145,8 +145,8 @@ public class ProjectStyleCustomizationsControllerIntegrationTests extends Abstra
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a set of style customizations of a project, When a valid after query is performed, then the style customizations are returned")
-    public void givenSetOfStyleCustomizationsOfProjectWhenValidAfterQueryIsPerformedThenStyleCustomizationsAreReturned() {
+    @DisplayName("Given project style customizations, when a valid after cursor is supplied, then the next customization is returned")
+    public void givenProjectStyleCustomizationsWhenAValidAfterCursorIsSuppliedThenTheNextCustomizationIsReturned() {
         var cursorProjectId = new Relay().toGlobalId("StyleCustomization", FlowStyleCustomizationDescriptionProvider.FLOW_STYLE_CUSTOMIZATION_POWER_STATUS);
         Map<String, Object> variables = Map.of("projectId", FlowIdentifier.PROJECT_ID, "after", cursorProjectId);
         var result = this.projectStyleCustomizationsQueryRunner.run(variables);
@@ -164,8 +164,8 @@ public class ProjectStyleCustomizationsControllerIntegrationTests extends Abstra
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a set of style customizations of a project, When a valid before query is performed, then the style customizations are returned")
-    public void givenSetOfStyleCustomizationsOfProjectWhenValidBeforeQueryIsPerformedThenStyleCustomizationsAreReturned() {
+    @DisplayName("Given project style customizations, when a valid before cursor is supplied, then the previous customization is returned")
+    public void givenProjectStyleCustomizationsWhenAValidBeforeCursorIsSuppliedThenThePreviousCustomizationIsReturned() {
         var cursorProjectId = new Relay().toGlobalId("StyleCustomization", FlowStyleCustomizationDescriptionProvider.FLOW_STYLE_CUSTOMIZATION_STATUS);
         Map<String, Object> variables = Map.of("projectId", FlowIdentifier.PROJECT_ID, "before", cursorProjectId);
         var result = this.projectStyleCustomizationsQueryRunner.run(variables);
@@ -183,8 +183,8 @@ public class ProjectStyleCustomizationsControllerIntegrationTests extends Abstra
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a set of style customizations of a project, When an invalid before query is performed, then the style customizations are returned")
-    public void givenSetOfStyleCustomizationsOfProjectWhenInvalidBeforeQueryIsPerformedThenStyleCustomizationsAreReturned() {
+    @DisplayName("Given project style customizations, when an invalid before cursor is supplied, then all customizations are returned")
+    public void givenProjectStyleCustomizationsWhenAnInvalidBeforeCursorIsSuppliedThenAllCustomizationsAreReturned() {
         var cursorProjectId = new Relay().toGlobalId("StyleCustomization", "projectId");
         Map<String, Object> variables = Map.of("projectId", FlowIdentifier.PROJECT_ID, "before", cursorProjectId);
         var result = this.projectStyleCustomizationsQueryRunner.run(variables);
@@ -204,8 +204,8 @@ public class ProjectStyleCustomizationsControllerIntegrationTests extends Abstra
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a set of style customizations of a studio project, When a valid query is performed, then the style customizations are returned")
-    public void givenSetOfStyleCustomizationsOfStudioProjectWhenValidQueryIsPerformedThenStyleCustomizationsAreReturned() {
+    @DisplayName("Given a studio project, when its style customizations are queried, then the result is empty")
+    public void givenAStudioProjectWhenItsStyleCustomizationsAreQueriedThenTheResultIsEmpty() {
         Map<String, Object> variables = Map.of("projectId", StudioIdentifiers.SAMPLE_STUDIO_PROJECT);
         var result = this.projectStyleCustomizationsQueryRunner.run(variables);
 

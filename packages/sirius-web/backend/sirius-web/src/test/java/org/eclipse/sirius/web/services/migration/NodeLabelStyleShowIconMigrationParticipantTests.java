@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2025 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -41,8 +41,8 @@ public class NodeLabelStyleShowIconMigrationParticipantTests extends AbstractInt
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a project with an old model, NodeLabelStyleShowIconMigrationParticipant migrates the model correctly")
-    public void givenAnOldModelMigrationParticipantCanBeContributedToUpdateTheModel() {
+    @DisplayName("Given a legacy node label icon setting, when the document is loaded, then the show icon expression reflects the original setting")
+    public void givenALegacyNodeLabelIconSettingWhenTheDocumentIsLoadedThenTheShowIconExpressionReflectsTheOriginalSetting() {
         var optionalEditingContext = this.editingContextSearchService.findById(MigrationIdentifiers.MIGRATION_NODE_LABEL_STYLE_SHOW_ICON_STUDIO.toString());
         assertThat(optionalEditingContext).isPresent();
         this.testIsMigrationSuccessful(optionalEditingContext.get());

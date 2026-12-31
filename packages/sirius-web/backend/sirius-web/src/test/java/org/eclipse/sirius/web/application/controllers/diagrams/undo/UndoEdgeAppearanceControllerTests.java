@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2026 Obeo.
+ * Copyright (c) 2026, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -212,8 +212,8 @@ public class UndoEdgeAppearanceControllerTests extends AbstractIntegrationTests 
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given an edge with an already customised appearance, when we delete the edge and undo the change, the customized property is kept")
-    public void givenDiagramWithAnAlreadyCustomisedAppearanceWhenWeDeleteTheEdgeAndUndoTheChangeThenCustomizedPropertyIsKept() {
+    @DisplayName("Given a customized edge, when its deletion is undone, then its customized appearance is restored")
+    public void givenACustomizedEdgeWhenItsDeletionIsUndoneThenItsCustomizedAppearanceIsRestored() {
         var flux = this.givenDiagramSubscription();
         var diagramId = new AtomicReference<String>();
         var siriusWebApplicationEdgeId = new AtomicReference<String>();

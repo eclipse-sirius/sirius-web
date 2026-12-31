@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2025 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -59,8 +59,8 @@ public class HierarchyLifecycleControllerTests extends AbstractIntegrationTests 
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given an arbitrary semantic element, then we can create a hierarchy on it")
-    public void givenAnArbitrarySemanticElementThenWeCanCreateHierarchyOnIt() {
+    @DisplayName("Given a semantic element, when a hierarchy is created on it, then the hierarchy contains child nodes")
+    public void givenASemanticElementWhenAHierarchyIsCreatedOnItThenTheHierarchyContainsChildNodes() {
         var input = new CreateRepresentationInput(UUID.randomUUID(), TestIdentifiers.ECORE_SAMPLE_EDITING_CONTEXT_ID.toString(), HierarchyDescriptionProvider.HIERARCHY_DESCRIPTION_ID, TestIdentifiers.EPACKAGE_OBJECT.toString(), "Sample Hierarchy");
         var flux = this.givenCreatedHierarchySubscription.createAndSubscribe(input);
 

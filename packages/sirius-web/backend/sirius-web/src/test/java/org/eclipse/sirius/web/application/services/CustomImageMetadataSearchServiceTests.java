@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2026 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -72,7 +72,7 @@ public class CustomImageMetadataSearchServiceTests extends AbstractIntegrationTe
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given project images and global images in the database, when custom image metadata are requested, both can be retrieved")
+    @DisplayName("Given project images and global images in the database, when custom image metadata are requested, then both can be retrieved")
     public void givenProjectImagesAndGlobalImagesInTheDatabaseWhenCustomImageMetadataAreRequestedThenBothCanBeRetrieved() {
         var images = this.customImageMetadataSearchService.getAvailableImages(StudioIdentifiers.SAMPLE_STUDIO_EDITING_CONTEXT_ID);
         assertThat(images)
@@ -83,8 +83,8 @@ public class CustomImageMetadataSearchServiceTests extends AbstractIntegrationTe
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given project images and global images in the database, when a global image is deleted, then it does not exist")
-    public void givenProjectImagesAndGlobalImagesInTheDatabaseWhenGlobalImageIsDeletedThenItDoesNotExist() {
+    @DisplayName("Given project images and global images in the database, when a global image is deleted, then the deleted image is unavailable")
+    public void givenProjectImagesAndGlobalImagesInTheDatabaseWhenAGlobalImageIsDeletedThenTheDeletedImageIsUnavailable() {
         var images = this.customImageMetadataSearchService.getAvailableImages(StudioIdentifiers.SAMPLE_STUDIO_EDITING_CONTEXT_ID);
         assertThat(images)
                 .isNotEmpty()

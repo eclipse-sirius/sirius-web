@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2025 CEA LIST and others.
+ * Copyright (c) 2024, 2027 CEA LIST and others.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -42,8 +42,8 @@ public class TreeDescriptionIconURLExpressionMigrationParticipantTests extends A
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a project with an old model, TreeDescriptionIconURLExpressionMigrationParticipant migrates the model correctly")
-    public void givenAnOldModelMigrationParticipantCanBeContributedToUpdateTheModel() {
+    @DisplayName("Given a legacy tree icon URL expression, when the document is loaded, then the tree item icon expression retains its value")
+    public void givenALegacyTreeIconURLExpressionWhenTheDocumentIsLoadedThenTheTreeItemIconExpressionRetainsItsValue() {
         var optionalEditingContext = this.editingContextSearchService.findById(MigrationIdentifiers.MIGRATION_TREE_DESCRIPTION_ICON_URL_STUDIO);
         assertThat(optionalEditingContext).isPresent();
         this.testIsMigrationSuccessful(optionalEditingContext.get());

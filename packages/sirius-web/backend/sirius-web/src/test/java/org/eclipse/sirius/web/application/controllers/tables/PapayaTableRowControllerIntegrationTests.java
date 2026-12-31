@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2026 CEA LIST and others.
+ * Copyright (c) 2024, 2027 CEA LIST and others.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -243,7 +243,7 @@ public class PapayaTableRowControllerIntegrationTests extends AbstractIntegratio
     @Test
     @GivenSiriusWebServer
     @DisplayName("Given a table, when row context menu entries are queried, then the correct entries are returned")
-    public void giveATableWhenRowContextMenuEntriesAreQueriedThenTheCorrectEntriesAreReturned() {
+    public void givenATableWhenRowContextMenuEntriesAreQueriedThenTheCorrectEntriesAreReturned() {
         var tableEventInput = new TableEventInput(UUID.randomUUID(), PapayaIdentifiers.PAPAYA_EDITING_CONTEXT_ID.toString(), PapayaIdentifiers.PAPAYA_PACKAGE_TABLE_REPRESENTATION.toString());
         var flux = this.tableEventSubscriptionRunner.run(tableEventInput).flux();
 
@@ -285,7 +285,7 @@ public class PapayaTableRowControllerIntegrationTests extends AbstractIntegratio
     @Test
     @GivenSiriusWebServer
     @DisplayName("Given a table with pagination in next data, when row context menu entries are queried, then the correct entries are returned")
-    public void giveATableWithPaginationInNextDataWhenRowContextMenuEntriesAreQueriedThenTheCorrectEntriesAreReturned() {
+    public void givenATableWithPaginationInNextDataWhenRowContextMenuEntriesAreQueriedThenTheCorrectEntriesAreReturned() {
         var representationId = this.representationIdBuilder.buildTableRepresentationId(PapayaIdentifiers.PAPAYA_PACKAGE_TABLE_REPRESENTATION.toString(),
                 PapayaIdentifiers.PAPAYA_SUCCESS_CLASS_OBJECT.toString(), "NEXT", 1, List.of(), List.of(), List.of());
         var tableEventInput = new TableEventInput(UUID.randomUUID(), PapayaIdentifiers.PAPAYA_EDITING_CONTEXT_ID.toString(), representationId);
@@ -331,7 +331,7 @@ public class PapayaTableRowControllerIntegrationTests extends AbstractIntegratio
     @Test
     @GivenSiriusWebServer
     @DisplayName("Given a table, when a row context menu entry is triggered, then the entry is correctly invoked")
-    public void giveATableWhenARowContextMenuEntryIsTriggeredThenTheEntryIsCorrectlyInvoked() {
+    public void givenATableWhenARowContextMenuEntryIsTriggeredThenTheEntryIsCorrectlyInvoked() {
         var tableEventInput = new TableEventInput(UUID.randomUUID(), PapayaIdentifiers.PAPAYA_EDITING_CONTEXT_ID.toString(), PapayaIdentifiers.PAPAYA_PACKAGE_TABLE_REPRESENTATION.toString());
         var flux = this.tableEventSubscriptionRunner.run(tableEventInput).flux();
 

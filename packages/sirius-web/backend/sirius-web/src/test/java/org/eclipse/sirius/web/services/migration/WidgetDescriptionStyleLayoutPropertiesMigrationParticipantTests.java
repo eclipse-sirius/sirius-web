@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2025 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -44,8 +44,8 @@ public class WidgetDescriptionStyleLayoutPropertiesMigrationParticipantTests ext
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a project with an old model, InsideLabelStyleHeaderSeparatorDisplayMigrationParticipant migrates the model correctly")
-    public void givenAnOldModelMigrationParticipantCanBeContributedToUpdateTheModel() {
+    @DisplayName("Given a legacy widget layout, when the document is loaded, then the checkbox style retains its grid settings")
+    public void givenALegacyWidgetLayoutWhenTheDocumentIsLoadedThenTheCheckboxStyleRetainsItsGridSettings() {
         var optionalEditingContext = this.editingContextSearchService.findById(MigrationIdentifiers.MIGRATION_WIDGET_DESCRIPTION_STYLE_LAYOUT_PROPERTIES_MIGRATION_PARTICIPANT_STUDIO.toString());
         assertThat(optionalEditingContext).isPresent();
         this.testIsMigrationSuccessful(optionalEditingContext.get());
