@@ -605,6 +605,38 @@ public class CommitRestControllerIntegrationTests extends AbstractIntegrationTes
         this.assertPackageName(webTestClient, "updatedPackageName");
     }
 
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for the creation of a commit with an object returned by the API, then the object should not be modified")
+    public void givenSiriusWebRestAPIWhenWeAskForTheCreationOfACommitWithAnObjectReturnedByTheAPIThenTheObjectShouldNotBeModified() {
+        var webTestClient = WebTestClient.bindToServer()
+                .baseUrl(this.getHTTPBaseUrl())
+                .build();
+
+        var payload = webTestClient
+                .get()
+                .uri(String.format("/api/rest/projects/%s/commits/%s/elements/%s", TestIdentifiers.ECORE_SAMPLE_PROJECT, TestIdentifiers.ECORE_SAMPLE_PROJECT, TestIdentifiers.EPACKAGE_OBJECT))
+                .exchange()
+                .expectStatus()
+                .isOk()
+                .expectBody(String.class)
+                .returnResult()
+                .getResponseBody();
+
+        webTestClient
+                .post()
+                .uri(String.format("/api/rest/projects/%s/commits", TestIdentifiers.ECORE_SAMPLE_PROJECT))
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue("""
+                        { "change": [{ "identity": { "@id": "%s" }, "payload": %s }] }
+                        """.formatted(TestIdentifiers.EPACKAGE_OBJECT.toString(), payload))
+                .exchange()
+                .expectStatus()
+                .isCreated();
+
+        this.assertPackageName(webTestClient, "Sample");
+    }
+
     /**
      * Sends a valid change along with the given invalid one, to ensure that the valid change is not applied either.
      */
