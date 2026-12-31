@@ -297,8 +297,8 @@ public class CommitRestControllerIntegrationTests extends AbstractIntegrationTes
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given the Sirius Web REST API, when we ask for the creation of a commit on an invalid project, then it should return an empty response")
-    public void givenSiriusWebRestAPIWhenWeAskForTheCreationOfACommitOnAnInvalidProjectThenItShouldReturnAnEmptyResponse() {
+    @DisplayName("Given the Sirius Web REST API, when we ask for the creation of a commit on an invalid project, then it should return an error")
+    public void givenSiriusWebRestAPIWhenWeAskForTheCreationOfACommitOnAnInvalidProjectThenItShouldReturnAnError() {
         var webTestClient = WebTestClient.bindToServer()
                 .baseUrl(this.getHTTPBaseUrl())
                 .build();
@@ -311,9 +311,7 @@ public class CommitRestControllerIntegrationTests extends AbstractIntegrationTes
                 .bodyValue(requestBody)
                 .exchange()
                 .expectStatus()
-                .isOk()
-                .expectBody()
-                .isEmpty();
+                .isNotFound();
     }
 
     @Test

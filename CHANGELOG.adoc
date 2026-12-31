@@ -31,6 +31,9 @@ Their other constructors are unchanged.
 This includes the changes which reference an unknown object, or which contain a value of the wrong type.
 Changes and references to unknown objects were previously ignored and the rest of the commit was applied.
 As a result, `IDefaultProjectDataVersioningRestService#createCommit` returns `null` in this case.
+- https://github.com/eclipse-sirius/sirius-web/issues/7305[#7305] [sirius-web] The createCommit and createBranch REST APIs now return `404` for an unknown project, instead of an empty `200` response.
+The createProject and createBranch REST APIs also return `400` when the project or the branch cannot be created.
+The deleteBranch REST API now returns `400` when the branch cannot be deleted and `404` when it does not exist, instead of `204`.
 
 
 
@@ -65,6 +68,7 @@ As a result, `IDefaultProjectDataVersioningRestService#createCommit` returns `nu
 - https://github.com/eclipse-sirius/sirius-web/issues/7301[#7301] [sirius-web] Return an error when a change cannot be applied by the createCommit REST API.
 - https://github.com/eclipse-sirius/sirius-web/issues/7302[#7302] [sirius-web] Make `@type` optional in the request of the createCommit REST API, as in the specification.
 - https://github.com/eclipse-sirius/sirius-web/issues/7304[#7304] [sirius-web] Allow the objects returned by the REST API to be sent back in a commit, and return the values of the multivalued attributes in the changes of a commit.
+- https://github.com/eclipse-sirius/sirius-web/issues/7305[#7305] [sirius-web] Return an error when a project, a commit or a branch cannot be created, or when a branch cannot be deleted, by the REST API.
 
 
 === New Features

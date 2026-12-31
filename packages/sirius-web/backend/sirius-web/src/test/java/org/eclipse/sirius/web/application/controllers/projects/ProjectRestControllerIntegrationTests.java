@@ -339,6 +339,22 @@ public class ProjectRestControllerIntegrationTests extends AbstractIntegrationTe
 
     @Test
     @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we create a project with an invalid name, then it should return an error")
+    public void givenSiriusWebRestAPIWhenWeCreateAProjectWithAnInvalidNameThenItShouldReturnAnError() {
+        var webTestClient = WebTestClient.bindToServer()
+                .baseUrl(this.getHTTPBaseUrl())
+                .build();
+
+        webTestClient
+                .post()
+                .uri("/api/rest/projects?name=")
+                .exchange()
+                .expectStatus()
+                .isBadRequest();
+    }
+
+    @Test
+    @GivenSiriusWebServer
     @DisplayName("Given the Sirius Web REST API, when we update the name of a project, then it should be updated")
     public void givenSiriusWebRestAPIWhenWeUpdateTheNameOfProjectTheItShouldBeUpdated() {
         var webTestClient = WebTestClient.bindToServer()

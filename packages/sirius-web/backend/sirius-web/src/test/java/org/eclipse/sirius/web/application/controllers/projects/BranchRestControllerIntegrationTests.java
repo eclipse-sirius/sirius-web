@@ -98,8 +98,8 @@ public class BranchRestControllerIntegrationTests extends AbstractIntegrationTes
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given the Sirius Web REST API, when we ask for the creation of a branch, then it should return an empty response")
-    public void givenSiriusWebRestAPIWhenWeAskForTheCreationOfABranchThenItShouldReturnAnEmptyResponse() {
+    @DisplayName("Given the Sirius Web REST API, when we ask for the creation of a branch, then it should return an error")
+    public void givenSiriusWebRestAPIWhenWeAskForTheCreationOfABranchThenItShouldReturnAnError() {
         var webTestClient = WebTestClient.bindToServer()
                 .baseUrl(this.getHTTPBaseUrl())
                 .build();
@@ -112,15 +112,13 @@ public class BranchRestControllerIntegrationTests extends AbstractIntegrationTes
                 .bodyValue(requestBody)
                 .exchange()
                 .expectStatus()
-                .isOk()
-                .expectBody()
-                .isEmpty();
+                .isBadRequest();
     }
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given the Sirius Web REST API, when we ask for the creation of a branch on an invalid project, then it should return an empty response")
-    public void givenSiriusWebRestAPIWhenWeAskForTheCreationOfABranchOnAnInvalidProjectThenItShouldReturnAnEmptyResponse() {
+    @DisplayName("Given the Sirius Web REST API, when we ask for the creation of a branch on an invalid project, then it should return an error")
+    public void givenSiriusWebRestAPIWhenWeAskForTheCreationOfABranchOnAnInvalidProjectThenItShouldReturnAnError() {
         var webTestClient = WebTestClient.bindToServer()
                 .baseUrl(this.getHTTPBaseUrl())
                 .build();
@@ -133,9 +131,7 @@ public class BranchRestControllerIntegrationTests extends AbstractIntegrationTes
                 .bodyValue(requestBody)
                 .exchange()
                 .expectStatus()
-                .isOk()
-                .expectBody()
-                .isEmpty();
+                .isNotFound();
     }
 
     @Test
@@ -181,8 +177,8 @@ public class BranchRestControllerIntegrationTests extends AbstractIntegrationTes
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given the Sirius Web REST API, when we ask for the deletion of a branch, then it should return a no content response")
-    public void givenSiriusWebRestAPIWhenWeAskForTheDeletionOfABranchThenItShouldReturnANoContentResponse() {
+    @DisplayName("Given the Sirius Web REST API, when we ask for the deletion of a branch, then it should return an error")
+    public void givenSiriusWebRestAPIWhenWeAskForTheDeletionOfABranchThenItShouldReturnAnError() {
         var webTestClient = WebTestClient.bindToServer()
                 .baseUrl(this.getHTTPBaseUrl())
                 .build();
@@ -193,9 +189,24 @@ public class BranchRestControllerIntegrationTests extends AbstractIntegrationTes
                 .uri(uri)
                 .exchange()
                 .expectStatus()
-                .isNoContent()
-                .expectBody()
-                .isEmpty();
+                .isBadRequest();
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for the deletion of an unknown branch, then it should return an error")
+    public void givenSiriusWebRestAPIWhenWeAskForTheDeletionOfAnUnknownBranchThenItShouldReturnAnError() {
+        var webTestClient = WebTestClient.bindToServer()
+                .baseUrl(this.getHTTPBaseUrl())
+                .build();
+
+        var uri = String.format("/api/rest/projects/%s/branches/%s", TestIdentifiers.UML_SAMPLE_PROJECT, TestIdentifiers.INVALID_PROJECT);
+        webTestClient
+                .delete()
+                .uri(uri)
+                .exchange()
+                .expectStatus()
+                .isNotFound();
     }
 
     @Test

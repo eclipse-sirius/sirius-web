@@ -17,7 +17,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
-import org.eclipse.sirius.components.core.api.ErrorPayload;
 import org.eclipse.sirius.components.graphql.api.IEditingContextDispatcher;
 import org.eclipse.sirius.web.application.project.data.versioning.dto.CreateBranchRestInput;
 import org.eclipse.sirius.web.application.project.data.versioning.dto.CreateBranchRestSuccessPayload;
@@ -95,10 +94,13 @@ public class BranchRestController {
     @ApiResponses(value = {
         @ApiResponse(responseCode = "201", description = "Created", content = {
             @Content(mediaType = "application/json", schema = @Schema(implementation = RestBranch.class))
-        })
+        }),
+        @ApiResponse(responseCode = "400", description = "Bad Request, the branch cannot be created", content = { @Content() }),
+        @ApiResponse(responseCode = "404", description = "Not Found", content = { @Content() })
     })
     @PostMapping
     public ResponseEntity<RestBranch> createBranch(@PathVariable String projectId, @RequestBody RestBranchRequest requestBody) {
+        var response = new ResponseEntity<RestBranch>(HttpStatus.NOT_FOUND);
         var optionalEditingContextId = this.projectEditingContextService.getEditingContextId(projectId);
         if (optionalEditingContextId.isPresent()) {
             var editingContextId = optionalEditingContextId.get();
@@ -109,11 +111,12 @@ public class BranchRestController {
             }
             var payload = this.editingContextDispatcher.dispatchMutation(editingContextId, new CreateBranchRestInput(UUID.randomUUID(), requestBody.name(), commitId)).block(Duration.ofSeconds(TIMEOUT));
             if (payload instanceof CreateBranchRestSuccessPayload successPayload) {
-                return new ResponseEntity<>(successPayload.branch(), HttpStatus.CREATED);
+                response = new ResponseEntity<>(successPayload.branch(), HttpStatus.CREATED);
+            } else {
+                response = new ResponseEntity<>(HttpStatus.BAD_REQUEST);
             }
         }
-        // The specification does not handle other HttpStatus than HttpStatus.CREATED for this endpoint
-        return null;
+        return response;
     }
 
     @Operation(description = "Get branch by project and ID.")
@@ -141,7 +144,7 @@ public class BranchRestController {
         @ApiResponse(responseCode = "200", description = "OK", content = {
             @Content(mediaType = "application/json", schema = @Schema(implementation = RestBranch.class))
         }),
-        @ApiResponse(responseCode = "204", description = "No content", content = { @Content() }),
+        @ApiResponse(responseCode = "400", description = "Bad Request, the branch cannot be deleted", content = { @Content() }),
         @ApiResponse(responseCode = "404", description = "Not Found", content = { @Content() })
     })
     @DeleteMapping(path = "/{branchId}")
@@ -156,8 +159,8 @@ public class BranchRestController {
                 var payload = this.editingContextDispatcher.dispatchQuery(editingContextId, new DeleteBranchRestInput(UUID.randomUUID(), branchId)).block(Duration.ofSeconds(TIMEOUT));
                 if (payload instanceof DeleteBranchRestSuccessPayload successPayload) {
                     responseEntity = new ResponseEntity<>(successPayload.branch(), HttpStatus.OK);
-                } else if (payload instanceof ErrorPayload) {
-                    responseEntity = new ResponseEntity<>(HttpStatus.NO_CONTENT);
+                } else if (this.getBranchById(projectId, branchId).getStatusCode().is2xxSuccessful()) {
+                    responseEntity = new ResponseEntity<>(HttpStatus.BAD_REQUEST);
                 }
             }
         }
