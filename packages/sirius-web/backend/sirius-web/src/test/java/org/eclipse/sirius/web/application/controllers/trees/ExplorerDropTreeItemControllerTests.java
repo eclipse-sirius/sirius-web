@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2026 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -184,7 +184,7 @@ public class ExplorerDropTreeItemControllerTests extends AbstractIntegrationTest
     @Test
     @GivenSiriusWebServer
     @DisplayName("Given a studio, when we drag and drop an item on itself in the explorer, then nothing is changed")
-    public void givenStudioWhenWeDragAndDropAnItemOnItselfTheNothingIsChanged() {
+    public void givenAStudioWhenWeDragAndDropAnItemOnItselfInTheExplorerThenNothingIsChanged() {
         var expandedIds = List.of(
                 StudioIdentifiers.DOMAIN_DOCUMENT.toString(),
                 StudioIdentifiers.DOMAIN_OBJECT.toString(),

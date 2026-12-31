@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025, 2026 Obeo.
+ * Copyright (c) 2025, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -103,8 +103,8 @@ public class ProjectDuplicateControllerIntegrationTests extends AbstractIntegrat
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a project, when the duplication of the project is requested, then the project with its representation and semantic data are available")
-    public void checkProjectDuplication() {
+    @DisplayName("Given a project, when it is duplicated, then the copy contains its representation and semantic data")
+    public void givenAProjectWhenItIsDuplicatedThenTheCopyContainsItsRepresentationAndSemanticData() {
         var input = new DuplicateProjectInput(UUID.randomUUID(), FlowIdentifier.PROJECT_ID);
         var result = this.duplicateProjectMutationRunner.run(input);
         String typename = JsonPath.read(result.data(), "$.data.duplicateProject.__typename");

@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025, 2026 Obeo.
+ * Copyright (c) 2025, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -81,8 +81,8 @@ public class GroupPaletteControllerTests extends AbstractIntegrationTests {
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a diagram with some nodes, then we can request a group palette on several nodes")
-    public void givenDiagramWithSomeNodesThenWeCanRequestAGroupPalette() {
+    @DisplayName("Given two diagram nodes, when their group palette is requested, then it contains two tools")
+    public void givenTwoDiagramNodesWhenTheirGroupPaletteIsRequestedThenItContainsTwoTools() {
         var flux = this.givenSubscriptionToLifeCycleDiagram();
         var diagramId = new AtomicReference<String>();
 

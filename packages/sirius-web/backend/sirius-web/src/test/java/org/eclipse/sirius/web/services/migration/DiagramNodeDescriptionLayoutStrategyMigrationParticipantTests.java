@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025 Obeo.
+ * Copyright (c) 2025, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -43,8 +43,8 @@ public class DiagramNodeDescriptionLayoutStrategyMigrationParticipantTests exten
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a project with an old model, NodeDescriptionLayoutStrategyMigrationParticipant migrates the model correctly")
-    public void givenAnOldModelMigrationParticipantCanBeContributedToUpdateTheModel() {
+    @DisplayName("Given a legacy node layout strategy, when the document is loaded, then node styles retain the layout settings")
+    public void givenALegacyNodeLayoutStrategyWhenTheDocumentIsLoadedThenNodeStylesRetainTheLayoutSettings() {
         var optionalEditingContext = this.editingContextSearchService.findById(MigrationIdentifiers.MIGRATION_NODE_DESCRIPTION_LAYOUT_STRATEGY_STUDIO.toString());
         assertThat(optionalEditingContext).isPresent();
         this.testIsMigrationSuccessful(optionalEditingContext.get());

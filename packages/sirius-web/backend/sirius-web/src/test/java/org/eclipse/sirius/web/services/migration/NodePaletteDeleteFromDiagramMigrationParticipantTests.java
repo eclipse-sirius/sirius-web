@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025 Obeo.
+ * Copyright (c) 2025, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -43,8 +43,8 @@ public class NodePaletteDeleteFromDiagramMigrationParticipantTests extends Abstr
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given a project with an old model, NodePaletteDeleteFromDiagramMigrationParticipant migrates the model correctly")
-    public void givenAnOldModelMigrationParticipantCanBeContributedToUpdateTheModel() {
+    @DisplayName("Given a legacy node palette, when the document is loaded, then the delete from diagram tool reflects the original configuration")
+    public void givenALegacyNodePaletteWhenTheDocumentIsLoadedThenTheDeleteFromDiagramToolReflectsTheOriginalConfiguration() {
         var optionalEditingContext = this.editingContextSearchService.findById(MigrationIdentifiers.MIGRATION_NODE_PALETTE_DELETE_FROM_DIAGRAM_TOOL_STUDIO.toString());
         assertThat(optionalEditingContext).isPresent();
         this.testIsMigrationSuccessful(optionalEditingContext.get());

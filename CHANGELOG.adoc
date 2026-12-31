@@ -104,6 +104,7 @@ A new `configuration-properties` page has been added in the `getting-module`.
 - [doc] Document the content and goal of the sirius-web-projects-domain module.
 - [sirius-web] Restore the ability to start the frontend in dev mode with verbose logs with `npm run start-verbose`
 - [doc] Document the content and goal of the sirius-web-projects-images-domain module.
+- [test] Add missing `@DisplayName` annotations to some tests to improve their readability in the test reports.
 
 
 

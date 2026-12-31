@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2026 Obeo.
+ * Copyright (c) 2026, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -29,6 +29,7 @@ import org.eclipse.sirius.components.annotations.spring.graphql.MutationDataFetc
 import org.eclipse.sirius.components.annotations.spring.graphql.QueryDataFetcher;
 import org.eclipse.sirius.components.annotations.spring.graphql.SubscriptionDataFetcher;
 import org.eclipse.sirius.components.graphql.api.IDataFetcherWithFieldCoordinates;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -43,7 +44,8 @@ public abstract class AbstractGraphQLCodingRulesTests {
     protected abstract JavaClasses getClasses();
 
     @Test
-    public void dataFetcherWithFieldCoordinatesShouldHaveDataFetcherAnnotation() {
+    @DisplayName("Given a data fetcher with field coordinates, when its annotations are checked, then it has a data fetcher annotation")
+    public void givenADataFetcherWithFieldCoordinatesWhenItsAnnotationsAreCheckedThenItHasADataFetcherAnnotation() {
         ArchRule rule = ArchRuleDefinition.classes()
             .that()
             .resideInAPackage(this.getProjectRootPackage())
@@ -55,7 +57,8 @@ public abstract class AbstractGraphQLCodingRulesTests {
     }
 
     @Test
-    public void dataFetcherShouldRespectNamingConventions() {
+    @DisplayName("Given an annotated data fetcher, when its class name is checked, then it matches the declared type and field")
+    public void givenAnAnnotatedDataFetcherWhenItsClassNameIsCheckedThenItMatchesTheDeclaredTypeAndField() {
         ArchRule rule = ArchRuleDefinition.classes()
             .that()
             .resideInAPackage(this.getProjectRootPackage())
