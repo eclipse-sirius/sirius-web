@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2026 Obeo.
+ * Copyright (c) 2026, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -11,6 +11,7 @@
  *     Obeo - initial API and implementation
  *******************************************************************************/
 const childProcess = require("child_process");
+const path = require("path");
 
 const event = process.env.GITHUB_EVENT;
 
@@ -29,11 +30,14 @@ let addedDocumentationLines = 0;
 
 for (const line of diff.split(/\r?\n/)) {
   if (line.startsWith("+++ b/")) {
-    changedFilePath = line.substring("+++ b/".length);
+    changedFilePath = line.substring("+++ b/".length).split("\t", 1)[0];
   } else if (line.startsWith("+++ ")) {
     changedFilePath = "";
   } else if (line.startsWith("+") && line.trim().length > 1) {
-    if (changedFilePath.startsWith("doc/content/")) {
+    if (
+      changedFilePath.startsWith("doc/content/") ||
+      path.posix.basename(changedFilePath) === "README.adoc"
+    ) {
       addedDocumentationLines++;
     }
   }
@@ -42,12 +46,7 @@ for (const line of diff.split(/\r?\n/)) {
 const addedCodeLines = Number.parseInt(
   childProcess.execFileSync(
     "java",
-    [
-      "scripts/PullRequestSizeChecker.java",
-      baseSHA,
-      headSHA,
-      "--size-only",
-    ],
+    ["scripts/PullRequestSizeChecker.java", baseSHA, headSHA, "--size-only"],
     { encoding: "utf8" },
   ),
   10,
@@ -61,7 +60,7 @@ console.log(`Required documentation lines: ${requiredDocumentationLines}`);
 
 if (addedDocumentationLines < requiredDocumentationLines) {
   console.log(
-    `This pull request must add at least ${requiredDocumentationLines} non-blank documentation lines under doc/content. It currently adds ${addedDocumentationLines}.`,
+    `This pull request must add at least ${requiredDocumentationLines} non-blank documentation lines under doc/content or in README.adoc files. It currently adds ${addedDocumentationLines}.`,
   );
   process.exit(1);
 }
