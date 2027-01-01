@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2025 Obeo.
+ * Copyright (c) 2024, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -14,6 +14,7 @@ package org.eclipse.sirius.web.application.project.data.versioning.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -34,14 +35,26 @@ public record RestDataIdentity(
 
         @Schema(requiredMode = RequiredMode.REQUIRED, description = "DataIdentity")
         @JsonProperty("@type")
-        String type) {
+        String type,
+
+        @Schema(requiredMode = RequiredMode.REQUIRED, description = "Other identifiers for the record, especially if the record was created or represented in other software applications or databases")
+        List<String> alias,
+
+        @Schema(requiredMode = RequiredMode.REQUIRED, types = { "string", "null" }, description = "The statement that provides details about the record")
+        String description,
+
+        @Schema(requiredMode = RequiredMode.REQUIRED, types = { "string", "null" }, description = "The human-friendly identifier of the record")
+        String name) {
 
     public RestDataIdentity {
         Objects.requireNonNull(id);
         Objects.requireNonNull(type);
+        Objects.requireNonNull(alias);
+        // description can be null
+        // name can be null
     }
 
     public RestDataIdentity(UUID id) {
-        this(id, "DataIdentity");
+        this(id, "DataIdentity", List.of(), null, null);
     }
 }

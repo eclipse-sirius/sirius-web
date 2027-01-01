@@ -24,6 +24,16 @@
 - https://github.com/eclipse-sirius/sirius-web/issues/2161[#2161] [form] Add `flexboxAlignItems`, `flexboxJustifyContent`, `margin`, `padding` and `gap` to the View DSL's `FlexboxContainerDescription`.
 The GraphQL `FlexboxContainer` type exposes the matching `alignItems: String!`, `justifyContent: String!`, `margin: String`, `padding: String` and `gap: String` fields.
 To preserve the previous layout, set both required fields, `alignItems` and `justifyContent`, to `stretch` when building a `FlexboxContainer`.
+- https://github.com/eclipse-sirius/sirius-web/issues/7299[#7299] [sirius-web] The `previousCommits` property of the commits returned by the REST API is now named `previousCommit`, as required by the Systems Modeling API specification.
+- https://github.com/eclipse-sirius/sirius-web/issues/7300[#7300] [sirius-web] The canonical constructors of `RestProject`, `RestBranch`, `RestCommit`, `RestDataVersion` and `RestDataIdentity` have new parameters for the properties required by the specification.
+Their other constructors are unchanged.
+- https://github.com/eclipse-sirius/sirius-web/issues/7301[#7301] [sirius-web] The createCommit REST API now returns `400` and leaves the project unchanged when at least one of the changes cannot be applied.
+This includes the changes which reference an unknown object, or which contain a value of the wrong type.
+Changes and references to unknown objects were previously ignored and the rest of the commit was applied.
+As a result, `IDefaultProjectDataVersioningRestService#createCommit` returns `null` in this case.
+- https://github.com/eclipse-sirius/sirius-web/issues/7305[#7305] [sirius-web] The createCommit and createBranch REST APIs now return `404` for an unknown project, instead of an empty `200` response.
+The createProject and createBranch REST APIs also return `400` when the project or the branch cannot be created.
+The deleteBranch REST API now returns `400` when the branch cannot be deleted and `404` when it does not exist, instead of `204`.
 
 
 
@@ -52,6 +62,13 @@ To preserve the previous layout, set both required fields, `alignItems` and `jus
 - https://github.com/eclipse-sirius/sirius-web/issues/7187[#7187] [diagram] Fix an issue where creation handles were not aligned with their node or edge owner when an Arrange All action was triggered.
 - https://github.com/eclipse-sirius/sirius-web/issues/7230[#7230] [sirius-web] Return to main when the project semantic data currently being edited is deleted.
 - https://github.com/eclipse-sirius/sirius-web/issues/7288[#7288] [diagram] Fix an issue where the distribute spacing tools could misplace some nodes when four or more nodes were selected.
+- https://github.com/eclipse-sirius/sirius-web/issues/7298[#7298] [sirius-web] Return `404` when the elements of an unknown commit are requested with the REST API.
+- https://github.com/eclipse-sirius/sirius-web/issues/7299[#7299] [sirius-web] Use the name of the specification for the `previousCommit` property in the REST API.
+- https://github.com/eclipse-sirius/sirius-web/issues/7300[#7300] [sirius-web] Return all the properties required by the specification for projects, branches, commits and changes in the REST API.
+- https://github.com/eclipse-sirius/sirius-web/issues/7301[#7301] [sirius-web] Return an error when a change cannot be applied by the createCommit REST API.
+- https://github.com/eclipse-sirius/sirius-web/issues/7302[#7302] [sirius-web] Make `@type` optional in the request of the createCommit REST API, as in the specification.
+- https://github.com/eclipse-sirius/sirius-web/issues/7304[#7304] [sirius-web] Allow the objects returned by the REST API to be sent back in a commit, and return the values of the multivalued attributes in the changes of a commit.
+- https://github.com/eclipse-sirius/sirius-web/issues/7305[#7305] [sirius-web] Return an error when a project, a commit or a branch cannot be created, or when a branch cannot be deleted, by the REST API.
 
 
 === New Features

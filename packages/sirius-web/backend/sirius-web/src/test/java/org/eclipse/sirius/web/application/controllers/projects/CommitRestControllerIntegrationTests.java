@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2025 Obeo.
+ * Copyright (c) 2024, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -297,8 +297,8 @@ public class CommitRestControllerIntegrationTests extends AbstractIntegrationTes
 
     @Test
     @GivenSiriusWebServer
-    @DisplayName("Given the Sirius Web REST API, when we ask for the creation of a commit on an invalid project, then it should return an empty response")
-    public void givenSiriusWebRestAPIWhenWeAskForTheCreationOfACommitOnAnInvalidProjectThenItShouldReturnAnEmptyResponse() {
+    @DisplayName("Given the Sirius Web REST API, when we ask for the creation of a commit on an invalid project, then it should return an error")
+    public void givenSiriusWebRestAPIWhenWeAskForTheCreationOfACommitOnAnInvalidProjectThenItShouldReturnAnError() {
         var webTestClient = WebTestClient.bindToServer()
                 .baseUrl(this.getHTTPBaseUrl())
                 .build();
@@ -311,9 +311,7 @@ public class CommitRestControllerIntegrationTests extends AbstractIntegrationTes
                 .bodyValue(requestBody)
                 .exchange()
                 .expectStatus()
-                .isOk()
-                .expectBody()
-                .isEmpty();
+                .isNotFound();
     }
 
     @Test
@@ -444,5 +442,271 @@ public class CommitRestControllerIntegrationTests extends AbstractIntegrationTes
                 .exchange()
                 .expectStatus()
                 .isNotFound();
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for a specific commit, then all the properties required by the specification should be returned")
+    public void givenSiriusWebRestAPIWhenWeAskForASpecificCommitThenAllThePropertiesRequiredByTheSpecificationShouldBeReturned() {
+        var webTestClient = WebTestClient.bindToServer()
+                .baseUrl(this.getHTTPBaseUrl())
+                .build();
+
+        var uri = String.format("/api/rest/projects/%s/commits/%s", TestIdentifiers.UML_SAMPLE_PROJECT, TestIdentifiers.UML_SAMPLE_PROJECT);
+        webTestClient
+                .get()
+                .uri(uri)
+                .exchange()
+                .expectStatus()
+                .isOk()
+                .expectBody()
+                .jsonPath("$.alias").isArray()
+                .jsonPath("$.description").hasJsonPath()
+                .jsonPath("$.name").hasJsonPath();
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for the changes of a commit, then all the properties required by the specification should be returned")
+    public void givenSiriusWebRestAPIWhenWeAskForTheChangesOfACommitThenAllThePropertiesRequiredByTheSpecificationShouldBeReturned() {
+        var webTestClient = WebTestClient.bindToServer()
+                .baseUrl(this.getHTTPBaseUrl())
+                .build();
+
+        var uri = String.format("/api/rest/projects/%s/commits/%s/changes", TestIdentifiers.ECORE_SAMPLE_PROJECT, TestIdentifiers.ECORE_SAMPLE_PROJECT);
+        webTestClient
+                .get()
+                .uri(uri)
+                .exchange()
+                .expectStatus()
+                .isOk()
+                .expectBody()
+                .jsonPath("$[0].alias").isArray()
+                .jsonPath("$[0].description").hasJsonPath()
+                .jsonPath("$[0].name").hasJsonPath()
+                .jsonPath("$[0].identity.alias").isArray()
+                .jsonPath("$[0].identity.description").hasJsonPath()
+                .jsonPath("$[0].identity.name").hasJsonPath();
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for a specific commit, then the previousCommit property should be named as in the specification")
+    public void givenSiriusWebRestAPIWhenWeAskForASpecificCommitThenThePreviousCommitPropertyShouldBeNamedAsInTheSpecification() {
+        var webTestClient = WebTestClient.bindToServer()
+                .baseUrl(this.getHTTPBaseUrl())
+                .build();
+
+        var uri = String.format("/api/rest/projects/%s/commits/%s", TestIdentifiers.UML_SAMPLE_PROJECT, TestIdentifiers.UML_SAMPLE_PROJECT);
+        webTestClient
+                .get()
+                .uri(uri)
+                .exchange()
+                .expectStatus()
+                .isOk()
+                .expectBody()
+                .jsonPath("$.previousCommit").isArray()
+                .jsonPath("$.previousCommits").doesNotExist();
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for the creation of a commit with the update of an unknown object, then it should return an error and not modify the project")
+    public void givenSiriusWebRestAPIWhenWeAskForTheCreationOfACommitWithTheUpdateOfAnUnknownObjectThenItShouldReturnAnErrorAndNotModifyTheProject() {
+        this.assertCommitIsRejected("""
+                { "identity": { "@id": "3a4d2a45-5de0-4f56-8f23-4fb1474a9fea" }, "payload": { "@type": "EPackage", "name": "unknown" } }
+                """);
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for the creation of a commit with the deletion of an unknown object, then it should return an error and not modify the project")
+    public void givenSiriusWebRestAPIWhenWeAskForTheCreationOfACommitWithTheDeletionOfAnUnknownObjectThenItShouldReturnAnErrorAndNotModifyTheProject() {
+        this.assertCommitIsRejected("""
+                { "identity": { "@id": "3a4d2a45-5de0-4f56-8f23-4fb1474a9fea" }, "payload": null }
+                """);
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for the creation of a commit with an object of an unknown type, then it should return an error and not modify the project")
+    public void givenSiriusWebRestAPIWhenWeAskForTheCreationOfACommitWithAnObjectOfAnUnknownTypeThenItShouldReturnAnErrorAndNotModifyTheProject() {
+        this.assertCommitIsRejected("""
+                { "payload": { "@type": "UnknownType", "name": "unknown" } }
+                """);
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for the creation of a commit with an empty change, then it should return an error and not modify the project")
+    public void givenSiriusWebRestAPIWhenWeAskForTheCreationOfACommitWithAnEmptyChangeThenItShouldReturnAnErrorAndNotModifyTheProject() {
+        this.assertCommitIsRejected("""
+                { "identity": null, "payload": null }
+                """);
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for the creation of a commit with an attribute value of the wrong type, then it should return an error and not modify the project")
+    public void givenSiriusWebRestAPIWhenWeAskForTheCreationOfACommitWithAnAttributeValueOfTheWrongTypeThenItShouldReturnAnErrorAndNotModifyTheProject() {
+        this.assertCommitIsRejected("""
+                { "payload": { "@type": "EReference", "name": "newReference", "upperBound": "text" } }
+                """);
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for the creation of a commit with a reference to an unknown object, then it should return an error and not modify the project")
+    public void givenSiriusWebRestAPIWhenWeAskForTheCreationOfACommitWithAReferenceToAnUnknownObjectThenItShouldReturnAnErrorAndNotModifyTheProject() {
+        this.assertCommitIsRejected("""
+                { "payload": { "@type": "EReference", "name": "newReference", "eType": { "@id": "3a4d2a45-5de0-4f56-8f23-4fb1474a9fea" } } }
+                """);
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for the creation of a commit with a multivalued reference to an unknown object, then it should return an error and not modify the project")
+    public void givenSiriusWebRestAPIWhenWeAskForTheCreationOfACommitWithAMultivaluedReferenceToAnUnknownObjectThenItShouldReturnAnErrorAndNotModifyTheProject() {
+        this.assertCommitIsRejected("""
+                { "payload": { "@type": "EClass", "name": "NewClass", "eSuperTypes": [{ "@id": "3a4d2a45-5de0-4f56-8f23-4fb1474a9fea" }] } }
+                """);
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for the creation of a commit with references to existing objects, then it should be accepted")
+    public void givenSiriusWebRestAPIWhenWeAskForTheCreationOfACommitWithReferencesToExistingObjectsThenItShouldBeAccepted() {
+        var webTestClient = WebTestClient.bindToServer()
+                .baseUrl(this.getHTTPBaseUrl())
+                .build();
+
+        var requestBody = """
+                {
+                    "change": [
+                        {
+                            "identity": { "@id": "%s" },
+                            "payload": { "@type": "EPackage", "name": "updatedPackageName", "eClassifiers": [{ "@id": "%s" }], "eSubpackages": [], "eSuperPackage": null }
+                        }
+                    ]
+                }
+                """.formatted(TestIdentifiers.EPACKAGE_OBJECT.toString(), TestIdentifiers.ECLASS_OBJECT.toString());
+
+        webTestClient
+                .post()
+                .uri(String.format("/api/rest/projects/%s/commits", TestIdentifiers.ECORE_SAMPLE_PROJECT))
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue(requestBody)
+                .exchange()
+                .expectStatus()
+                .isCreated();
+
+        this.assertPackageName(webTestClient, "updatedPackageName");
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for the creation of a commit with an object returned by the API, then the object should not be modified")
+    public void givenSiriusWebRestAPIWhenWeAskForTheCreationOfACommitWithAnObjectReturnedByTheAPIThenTheObjectShouldNotBeModified() {
+        var webTestClient = WebTestClient.bindToServer()
+                .baseUrl(this.getHTTPBaseUrl())
+                .build();
+
+        var payload = webTestClient
+                .get()
+                .uri(String.format("/api/rest/projects/%s/commits/%s/elements/%s", TestIdentifiers.ECORE_SAMPLE_PROJECT, TestIdentifiers.ECORE_SAMPLE_PROJECT, TestIdentifiers.EPACKAGE_OBJECT))
+                .exchange()
+                .expectStatus()
+                .isOk()
+                .expectBody(String.class)
+                .returnResult()
+                .getResponseBody();
+
+        webTestClient
+                .post()
+                .uri(String.format("/api/rest/projects/%s/commits", TestIdentifiers.ECORE_SAMPLE_PROJECT))
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue("""
+                        { "change": [{ "identity": { "@id": "%s" }, "payload": %s }] }
+                        """.formatted(TestIdentifiers.EPACKAGE_OBJECT.toString(), payload))
+                .exchange()
+                .expectStatus()
+                .isCreated();
+
+        this.assertPackageName(webTestClient, "Sample");
+    }
+
+    /**
+     * Sends a valid change along with the given invalid one, to ensure that the valid change is not applied either.
+     */
+    private void assertCommitIsRejected(String invalidChange) {
+        var webTestClient = WebTestClient.bindToServer()
+                .baseUrl(this.getHTTPBaseUrl())
+                .build();
+
+        var requestBody = """
+                {
+                    "change": [
+                        {
+                            "identity": { "@id": "%s" },
+                            "payload": { "@type": "EPackage", "name": "updatedPackageName" }
+                        },
+                        %s
+                    ]
+                }
+                """.formatted(TestIdentifiers.EPACKAGE_OBJECT.toString(), invalidChange);
+
+        webTestClient
+                .post()
+                .uri(String.format("/api/rest/projects/%s/commits", TestIdentifiers.ECORE_SAMPLE_PROJECT))
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue(requestBody)
+                .exchange()
+                .expectStatus()
+                .isBadRequest();
+
+        this.assertPackageName(webTestClient, "Sample");
+    }
+
+    private void assertPackageName(WebTestClient webTestClient, String expectedName) {
+        webTestClient
+                .get()
+                .uri(String.format("/api/rest/projects/%s/commits/%s/elements", TestIdentifiers.ECORE_SAMPLE_PROJECT, TestIdentifiers.ECORE_SAMPLE_PROJECT))
+                .exchange()
+                .expectStatus()
+                .isOk()
+                .expectBody()
+                .jsonPath("$.length()").isEqualTo(2)
+                .jsonPath("$[0].name").isEqualTo(expectedName);
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for the creation of a commit without the optional types, then the changes should be applied")
+    public void givenSiriusWebRestAPIWhenWeAskForTheCreationOfACommitWithoutTheOptionalTypesThenTheChangesShouldBeApplied() {
+        var webTestClient = WebTestClient.bindToServer()
+                .baseUrl(this.getHTTPBaseUrl())
+                .build();
+
+        var requestBody = """
+                {
+                    "change": [
+                        {
+                            "identity": { "@id": "%s" },
+                            "payload": { "@type": "EPackage", "name": "updatedPackageName" }
+                        }
+                    ]
+                }
+                """.formatted(TestIdentifiers.EPACKAGE_OBJECT.toString());
+
+        webTestClient
+                .post()
+                .uri(String.format("/api/rest/projects/%s/commits", TestIdentifiers.ECORE_SAMPLE_PROJECT))
+                .contentType(MediaType.APPLICATION_JSON)
+                .bodyValue(requestBody)
+                .exchange()
+                .expectStatus()
+                .isCreated();
+
+        this.assertPackageName(webTestClient, "updatedPackageName");
     }
 }

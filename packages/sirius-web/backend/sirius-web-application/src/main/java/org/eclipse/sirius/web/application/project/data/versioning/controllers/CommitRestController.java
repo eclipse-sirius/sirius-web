@@ -129,10 +129,13 @@ public class CommitRestController {
     @ApiResponses(value = {
         @ApiResponse(responseCode = "201", description = "Created", content = {
             @Content(mediaType = "application/json", schema = @Schema(implementation = RestCommit.class))
-        })
+        }),
+        @ApiResponse(responseCode = "400", description = "Bad Request, at least one of the changes cannot be applied. The project is not modified.", content = { @Content() }),
+        @ApiResponse(responseCode = "404", description = "Not Found", content = { @Content() })
     })
     @PostMapping
     public ResponseEntity<RestCommit> createCommit(@PathVariable String projectId, @RequestParam Optional<UUID> branchId, @RequestBody RestCommitRequest requestBody) {
+        var response = new ResponseEntity<RestCommit>(HttpStatus.NOT_FOUND);
         var optionalEditingContextId = this.projectEditingContextService.getEditingContextId(projectId);
         if (optionalEditingContextId.isPresent()) {
             var editingContextId = optionalEditingContextId.get();
@@ -150,11 +153,12 @@ public class CommitRestController {
             }
             var payload = this.editingContextDispatcher.dispatchMutation(editingContextId, new CreateCommitRestInput(UUID.randomUUID(), branchId, change, requestBody.description())).block(Duration.ofSeconds(TIMEOUT));
             if (payload instanceof CreateCommitRestSuccessPayload successPayload) {
-                return new ResponseEntity<>(successPayload.commit(), HttpStatus.CREATED);
+                response = new ResponseEntity<>(successPayload.commit(), HttpStatus.CREATED);
+            } else {
+                response = new ResponseEntity<>(HttpStatus.BAD_REQUEST);
             }
         }
-        // The specification does not handle other HttpStatus than HttpStatus.CREATED for this endpoint
-        return null;
+        return response;
     }
 
     @Operation(description = "Get the commit with the given id (commitId) in the given project.")

@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2025 Obeo.
+ * Copyright (c) 2024, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -15,6 +15,7 @@ package org.eclipse.sirius.web.application.project.dto;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.time.OffsetDateTime;
+import java.util.List;
 import java.util.Objects;
 
 import org.eclipse.sirius.web.application.dto.Identified;
@@ -38,6 +39,9 @@ public record RestProject(
         @JsonProperty("@type")
         String type,
 
+        @Schema(requiredMode = RequiredMode.REQUIRED, description = "Other identifiers for the record, especially if the record was created or represented in other software applications or databases")
+        List<String> alias,
+
         @Schema(requiredMode = RequiredMode.REQUIRED, description = "The creation timestamp for the Project, in ISO8601DateTime format")
         OffsetDateTime created,
 
@@ -54,6 +58,7 @@ public record RestProject(
     public RestProject {
         Objects.requireNonNull(id);
         Objects.requireNonNull(type);
+        Objects.requireNonNull(alias);
         Objects.requireNonNull(created);
         Objects.requireNonNull(defaultBranch);
         // description can be null
@@ -67,6 +72,6 @@ public record RestProject(
             Identified defaultBranch,
             String description,
             String name) {
-        this(id, "Project", created, defaultBranch, description, name);
+        this(id, "Project", List.of(), created, defaultBranch, description, name);
     }
 }

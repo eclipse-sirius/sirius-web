@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2025 Obeo.
+ * Copyright (c) 2024, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -190,6 +190,70 @@ public class ObjectRestControllerIntegrationTests extends AbstractIntegrationTes
                 .build();
 
         var uri = String.format("/api/rest/projects/%s/commits/%s/roots", TestIdentifiers.INVALID_PROJECT, TestIdentifiers.INVALID_PROJECT);
+        webTestClient.get()
+                .uri(uri)
+                .exchange()
+                .expectStatus()
+                .isNotFound();
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for all elements at an unknown commit, then it should return an error")
+    public void givenSiriusWebRestAPIWhenWeAskForAllElementsAtAnUnknownCommitThenItShouldReturnAnError() {
+        var webTestClient = WebTestClient.bindToServer()
+                .baseUrl(this.getHTTPBaseUrl())
+                .build();
+
+        var uri = String.format("/api/rest/projects/%s/commits/%s/elements", TestIdentifiers.ECORE_SAMPLE_PROJECT, TestIdentifiers.INVALID_PROJECT);
+        webTestClient.get()
+                .uri(uri)
+                .exchange()
+                .expectStatus()
+                .isNotFound();
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for a specific element at an unknown commit, then it should return an error")
+    public void givenSiriusWebRestAPIWhenWeAskForASpecificElementAtAnUnknownCommitThenItShouldReturnAnError() {
+        var webTestClient = WebTestClient.bindToServer()
+                .baseUrl(this.getHTTPBaseUrl())
+                .build();
+
+        var uri = String.format("/api/rest/projects/%s/commits/%s/elements/%s", TestIdentifiers.ECORE_SAMPLE_PROJECT, TestIdentifiers.INVALID_PROJECT, TestIdentifiers.EPACKAGE_OBJECT);
+        webTestClient.get()
+                .uri(uri)
+                .exchange()
+                .expectStatus()
+                .isNotFound();
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for the relationships of an element at an unknown commit, then it should return an error")
+    public void givenSiriusWebRestAPIWhenWeAskForRelationshipsOfAnElementAtAnUnknownCommitThenItShouldReturnAnError() {
+        var webTestClient = WebTestClient.bindToServer()
+                .baseUrl(this.getHTTPBaseUrl())
+                .build();
+
+        var uri = String.format("/api/rest/projects/%s/commits/%s/elements/%s/relationships", TestIdentifiers.ECORE_SAMPLE_PROJECT, TestIdentifiers.INVALID_PROJECT, TestIdentifiers.EPACKAGE_OBJECT);
+        webTestClient.get()
+                .uri(uri)
+                .exchange()
+                .expectStatus()
+                .isNotFound();
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for the root elements at an unknown commit, then it should return an error")
+    public void givenSiriusWebRestAPIWhenWeAskForTheRootElementsAtAnUnknownCommitThenItShouldReturnAnError() {
+        var webTestClient = WebTestClient.bindToServer()
+                .baseUrl(this.getHTTPBaseUrl())
+                .build();
+
+        var uri = String.format("/api/rest/projects/%s/commits/%s/roots", TestIdentifiers.ECORE_SAMPLE_PROJECT, TestIdentifiers.INVALID_PROJECT);
         webTestClient.get()
                 .uri(uri)
                 .exchange()

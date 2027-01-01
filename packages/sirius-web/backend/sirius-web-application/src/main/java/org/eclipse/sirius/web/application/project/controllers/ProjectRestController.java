@@ -141,7 +141,8 @@ public class ProjectRestController {
     @ApiResponses(value = {
         @ApiResponse(responseCode = "201", description = "Created", content = {
             @Content(mediaType = "application/json", schema = @Schema(implementation = RestProject.class))
-        })
+        }),
+        @ApiResponse(responseCode = "400", description = "Bad Request, the project cannot be created", content = { @Content() })
     })
     @PostMapping
     public ResponseEntity<RestProject> createProject(@RequestParam String name, @RequestParam Optional<String> description) {
@@ -157,8 +158,7 @@ public class ProjectRestController {
             var restProject = new RestProject(projectDTO.id(), DEFAULT_CREATED, new Identified(projectDTO.id()), null, projectDTO.name());
             return new ResponseEntity<>(restProject, HttpStatus.CREATED);
         }
-        // The specification does not handle other HttpStatus than HttpStatus.CREATED for this endpoint
-        return null;
+        return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
     }
 
     @Operation(description = "Update the project with the given id (projectId).")

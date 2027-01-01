@@ -29,6 +29,14 @@
 - The View DSL's `FlexboxContainerDescription` now supports alignment and spacing properties.
 The GraphQL `FlexboxContainer` type adds `alignItems: String!`, `justifyContent: String!`, `margin: String`, `padding: String` and `gap: String`.
 To preserve the previous layout, set both required fields, `alignItems` and `justifyContent`, to `stretch` when building a `FlexboxContainer`.
+- In the REST API, the `previousCommits` property of commits is now named `previousCommit`, as in the Systems Modeling API specification.
+Clients reading `previousCommits` must be updated.
+- In the REST API, creating a commit with a change that cannot be applied now returns a `400` status, and none of the changes of the commit are applied.
+This includes the changes which reference an unknown object, or which contain a value of the wrong type.
+Previously, changes and references to unknown objects were ignored and the rest of the commit was applied.
+- In the REST API, creating a commit or a branch in an unknown project now returns a `404` status, and a project or a branch which cannot be created returns a `400` status.
+Previously, an empty response with a `200` status was returned.
+- In the REST API, deleting a branch now returns a `400` status when it cannot be deleted and a `404` status when it does not exist, instead of a `204` status.
 
 == Bug fixes
 
@@ -37,6 +45,12 @@ To preserve the previous layout, set both required fields, `alignItems` and `jus
 - Fix an issue where creation handles were not aligned with their node or edge owner when an Arrange All action was triggered.
 - When the branch currently open in a project is deleted, the workbench automatically switches to `main`.
 - Fix an issue where the distribute spacing tools could misplace some nodes when four or more nodes were selected.
+- The REST API now returns a `404` status when the elements, the root elements or the relationships of an element are requested for a commit that does not exist.
+- The REST API now returns all the properties required by the Systems Modeling API specification for projects, branches, commits and changes.
+The properties without a value are returned as `null`, or as an empty list for `alias`.
+- The REST API now accepts the creation of commits without `@type` in the commit, its changes and their identities, as in the Systems Modeling API specification.
+- An object returned by the REST API can now be sent back in a commit, even if some of its attributes have no value or several values.
+The changes of a commit also contain the values of the multivalued attributes, instead of an empty list.
 
 
 == New features

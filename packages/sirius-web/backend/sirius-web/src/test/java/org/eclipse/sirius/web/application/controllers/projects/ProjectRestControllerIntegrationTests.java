@@ -339,6 +339,22 @@ public class ProjectRestControllerIntegrationTests extends AbstractIntegrationTe
 
     @Test
     @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we create a project with an invalid name, then it should return an error")
+    public void givenSiriusWebRestAPIWhenWeCreateAProjectWithAnInvalidNameThenItShouldReturnAnError() {
+        var webTestClient = WebTestClient.bindToServer()
+                .baseUrl(this.getHTTPBaseUrl())
+                .build();
+
+        webTestClient
+                .post()
+                .uri("/api/rest/projects?name=")
+                .exchange()
+                .expectStatus()
+                .isBadRequest();
+    }
+
+    @Test
+    @GivenSiriusWebServer
     @DisplayName("Given the Sirius Web REST API, when we update the name of a project, then it should be updated")
     public void givenSiriusWebRestAPIWhenWeUpdateTheNameOfProjectTheItShouldBeUpdated() {
         var webTestClient = WebTestClient.bindToServer()
@@ -424,5 +440,25 @@ public class ProjectRestControllerIntegrationTests extends AbstractIntegrationTe
                 .exchange()
                 .expectStatus()
                 .isNoContent();
+    }
+
+    @Test
+    @GivenSiriusWebServer
+    @DisplayName("Given the Sirius Web REST API, when we ask for a specific project, then all the properties required by the specification should be returned")
+    public void givenSiriusWebRestAPIWhenWeAskForASpecificProjectThenAllThePropertiesRequiredByTheSpecificationShouldBeReturned() {
+        var webTestClient = WebTestClient.bindToServer()
+                .baseUrl(this.getHTTPBaseUrl())
+                .build();
+
+        var uri = String.format("/api/rest/projects/%s", TestIdentifiers.UML_SAMPLE_PROJECT);
+        webTestClient
+                .get()
+                .uri(uri)
+                .exchange()
+                .expectStatus()
+                .isOk()
+                .expectBody()
+                .jsonPath("$.alias").isArray()
+                .jsonPath("$.description").hasJsonPath();
     }
 }

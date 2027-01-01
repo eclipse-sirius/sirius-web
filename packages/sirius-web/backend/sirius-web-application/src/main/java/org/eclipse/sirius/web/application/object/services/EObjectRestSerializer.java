@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025 Obeo.
+ * Copyright (c) 2025, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -70,6 +70,14 @@ public class EObjectRestSerializer implements IEObjectRestSerializer {
             var featureValueId = this.identityService.getId(featureValue);
             if (featureValueId != null) {
                 serializedEObject.put(eStructuralFeature.getName(), new Identified(UUID.fromString(featureValueId)));
+            }
+        } else if (eStructuralFeature instanceof EAttribute eAttribute && featureValue instanceof List<?> featureListValue) {
+            var values = featureListValue.stream()
+                    .map(value -> EcoreUtil.convertToString(eAttribute.getEAttributeType(), value))
+                    .filter(Objects::nonNull)
+                    .toList();
+            if (!values.isEmpty()) {
+                serializedEObject.put(eStructuralFeature.getName(), values);
             }
         } else if (eStructuralFeature.isMany() && featureValue instanceof List<?> featureListValue && !featureListValue.isEmpty()) {
             var referenceIds = new ArrayList<>();

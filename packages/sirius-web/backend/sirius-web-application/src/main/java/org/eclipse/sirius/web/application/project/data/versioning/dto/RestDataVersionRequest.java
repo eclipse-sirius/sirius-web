@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025 Obeo.
+ * Copyright (c) 2025, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -18,7 +18,6 @@ import java.util.Map;
 import java.util.Objects;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import io.swagger.v3.oas.annotations.media.Schema.RequiredMode;
 
 /**
  * REST DataVersionRequest DTO.
@@ -27,7 +26,7 @@ import io.swagger.v3.oas.annotations.media.Schema.RequiredMode;
  */
 @Schema(name = "DataVersionRequest", description = "DataVersionRequest is used by CommitRequest in the createCommit POST request.")
 public record RestDataVersionRequest(
-        @Schema(requiredMode = RequiredMode.REQUIRED, description = "DataVersion")
+        @Schema(description = "DataVersion")
         @JsonProperty("@type")
         String type,
 
@@ -47,7 +46,8 @@ public record RestDataVersionRequest(
         Map<String, Object> payload) {
 
     public RestDataVersionRequest {
-        Objects.requireNonNull(type);
+        // type is optional in the specification
+        type = Objects.requireNonNullElse(type, "DataVersion");
         // identity can be null
         // payload can be null
     }

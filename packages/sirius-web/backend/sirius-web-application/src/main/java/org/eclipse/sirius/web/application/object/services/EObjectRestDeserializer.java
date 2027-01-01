@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025 Obeo.
+ * Copyright (c) 2025, 2026 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -12,6 +12,7 @@
  *******************************************************************************/
 package org.eclipse.sirius.web.application.object.services;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -66,11 +67,27 @@ public class EObjectRestDeserializer implements IEObjectRestDeserializer {
     }
 
     private void deserializeMonovaluedEAttribute(EObject eObject, EAttribute eAttribute, Map.Entry<String, Object> eStructuralFeatureEntry) {
-        eObject.eSet(eAttribute, EcoreUtil.createFromString(eAttribute.getEAttributeType(), eStructuralFeatureEntry.getValue().toString()));
+        var value = eStructuralFeatureEntry.getValue();
+        if (value != null) {
+            eObject.eSet(eAttribute, EcoreUtil.createFromString(eAttribute.getEAttributeType(), value.toString()));
+        } else {
+            eObject.eUnset(eAttribute);
+        }
     }
 
     private void deserializeMultivaluedEAttribute(EObject eObject, EAttribute eAttribute, Map.Entry<String, Object> eStructuralFeatureEntry) {
-        eObject.eSet(eAttribute, EcoreUtil.createFromString(eAttribute.getEAttributeType(), eStructuralFeatureEntry.getValue().toString()));
+        var value = eStructuralFeatureEntry.getValue();
+        if (value instanceof Collection<?> values) {
+            var newValues = values.stream()
+                    .filter(Objects::nonNull)
+                    .map(newValue -> EcoreUtil.createFromString(eAttribute.getEAttributeType(), newValue.toString()))
+                    .toList();
+            eObject.eSet(eAttribute, newValues);
+        } else if (value != null) {
+            eObject.eSet(eAttribute, List.of(EcoreUtil.createFromString(eAttribute.getEAttributeType(), value.toString())));
+        } else {
+            eObject.eUnset(eAttribute);
+        }
     }
 
     private void deserializeMonovaluedEReference(IEditingContext editingContext, EObject eObject, EReference eReference, Map.Entry<String, Object> eStructuralFeatureEntry, Map<EObject, Map<String, Object>> emptyNewObjects, Set<EObject> newObjectsAttached) {
