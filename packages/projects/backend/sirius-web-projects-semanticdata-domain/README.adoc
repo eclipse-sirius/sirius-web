@@ -1,0 +1,32 @@
+= Sirius Web Projects Semantic Data Domain
+
+This module extends the link:../sirius-web-projects-domain/README.adoc[projects domain] with the `ProjectSemanticData` aggregate, which connects a project to its semantic data.
+Applications that reuse the projects bounded context can include this module when they need links between projects and semantic data.
+
+== Project semantic data aggregate
+
+Each `ProjectSemanticData` represents one link.
+It has its own UUID and references a `Project` by its string ID and a `SemanticData` aggregate by its UUID.
+A project can have several links, each with its own name, creation timestamp, and last-modified timestamp.
+Spring Data JDBC persists the links through `IProjectSemanticDataRepository` in the `project_semantic_data` table, using the `project_id` and `semantic_data_id` columns for the two references.
+
+The aggregate registers an `IProjectSemanticDataEvent` when a link is created, renamed, or deleted.
+Each event carries the `ICause` that initiated the operation.
+
+== Dependencies
+
+The module declares three direct production dependencies.
+
+* `sirius-web-core-domain` provides the validating aggregate base class, the domain event contract, and the `IResult` type for command outcomes.
+* `sirius-web-projects-domain` provides the `Project` aggregate.
+* `sirius-web-domain` provides the `SemanticData` aggregate.
+This dependency will be removed soon, when the `SemanticData` aggregate is moved to a separate module which will probably be named `sirius-web-semanticdata-domain`.
+
+== Domain services
+
+The service interfaces are in `org.eclipse.sirius.web.projects.semanticdata.domain.services.api`.
+
+* `IProjectSemanticDataCreationService` creates a named link between a project and its semantic data.
+* `IProjectSemanticDataUpdateService` renames a link and rejects blank names or names already used by another link in the same project.
+* `IProjectSemanticDataDeletionService` deletes a named link or all links for a project.
+* `IProjectSemanticDataSearchService` finds a link by its ID, by semantic data ID, or by project ID and name. For a given project, `findByProjectId` returns the link named `main` if present, and `findAllByProjectId` returns all its links.
