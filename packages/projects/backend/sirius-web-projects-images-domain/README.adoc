@@ -1,0 +1,29 @@
+= Sirius Web Projects Images Domain
+
+This module extends the domain model of the projects bounded context with the `ProjectImage` aggregate.
+Applications can reuse the link:../sirius-web-projects-domain/README.adoc[projects domain] on its own and include this module when they need to associate images with projects.
+
+== Project image aggregate
+
+`ProjectImage` is an aggregate root identified by a UUID.
+It references its `Project` by ID and holds the image label, content type, binary content, and creation and last-modified timestamps.
+Spring Data JDBC persists the aggregate through `IProjectImageRepository` in the `project_image` table, with `project_id` identifying the project.
+
+The aggregate registers an `IProjectImageEvent` when an image is created or deleted, or when its label changes.
+Each event carries the `ICause` that initiated the operation.
+
+== Dependencies
+
+The module declares two direct production dependencies.
+
+* `sirius-web-core-domain` provides the validating aggregate base class, the domain event contract, and the `IResult` type for command outcomes.
+* `sirius-web-projects-domain` provides the `Project` aggregate referenced by each image.
+
+== Domain services
+
+The service interfaces are in `org.eclipse.sirius.web.projects.images.domain.services.api`.
+
+* `IProjectImageCreationService` saves an image from an input stream and uses the file name as its label when the supplied label is blank.
+* `IProjectImageUpdateService` renames an image and rejects blank labels.
+* `IProjectImageDeletionService` deletes an image by ID or all images belonging to a project.
+* `IProjectImageSearchService` finds an image by ID or lists the images belonging to a project, with optional pagination.
