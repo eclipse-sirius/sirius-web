@@ -1,0 +1,32 @@
+= Sirius Web Projects Domain
+
+This module contains the domain model for the projects bounded context of Sirius Web.
+
+== Project aggregate
+
+`Project` is the sole aggregate root of the projects bounded context.
+It has an ID represented as a string, a name, creation and last-modified timestamps, and a set of natures.
+Each `Nature` is a value identified by its name and belongs to its project.
+Spring Data JDBC persists the aggregate through `IProjectRepository`, mapping the root to the `project` table and its natures to the `nature` table through `project_id`.
+
+The aggregate registers an `IProjectEvent` when a project is created, renamed, or deleted, and when natures are added or removed.
+Each event carries the `ICause` that initiated the operation so consumers can trace the change.
+
+== Dependencies
+
+The module declares two direct production dependencies.
+
+* `sirius-web-core-domain` provides the validating aggregate base class, the domain event contract, the `IResult` type for command outcomes, and the `Window` type for paginated queries.
+* `sirius-web-domain` provides `IMessageService`, which supplies failure messages for invalid project names and missing projects.
+This dependency will be removed once the message service of the project bounded context will be isolated in a dedicated module.
+
+This module has been created to isolate the domain model of the projects bounded context without any dependencies to other bounded contexts such as semantic data or representations.
+
+== Domain services
+
+The service interfaces are in `org.eclipse.sirius.web.projects.domain.services.api`.
+
+* `IProjectCreationService` validates the name, saves a project with its initial natures, and returns the created project on success.
+* `IProjectUpdateService` renames a project or adds or removes natures by name.
+* `IProjectDeletionService` loads a project by ID, registers its deletion event through the aggregate, and deletes it.
+* `IProjectSearchService` checks existence, retrieves projects by one or more IDs, and pages forward or backward through projects using a cursor. The paginated search can be restricted to a set of IDs and filtered by a case-insensitive substring of the project name.
