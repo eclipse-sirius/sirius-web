@@ -108,6 +108,7 @@ A new `configuration-properties` page has been added in the `getting-module`.
 - [doc] Document the content and goal of the sirius-web-projects-semanticdata-domain module.
 - [test] Unfreeze some architectural tests and fix some related issues.
 - [doc] Document the content and goal of the sirius-web-projects-stylecustomizations-domain module.
+- https://github.com/eclipse-sirius/sirius-web/issues/7309[#7309] [sirius-web] Make the projects domain reusable independently of `sirius-web-domain` by providing its localized messages in `sirius-web-projects-infrastructure`.
 
 
 

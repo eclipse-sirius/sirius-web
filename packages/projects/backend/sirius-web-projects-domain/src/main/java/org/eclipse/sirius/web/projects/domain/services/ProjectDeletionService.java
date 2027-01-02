@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2026 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -18,7 +18,7 @@ import org.eclipse.sirius.components.events.ICause;
 import org.eclipse.sirius.web.core.domain.results.Failure;
 import org.eclipse.sirius.web.core.domain.results.IResult;
 import org.eclipse.sirius.web.core.domain.results.Success;
-import org.eclipse.sirius.web.domain.services.api.IMessageService;
+import org.eclipse.sirius.web.projects.domain.messages.api.IProjectsDomainMessageService;
 import org.eclipse.sirius.web.projects.domain.repositories.IProjectRepository;
 import org.eclipse.sirius.web.projects.domain.services.api.IProjectDeletionService;
 import org.springframework.stereotype.Service;
@@ -33,9 +33,9 @@ public class ProjectDeletionService implements IProjectDeletionService {
 
     private final IProjectRepository projectRepository;
 
-    private final IMessageService messageService;
+    private final IProjectsDomainMessageService messageService;
 
-    public ProjectDeletionService(IProjectRepository projectRepository, IMessageService messageService) {
+    public ProjectDeletionService(IProjectRepository projectRepository, IProjectsDomainMessageService messageService) {
         this.projectRepository = Objects.requireNonNull(projectRepository);
         this.messageService = Objects.requireNonNull(messageService);
     }

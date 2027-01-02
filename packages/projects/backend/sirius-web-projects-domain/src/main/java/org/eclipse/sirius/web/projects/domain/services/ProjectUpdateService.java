@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2026 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -19,7 +19,7 @@ import org.eclipse.sirius.components.events.ICause;
 import org.eclipse.sirius.web.core.domain.results.Failure;
 import org.eclipse.sirius.web.core.domain.results.IResult;
 import org.eclipse.sirius.web.core.domain.results.Success;
-import org.eclipse.sirius.web.domain.services.api.IMessageService;
+import org.eclipse.sirius.web.projects.domain.messages.api.IProjectsDomainMessageService;
 import org.eclipse.sirius.web.projects.domain.repositories.IProjectRepository;
 import org.eclipse.sirius.web.projects.domain.services.api.IProjectNameValidator;
 import org.eclipse.sirius.web.projects.domain.services.api.IProjectUpdateService;
@@ -37,9 +37,9 @@ public class ProjectUpdateService implements IProjectUpdateService {
 
     private final IProjectNameValidator projectNameValidator;
 
-    private final IMessageService messageService;
+    private final IProjectsDomainMessageService messageService;
 
-    public ProjectUpdateService(IProjectRepository projectRepository, IProjectNameValidator projectNameValidator, IMessageService messageService) {
+    public ProjectUpdateService(IProjectRepository projectRepository, IProjectNameValidator projectNameValidator, IProjectsDomainMessageService messageService) {
         this.projectRepository = Objects.requireNonNull(projectRepository);
         this.projectNameValidator = Objects.requireNonNull(projectNameValidator);
         this.messageService = Objects.requireNonNull(messageService);

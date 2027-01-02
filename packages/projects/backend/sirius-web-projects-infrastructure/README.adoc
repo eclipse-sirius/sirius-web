@@ -1,0 +1,16 @@
+= Sirius Web Projects Infrastructure
+
+This module provides localized failure messages for the link:../sirius-web-projects-domain/README.adoc[projects domain].
+Its only direct production dependency is `sirius-web-projects-domain`, which defines the `IProjectsDomainMessageService` interface used by the project creation, update, and deletion services.
+
+== Domain messages
+
+`ProjectsDomainMessageService` implements `IProjectsDomainMessageService`. It resolves `invalidName()` with the `INVALID_NAME` key and `notFound()` with the `NOT_FOUND` key.
+The link:src/main/resources/messages/sirius-web-projects.properties[English bundle] supplies the default messages, and the link:src/main/resources/messages/sirius-web-projects_fr.properties[French bundle] supplies their translations.
+
+== Spring configuration
+
+`ProjectsDomainMessageServiceConfiguration` creates the `projectsDomainMessageSourceAccessor` bean for the `messages/sirius-web-projects` resource bundle.
+Set `spring.mvc.locale=fr` to use the French messages. The service uses English by default.
+
+The Sirius Web starter includes this module and discovers its message service and configuration through component scanning.
