@@ -1,0 +1,29 @@
+= Sirius Web Projects Style Customizations Domain
+
+This module extends the link:../sirius-web-projects-domain/README.adoc[projects domain] with the `ProjectStyleCustomization` aggregate.
+Applications that reuse the projects bounded context can include this module to track which style customizations are enabled for each project.
+
+== Project style customization aggregate
+
+Each `ProjectStyleCustomization` associates one `Project` with a style customization description.
+The association has its own UUID and creation timestamp.
+Spring Data JDBC persists the aggregate through `IProjectStyleCustomizationRepository` in the `project_style_customization` table.
+The `project_id` and `style_customization_description_id` columns identify the project and the description.
+
+The aggregate registers an `IProjectStyleCustomizationEvent` when the association is created or deleted.
+Each event carries the `ICause` that initiated the operation.
+
+== Dependencies
+
+The module declares two direct production dependencies.
+
+* `sirius-web-projects-domain` provides the `Project` aggregate referenced by each association.
+* `sirius-web-core-domain` provides the validating aggregate base class, the domain event contract, and the `IResult` type for command outcomes.
+
+== Domain services
+
+The service interfaces are in `org.eclipse.sirius.web.projects.stylecustomizations.domain.services.api`.
+
+* `IProjectStyleCustomizationCreationService` creates an association or returns the existing one for the same project and description.
+* `IProjectStyleCustomizationDeletionService` removes one association by project and description ID, or all associations for a project.
+* `IProjectStyleCustomizationSearchService` checks whether a given description is associated with a project and lists all associations for that project.
