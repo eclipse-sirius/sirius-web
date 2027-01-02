@@ -107,6 +107,7 @@ A new `configuration-properties` page has been added in the `getting-module`.
 - [test] Add missing `@DisplayName` annotations to some tests to improve their readability in the test reports.
 - [doc] Document the content and goal of the sirius-web-projects-semanticdata-domain module.
 - [test] Unfreeze some architectural tests and fix some related issues.
+- [doc] Document the content and goal of the sirius-web-projects-stylecustomizations-domain module.
 
 
 
