@@ -74,16 +74,12 @@ export const FormRepresentation = forwardRef<WorkbenchMainRepresentationHandle, 
       canEdit: false,
     });
 
-    useImperativeHandle(
-      ref,
-      () => {
-        return {
-          id: representationId,
-          applySelection: null,
-        };
-      },
-      []
-    );
+    useImperativeHandle(ref, () => {
+      return {
+        id: representationId,
+        applySelection: null,
+      };
+    }, []);
 
     const { payload, complete } = useFormSubscription(editingContextId, representationId);
     useEffect(() => {

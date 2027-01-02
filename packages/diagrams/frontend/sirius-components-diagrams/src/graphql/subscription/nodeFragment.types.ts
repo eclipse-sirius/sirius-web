@@ -45,15 +45,7 @@ export interface GQLNodeDecorator {
 }
 
 export type GQLNodeDecoratorPosition =
-  | 'NORTH'
-  | 'NORTH_EAST'
-  | 'EAST'
-  | 'SOUTH_EAST'
-  | 'SOUTH'
-  | 'SOUTH_WEST'
-  | 'WEST'
-  | 'NORTH_WEST'
-  | 'CENTER';
+  'NORTH' | 'NORTH_EAST' | 'EAST' | 'SOUTH_EAST' | 'SOUTH' | 'SOUTH_WEST' | 'WEST' | 'NORTH_WEST' | 'CENTER';
 
 export type GQLBorderNodePosition = 'WEST' | 'EAST' | 'SOUTH' | 'NORTH' | 'NONE';
 

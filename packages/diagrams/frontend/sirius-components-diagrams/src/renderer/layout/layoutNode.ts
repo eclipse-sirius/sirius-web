@@ -218,15 +218,18 @@ const getLowestSibling = (
 ): Node<NodeData> | undefined => {
   return siblings
     .map((borderNode) => previousNodesById.get(borderNode.id))
-    .reduce<Node<NodeData> | undefined>((lowestBorderNode, borderNode) => {
-      if (!borderNode) return lowestBorderNode;
-      if (!lowestBorderNode) return borderNode;
+    .reduce<Node<NodeData> | undefined>(
+      (lowestBorderNode, borderNode) => {
+        if (!borderNode) return lowestBorderNode;
+        if (!lowestBorderNode) return borderNode;
 
-      const borderNodeBottom = borderNode.position.y + (borderNode.height ?? 0);
-      const lowestBorderNodeBottom = lowestBorderNode.position.y + (lowestBorderNode.height ?? 0);
+        const borderNodeBottom = borderNode.position.y + (borderNode.height ?? 0);
+        const lowestBorderNodeBottom = lowestBorderNode.position.y + (lowestBorderNode.height ?? 0);
 
-      return borderNodeBottom > lowestBorderNodeBottom ? borderNode : lowestBorderNode;
-    }, siblings[index - 1]);
+        return borderNodeBottom > lowestBorderNodeBottom ? borderNode : lowestBorderNode;
+      },
+      siblings[index - 1]
+    );
 };
 
 const getRightMostSibling = (
@@ -236,15 +239,18 @@ const getRightMostSibling = (
 ): Node<NodeData> | undefined => {
   return siblings
     .map((borderNode) => previousNodesById.get(borderNode.id))
-    .reduce<Node<NodeData> | undefined>((rightMostBorderNode, borderNode) => {
-      if (!borderNode) return rightMostBorderNode;
-      if (!rightMostBorderNode) return borderNode;
+    .reduce<Node<NodeData> | undefined>(
+      (rightMostBorderNode, borderNode) => {
+        if (!borderNode) return rightMostBorderNode;
+        if (!rightMostBorderNode) return borderNode;
 
-      const borderNodeRight = borderNode.position.x + (borderNode.width ?? 0);
-      const rightMostBorderNodeRight = rightMostBorderNode.position.x + (rightMostBorderNode.width ?? 0);
+        const borderNodeRight = borderNode.position.x + (borderNode.width ?? 0);
+        const rightMostBorderNodeRight = rightMostBorderNode.position.x + (rightMostBorderNode.width ?? 0);
 
-      return borderNodeRight > rightMostBorderNodeRight ? borderNode : rightMostBorderNode;
-    }, siblings[index - 1]);
+        return borderNodeRight > rightMostBorderNodeRight ? borderNode : rightMostBorderNode;
+      },
+      siblings[index - 1]
+    );
 };
 
 /**
@@ -269,8 +275,7 @@ export const setBorderNodesPosition = (
   nodeToLayout: Node<NodeData>,
   previousNodesById: Map<string, Node<NodeData, DiagramNodeType>>,
   calculateCustomNodeBorderNodePosition?:
-    | ((node: Node<NodeData>, borderNode: XYPosition & Dimensions, isDragging: boolean) => XYPosition)
-    | undefined
+    ((node: Node<NodeData>, borderNode: XYPosition & Dimensions, isDragging: boolean) => XYPosition) | undefined
 ): void => {
   if (calculateCustomNodeBorderNodePosition) {
     borderNodes.forEach((child) => {

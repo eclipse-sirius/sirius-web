@@ -211,7 +211,7 @@ export const SplitButtonPropertySection = ({
           onClick={handleClick}
           disabled={readOnly || widget.readOnly || widget.actions[state.selectedIndex]?.readOnly}
           classes={{ root: classes[state.selectedIndex]?.style }}>
-          {widget.actions[state.selectedIndex]?.imageURL?.length ?? 0 > 0 ? (
+          {(widget.actions[state.selectedIndex]?.imageURL?.length ?? 0 > 0) ? (
             <img
               className={classes[state.selectedIndex]?.icon}
               alt={widget.actions[state.selectedIndex]?.label}
@@ -246,7 +246,7 @@ export const SplitButtonPropertySection = ({
                   onClick={(event) => handleMenuItemClick(event, index)}
                   classes={{ root: classes[index]?.style }}
                   disabled={readOnly || widget.readOnly || widget.actions[index]?.readOnly}>
-                  {option.imageURL?.length ?? 0 > 0 ? (
+                  {(option.imageURL?.length ?? 0 > 0) ? (
                     <img className={classes[index]?.icon} alt={option.label} src={httpOrigin + option.imageURL} />
                   ) : null}
                   {option.buttonLabel}

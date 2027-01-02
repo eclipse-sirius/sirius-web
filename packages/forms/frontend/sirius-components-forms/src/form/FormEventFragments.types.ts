@@ -355,15 +355,7 @@ export type GQLFlexboxJustifyContent =
   | 'space-evenly';
 
 export type GQLFlexboxAlignItems =
-  | 'stretch'
-  | 'normal'
-  | 'flex-start'
-  | 'flex-end'
-  | 'center'
-  | 'start'
-  | 'end'
-  | 'self-start'
-  | 'self-end';
+  'stretch' | 'normal' | 'flex-start' | 'flex-end' | 'center' | 'start' | 'end' | 'self-start' | 'self-end';
 
 export type GQLFlexWrap = 'nowrap' | 'wrap' | 'wrap-reverse';
 

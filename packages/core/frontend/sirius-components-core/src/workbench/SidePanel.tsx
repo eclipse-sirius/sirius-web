@@ -91,38 +91,34 @@ export const SidePanel = forwardRef<WorkbenchPanelsHandle | null, SidePanelProps
     const spacerId = `${side}-spacer`;
     const viewHeaderHeight: string = theme.spacing(3.5);
 
-    useImperativeHandle(
-      refPanelsHandle,
-      () => {
-        return {
-          getWorkbenchPanelConfigurations: () => {
-            const viewConfigurations: WorkbenchViewConfiguration[] = contributions.map((contribution) => {
-              const data: Record<string, unknown> =
-                workbenchViewRef.current.get(contribution.id)?.getWorkbenchViewConfiguration() ??
-                getInitialViewConfigurationData(panelConfiguration, contribution.id);
-              return {
-                id: contribution.id,
-                isActive: panelState.selectedContributionIds.includes(contribution.id),
-                ...data,
-              };
-            });
-            return [{ id: side, isOpen: panelState?.isOpen, views: viewConfigurations }];
-          },
-          getWorkbenchPanelHandles: () => {
-            const panelHandles: WorkbenchPanelHandle[] = [];
-            panelHandles.push({
-              side: side,
-              getWorkbenchViewHandles: () =>
-                Array.from(workbenchViewRef.current.values()).filter((handle) =>
-                  panelState.selectedContributionIds.includes(handle.id)
-                ),
-            });
-            return panelHandles;
-          },
-        };
-      },
-      [contributions, selectedContributions, panelState, panelConfiguration]
-    );
+    useImperativeHandle(refPanelsHandle, () => {
+      return {
+        getWorkbenchPanelConfigurations: () => {
+          const viewConfigurations: WorkbenchViewConfiguration[] = contributions.map((contribution) => {
+            const data: Record<string, unknown> =
+              workbenchViewRef.current.get(contribution.id)?.getWorkbenchViewConfiguration() ??
+              getInitialViewConfigurationData(panelConfiguration, contribution.id);
+            return {
+              id: contribution.id,
+              isActive: panelState.selectedContributionIds.includes(contribution.id),
+              ...data,
+            };
+          });
+          return [{ id: side, isOpen: panelState?.isOpen, views: viewConfigurations }];
+        },
+        getWorkbenchPanelHandles: () => {
+          const panelHandles: WorkbenchPanelHandle[] = [];
+          panelHandles.push({
+            side: side,
+            getWorkbenchViewHandles: () =>
+              Array.from(workbenchViewRef.current.values()).filter((handle) =>
+                panelState.selectedContributionIds.includes(handle.id)
+              ),
+          });
+          return panelHandles;
+        },
+      };
+    }, [contributions, selectedContributions, panelState, panelConfiguration]);
 
     const handleContributionClicked = (id: string) => {
       if (panelRef.current) {
@@ -222,7 +218,7 @@ export const SidePanel = forwardRef<WorkbenchPanelsHandle | null, SidePanelProps
         selectedContributions.forEach((contribution) => {
           const collapsed = panelState.collapsedContributionIds.includes(contribution.id);
           nextLayout[`view-${contribution.id}`] = collapsed
-            ? currentLayout[`view-${contribution.id}`] ?? 0
+            ? (currentLayout[`view-${contribution.id}`] ?? 0)
             : expandedSize;
         });
 

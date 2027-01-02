@@ -112,7 +112,9 @@ export const ProjectSettingsView = () => {
   );
 
   const selectedTabId: string | null =
-    tabId && viewableTabContributions.find((tab) => tab.id == tabId) ? tabId : viewableTabContributions[0]?.id ?? null;
+    tabId && viewableTabContributions.find((tab) => tab.id == tabId)
+      ? tabId
+      : (viewableTabContributions[0]?.id ?? null);
   const settingContentContribution: ProjectSettingTabContribution | null = selectedTabId
     ? viewableTabContributions.filter((contribution) => contribution.id === selectedTabId)[0]
     : null;

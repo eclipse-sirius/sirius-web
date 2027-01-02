@@ -83,16 +83,12 @@ export const DeckRepresentation = forwardRef<WorkbenchMainRepresentationHandle, 
       }
     }, [complete, onRepresentationUnavailable]);
 
-    useImperativeHandle(
-      ref,
-      () => {
-        return {
-          id: representationId,
-          applySelection: null,
-        };
-      },
-      []
-    );
+    useImperativeHandle(ref, () => {
+      return {
+        id: representationId,
+        applySelection: null,
+      };
+    }, []);
 
     const onData = ({ data }: OnDataOptions<GQLDeckEventSubscription>) => {
       flushSync(() => {

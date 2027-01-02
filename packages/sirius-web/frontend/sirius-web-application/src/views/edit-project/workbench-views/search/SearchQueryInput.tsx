@@ -38,13 +38,9 @@ export const SearchQueryInput = forwardRef<SearchQuery, SearchQueryInputProps>(
       inputRef.current?.focus({ preventScroll: true });
     }, []);
 
-    useImperativeHandle(
-      ref,
-      () => {
-        return searchQuery;
-      },
-      [searchQuery]
-    );
+    useImperativeHandle(ref, () => {
+      return searchQuery;
+    }, [searchQuery]);
 
     const theme: Theme = useTheme();
     const { t } = useTranslation('sirius-web-application', { keyPrefix: 'searchQueryInput' });

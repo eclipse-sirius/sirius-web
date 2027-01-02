@@ -76,11 +76,11 @@ export const calculateTemporaryLines = (
       if (direction === 'x') {
         newSource.y = eventData.y;
         newSource.x =
-          sourceNode.internals.positionAbsolute.x + (sourcePosition === Position.Right ? sourceNode.width ?? 0 : 0);
+          sourceNode.internals.positionAbsolute.x + (sourcePosition === Position.Right ? (sourceNode.width ?? 0) : 0);
       } else if (direction === 'y') {
         newSource.x = eventData.x;
         newSource.y =
-          sourceNode.internals.positionAbsolute.y + (sourcePosition === Position.Bottom ? sourceNode.height ?? 0 : 0);
+          sourceNode.internals.positionAbsolute.y + (sourcePosition === Position.Bottom ? (sourceNode.height ?? 0) : 0);
       }
       source = newSource;
       isSourceSegment = true;
@@ -116,11 +116,11 @@ export const calculateTemporaryLines = (
       if (direction === 'x') {
         newTarget.y = eventData.y;
         newTarget.x =
-          targetNode.internals.positionAbsolute.x + (targetPosition === Position.Right ? targetNode.width ?? 0 : 0);
+          targetNode.internals.positionAbsolute.x + (targetPosition === Position.Right ? (targetNode.width ?? 0) : 0);
       } else if (direction === 'y') {
         newTarget.x = eventData.x;
         newTarget.y =
-          targetNode.internals.positionAbsolute.y + (targetPosition === Position.Bottom ? targetNode.height ?? 0 : 0);
+          targetNode.internals.positionAbsolute.y + (targetPosition === Position.Bottom ? (targetNode.height ?? 0) : 0);
       }
       target = newTarget;
       isTargetSegment = true;

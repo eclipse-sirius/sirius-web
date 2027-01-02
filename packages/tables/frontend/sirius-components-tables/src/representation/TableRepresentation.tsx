@@ -70,16 +70,12 @@ export const TableRepresentation = forwardRef<WorkbenchMainRepresentationHandle,
       representationId
     );
 
-    useImperativeHandle(
-      ref,
-      () => {
-        return {
-          id: representationId,
-          applySelection: null,
-        };
-      },
-      []
-    );
+    useImperativeHandle(ref, () => {
+      return {
+        id: representationId,
+        applySelection: null,
+      };
+    }, []);
 
     useEffect(() => {
       if (globalFilter !== null && columnFilters !== null && columnSort !== null && defaultPageSize !== null) {

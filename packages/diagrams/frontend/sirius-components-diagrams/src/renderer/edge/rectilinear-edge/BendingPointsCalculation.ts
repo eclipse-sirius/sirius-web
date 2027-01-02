@@ -69,14 +69,15 @@ export const calculateBendingPoints = (
         if (direction === 'x') {
           newSource.y = eventData.y;
           newSource.x =
-            sourceNode.internals.positionAbsolute.x + (sourcePosition === Position.Right ? sourceNode.width ?? 0 : 0);
+            sourceNode.internals.positionAbsolute.x + (sourcePosition === Position.Right ? (sourceNode.width ?? 0) : 0);
           if (nextPoint) {
             nextPoint.x = eventData.x;
           }
         } else if (direction === 'y') {
           newSource.x = eventData.x;
           newSource.y =
-            sourceNode.internals.positionAbsolute.y + (sourcePosition === Position.Bottom ? sourceNode.height ?? 0 : 0);
+            sourceNode.internals.positionAbsolute.y +
+            (sourcePosition === Position.Bottom ? (sourceNode.height ?? 0) : 0);
           if (nextPoint) {
             nextPoint.y = eventData.y;
           }
@@ -116,14 +117,15 @@ export const calculateBendingPoints = (
         if (direction === 'y') {
           newTarget.y = eventData.y;
           newTarget.x =
-            targetNode.internals.positionAbsolute.x + (targetPosition === Position.Right ? targetNode.width ?? 0 : 0);
+            targetNode.internals.positionAbsolute.x + (targetPosition === Position.Right ? (targetNode.width ?? 0) : 0);
           if (prevPoint) {
             prevPoint.x = eventData.x;
           }
         } else if (direction === 'x') {
           newTarget.x = eventData.x;
           newTarget.y =
-            targetNode.internals.positionAbsolute.y + (targetPosition === Position.Bottom ? targetNode.height ?? 0 : 0);
+            targetNode.internals.positionAbsolute.y +
+            (targetPosition === Position.Bottom ? (targetNode.height ?? 0) : 0);
           if (prevPoint) {
             prevPoint.y = eventData.y;
           }

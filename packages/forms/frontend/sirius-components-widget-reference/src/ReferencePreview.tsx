@@ -120,7 +120,7 @@ export const ReferencePreview = ({ widget }: PreviewWidgetProps) => {
                   </div>
                 }
                 {...tagProps}
-                onDelete={widget.removable ? onDelete ?? (() => {}) : undefined}
+                onDelete={widget.removable ? (onDelete ?? (() => {})) : undefined}
               />
             );
           })
