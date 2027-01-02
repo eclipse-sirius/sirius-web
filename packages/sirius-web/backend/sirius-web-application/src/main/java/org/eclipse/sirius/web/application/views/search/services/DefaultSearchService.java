@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025, 2026 Obeo.
+ * Copyright (c) 2025, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -43,9 +43,9 @@ import org.springframework.stereotype.Service;
 public class DefaultSearchService implements IDefaultSearchService {
     private static final int MAX_RESULT_SIZE = 1000_000;
 
-    private final Logger logger = LoggerFactory.getLogger(DefaultSearchService.class);
-
     private final ILabelService labelService;
+
+    private final Logger logger = LoggerFactory.getLogger(DefaultSearchService.class);
 
     public DefaultSearchService(ILabelService labelService) {
         this.labelService = Objects.requireNonNull(labelService);

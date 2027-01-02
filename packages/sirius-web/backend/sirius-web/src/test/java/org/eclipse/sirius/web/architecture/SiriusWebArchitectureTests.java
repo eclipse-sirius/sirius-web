@@ -49,9 +49,10 @@ public class SiriusWebArchitectureTests {
         SiriusWebCodingRules.classesShouldNotDependOnLombok(SIRIUS_WEB).check(classes);
         SiriusWebCodingRules.classesShouldNotUseProtectedOrPackagePrivateVisibility(SIRIUS_WEB).check(classes);
         SiriusWebCodingRules.fieldsShouldNotUseProtectedOrPackagePrivateVisibility(SIRIUS_WEB).check(classes);
+        FreezingArchRule.freeze(SiriusWebCodingRules.fieldsShouldNotHaveOptionalType()).check(classes);
         SiriusWebCodingRules.methodsShouldNotUseProtectedOrPackagePrivateVisibility(SIRIUS_WEB).check(classes);
         SiriusWebCodingRules.constructorsShouldNotUseProtectedOrPackagePrivateVisibility(SIRIUS_WEB).check(classes);
-        FreezingArchRule.freeze(SiriusWebCodingRules.loggerFieldsShouldUseSlf4jAndBePrivateFinalAndLast(SIRIUS_WEB)).check(classes);
+        SiriusWebCodingRules.loggerFieldsShouldUseSlf4jAndBePrivateFinalAndLast(SIRIUS_WEB).check(classes);
         SiriusWebCodingRules.classesShouldNotUseLegacyLoggerMethods(SIRIUS_WEB).check(classes);
 
         classes = new ClassFileImporter()
@@ -107,8 +108,8 @@ public class SiriusWebArchitectureTests {
         SiriusWebTestingRules.testMethodDisplayNamesShouldFollowGivenWhenThenPattern().check(classes);
         SiriusWebTestingRules.testMethodNamesShouldFollowGivenWhenThenPattern().check(classes);
         SiriusWebTestingRules.testClassesShouldNotDependOnJdbcTemplate().check(classes);
-        FreezingArchRule.freeze(SiriusWebTestingRules.testClassesShouldNotUseMockito()).check(classes);
-        FreezingArchRule.freeze(SiriusWebTestingRules.testMethodsShouldBePublic()).check(classes);
+        SiriusWebTestingRules.testClassesShouldNotUseMockito().check(classes);
+        SiriusWebTestingRules.testMethodsShouldBePublic().check(classes);
         SiriusWebTestingRules.testClassesShouldNotDependOnJUnit4().check(classes);
         FreezingArchRule.freeze(SiriusWebTestingRules.testClassesShouldNotUseJUnitJupiterAssertions()).check(classes);
         FreezingArchRule.freeze(SiriusWebTestingRules.testClassesShouldNotUseIGraphQLRequestor()).check(classes);

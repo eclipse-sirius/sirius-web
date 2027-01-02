@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025, 2026 Obeo.
+ * Copyright (c) 2025, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -32,11 +32,11 @@ import org.slf4j.LoggerFactory;
  */
 public class DependencyGraph<T> {
 
-    private final Logger logger = LoggerFactory.getLogger(DependencyGraph.class);
-
     private final Set<T> nodes = new LinkedHashSet<>();
 
     private final List<Edge<T>> edges = new ArrayList<>();
+
+    private final Logger logger = LoggerFactory.getLogger(DependencyGraph.class);
 
     public void addNode(T node) {
         Objects.requireNonNull(node);

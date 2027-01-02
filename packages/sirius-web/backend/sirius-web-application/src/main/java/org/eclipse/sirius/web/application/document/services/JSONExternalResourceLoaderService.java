@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2026 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -44,9 +44,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class JSONExternalResourceLoaderService implements IExternalResourceLoaderService {
 
-    private final Logger logger = LoggerFactory.getLogger(JSONExternalResourceLoaderService.class);
-
     private final List<IMigrationParticipant> migrationParticipants;
+
+    private final Logger logger = LoggerFactory.getLogger(JSONExternalResourceLoaderService.class);
 
     public JSONExternalResourceLoaderService(List<IMigrationParticipant> migrationParticipants) {
         this.migrationParticipants = migrationParticipants;

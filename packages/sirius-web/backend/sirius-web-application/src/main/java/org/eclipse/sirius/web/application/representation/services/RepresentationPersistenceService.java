@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2026 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -54,9 +54,9 @@ public class RepresentationPersistenceService implements IRepresentationPersiste
 
     private final ObjectMapper objectMapper;
 
-    private final Logger logger = LoggerFactory.getLogger(RepresentationPersistenceService.class);
-
     private final List<IRepresentationMigrationParticipant> migrationParticipants;
+
+    private final Logger logger = LoggerFactory.getLogger(RepresentationPersistenceService.class);
 
     public RepresentationPersistenceService(IRepresentationContentSearchService representationContentSearchService, IRepresentationContentCreationService representationContentCreationService, IRepresentationContentUpdateService representationContentUpdateService, ObjectMapper objectMapper, List<IRepresentationMigrationParticipant> migrationParticipants) {
         this.representationContentSearchService = Objects.requireNonNull(representationContentSearchService);

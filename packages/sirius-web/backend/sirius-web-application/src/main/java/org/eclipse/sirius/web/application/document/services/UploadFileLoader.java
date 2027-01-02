@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2026 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -41,8 +41,6 @@ import org.springframework.stereotype.Service;
 @Service
 public class UploadFileLoader implements IUploadFileLoader {
 
-    private final Logger logger = LoggerFactory.getLogger(UploadFileLoader.class);
-
     private final IMessageService messageService;
 
     private final IResourceLoader resourceLoader;
@@ -50,6 +48,8 @@ public class UploadFileLoader implements IUploadFileLoader {
     private final IDocumentSanitizedJsonContentProvider documentSanitizedJsonContentProvider;
 
     private final List<IEditingContextMigrationParticipantPredicate> migrationParticipantPredicates;
+
+    private final Logger logger = LoggerFactory.getLogger(UploadFileLoader.class);
 
     public UploadFileLoader(IMessageService messageService, IResourceLoader resourceLoader, IDocumentSanitizedJsonContentProvider documentSanitizedJsonContentProvider, List<IEditingContextMigrationParticipantPredicate> migrationParticipantPredicates) {
         this.messageService = Objects.requireNonNull(messageService);
