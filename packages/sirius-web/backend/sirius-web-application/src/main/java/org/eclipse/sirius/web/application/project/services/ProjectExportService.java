@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2026 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -40,11 +40,11 @@ import tools.jackson.databind.ObjectMapper;
 @Service
 public class ProjectExportService implements IProjectExportService {
 
-    private final Logger logger = LoggerFactory.getLogger(ProjectExportService.class);
-
     private final List<IProjectExportParticipant> projectExportParticipants;
 
     private final ObjectMapper objectMapper;
+
+    private final Logger logger = LoggerFactory.getLogger(ProjectExportService.class);
 
     public ProjectExportService(List<IProjectExportParticipant> projectExportParticipants, ObjectMapper objectMapper) {
         this.projectExportParticipants = Objects.requireNonNull(projectExportParticipants);

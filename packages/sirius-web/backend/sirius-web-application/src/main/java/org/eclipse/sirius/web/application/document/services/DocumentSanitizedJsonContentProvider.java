@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2026 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -54,8 +54,6 @@ import org.springframework.stereotype.Service;
 @Service
 public class DocumentSanitizedJsonContentProvider implements IDocumentSanitizedJsonContentProvider {
 
-    private final Logger logger = LoggerFactory.getLogger(DocumentSanitizedJsonContentProvider.class);
-
     private final List<IExternalResourceLoaderService> externalResourceLoaderServices;
 
     private final List<IMigrationParticipant> migrationParticipants;
@@ -63,6 +61,8 @@ public class DocumentSanitizedJsonContentProvider implements IDocumentSanitizedJ
     private final IProxyValidator proxyValidator;
 
     private final boolean reuseActiveResourceSet;
+
+    private final Logger logger = LoggerFactory.getLogger(DocumentSanitizedJsonContentProvider.class);
 
     public DocumentSanitizedJsonContentProvider(List<IExternalResourceLoaderService> externalResourceLoaderServices, IProxyValidator proxyValidator, List<IMigrationParticipant> migrationParticipants,
             @Value("${sirius.web.upload.reuseActiveResourceSet:true}") boolean reuseActiveResourceSet) {

@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025, 2026 Obeo.
+ * Copyright (c) 2025, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -37,11 +37,11 @@ import tools.jackson.dataformat.csv.CsvMapper;
 @Service
 public class CsvObjectExporter implements IObjectExporter {
 
-    private final Logger logger = LoggerFactory.getLogger(CsvObjectExporter.class);
-
     private final IIdentityService identityService;
 
     private final ILabelService labelService;
+
+    private final Logger logger = LoggerFactory.getLogger(CsvObjectExporter.class);
 
     public CsvObjectExporter(IIdentityService identityService, ILabelService labelService) {
         this.identityService = Objects.requireNonNull(identityService);

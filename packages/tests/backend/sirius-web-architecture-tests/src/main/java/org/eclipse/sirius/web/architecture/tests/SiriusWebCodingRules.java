@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2026 Obeo.
+ * Copyright (c) 2026, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -13,6 +13,9 @@
 package org.eclipse.sirius.web.architecture.tests;
 
 import static com.tngtech.archunit.core.domain.JavaModifier.ABSTRACT;
+
+import java.util.Optional;
+
 import com.tngtech.archunit.core.domain.JavaClass;
 import com.tngtech.archunit.core.domain.JavaField;
 import com.tngtech.archunit.lang.ArchCondition;
@@ -122,6 +125,16 @@ public final class SiriusWebCodingRules {
                 .beProtected()
                 .orShould()
                 .bePackagePrivate()
+                .allowEmptyShould(true);
+    }
+
+    public static ArchRule fieldsShouldNotHaveOptionalType() {
+        return ArchRuleDefinition.noFields()
+                .that()
+                .areDeclaredInClassesThat()
+                .areNotInterfaces()
+                .should()
+                .haveRawType(Optional.class)
                 .allowEmptyShould(true);
     }
 

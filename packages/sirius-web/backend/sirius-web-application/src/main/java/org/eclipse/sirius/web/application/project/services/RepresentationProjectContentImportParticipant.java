@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025, 2026 Obeo.
+ * Copyright (c) 2025, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -51,13 +51,13 @@ public class RepresentationProjectContentImportParticipant implements IProjectCo
 
     private static final String REPRESENTATIONS_FOLDER = "representations";
 
-    private final Logger logger = LoggerFactory.getLogger(RepresentationProjectContentImportParticipant.class);
-
     private final ObjectMapper objectMapper;
 
     private final List<IRepresentationImporterUpdateService> importerUpdateServices;
 
     private final IEditingContextEventProcessorRegistry editingContextEventProcessorRegistry;
+
+    private final Logger logger = LoggerFactory.getLogger(RepresentationProjectContentImportParticipant.class);
 
     public RepresentationProjectContentImportParticipant(ObjectMapper objectMapper, List<IRepresentationImporterUpdateService> importerUpdateServices, IEditingContextEventProcessorRegistry editingContextEventProcessorRegistry) {
         this.objectMapper = Objects.requireNonNull(objectMapper);

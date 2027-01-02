@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2026 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -43,8 +43,6 @@ import org.springframework.stereotype.Service;
 @Service
 public class EditingContextLoader implements IEditingContextLoader {
 
-    private final Logger logger = LoggerFactory.getLogger(EditingContextLoader.class);
-
     private final IResourceLoader resourceLoader;
 
     private final IEditingContextDependencyLoader editingContextDependencyLoader;
@@ -58,6 +56,8 @@ public class EditingContextLoader implements IEditingContextLoader {
     private final ILibrarySearchService librarySearchService;
 
     private final ISemanticDataSearchService semanticDataSearchService;
+
+    private final Logger logger = LoggerFactory.getLogger(EditingContextLoader.class);
 
     public EditingContextLoader(IResourceLoader resourceLoader, IEditingContextDependencyLoader editingContextDependencyLoader, List<IEditingContextRepresentationDescriptionProvider> representationDescriptionProviders, List<IEditingContextProcessor> editingContextProcessors, List<IEditingContextMigrationParticipantPredicate> migrationParticipantPredicates, ILibrarySearchService librarySearchService, ISemanticDataSearchService semanticDataSearchService) {
         this.resourceLoader = Objects.requireNonNull(resourceLoader);

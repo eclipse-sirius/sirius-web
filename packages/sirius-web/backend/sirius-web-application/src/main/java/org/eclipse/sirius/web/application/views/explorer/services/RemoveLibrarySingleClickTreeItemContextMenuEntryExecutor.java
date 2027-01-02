@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025, 2026 Obeo.
+ * Copyright (c) 2025, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -58,8 +58,6 @@ import org.springframework.stereotype.Service;
 @Service
 public class RemoveLibrarySingleClickTreeItemContextMenuEntryExecutor implements ISingleClickTreeItemContextMenuEntryExecutor {
 
-    private final Logger logger = LoggerFactory.getLogger(RemoveLibrarySingleClickTreeItemContextMenuEntryExecutor.class);
-
     private final IObjectSearchService objectSearchService;
 
     private final ILibrarySearchService librarySearchService;
@@ -69,6 +67,8 @@ public class RemoveLibrarySingleClickTreeItemContextMenuEntryExecutor implements
     private final ISemanticDataUpdateService semanticDataUpdateService;
 
     private final IProxyRemovalService proxyRemovalService;
+
+    private final Logger logger = LoggerFactory.getLogger(RemoveLibrarySingleClickTreeItemContextMenuEntryExecutor.class);
 
     public RemoveLibrarySingleClickTreeItemContextMenuEntryExecutor(IObjectSearchService objectSearchService, ILibrarySearchService librarySearchService,
             ISemanticDataSearchService semanticDataSearchService, ISemanticDataUpdateService semanticDataUpdateService, IProxyRemovalService proxyRemovalService) {

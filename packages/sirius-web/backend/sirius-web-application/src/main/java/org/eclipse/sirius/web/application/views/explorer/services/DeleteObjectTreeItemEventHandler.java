@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2024, 2026 Obeo.
+ * Copyright (c) 2024, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -42,13 +42,13 @@ import org.springframework.stereotype.Service;
 @Service
 public class DeleteObjectTreeItemEventHandler implements IDeleteTreeItemHandler {
 
-    private final Logger logger = LoggerFactory.getLogger(DeleteObjectTreeItemEventHandler.class);
-
     private final IEditService editService;
 
     private final IRepresentationDescriptionSearchService representationDescriptionSearchService;
 
     private final IFeedbackMessageService feedbackMessageService;
+
+    private final Logger logger = LoggerFactory.getLogger(DeleteObjectTreeItemEventHandler.class);
 
     public DeleteObjectTreeItemEventHandler(IEditService editService, IRepresentationDescriptionSearchService representationDescriptionSearchService, IFeedbackMessageService feedbackMessageService) {
         this.editService = Objects.requireNonNull(editService);

@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025, 2026 Obeo.
+ * Copyright (c) 2025, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -63,8 +63,6 @@ public class UpdateLibraryExecutor implements IUpdateLibraryExecutor {
 
     public static final String REMOVED_PROXIES_PARAMETER_KEY = "removed_proxies_parameter_key";
 
-    private final Logger logger = LoggerFactory.getLogger(UpdateLibraryExecutor.class);
-
     private final ILibrarySearchService librarySearchService;
 
     private final ISemanticDataSearchService semanticDataSearchService;
@@ -74,6 +72,8 @@ public class UpdateLibraryExecutor implements IUpdateLibraryExecutor {
     private final IEditingContextDependencyLoader editingContextDependencyLoader;
 
     private final IProxyRemovalService proxyRemovalService;
+
+    private final Logger logger = LoggerFactory.getLogger(UpdateLibraryExecutor.class);
 
     public UpdateLibraryExecutor(ILibrarySearchService librarySearchService, ISemanticDataSearchService semanticDataSearchService, ISemanticDataUpdateService semanticDataUpdateService,
             IEditingContextDependencyLoader editingContextDependencyLoader, IProxyRemovalService proxyRemovalService) {

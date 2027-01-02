@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025, 2026 Obeo.
+ * Copyright (c) 2025, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -56,8 +56,6 @@ import reactor.core.publisher.Sinks.One;
 @Service
 public class ReferenceLibraryImportHandler implements IEditingContextEventHandler {
 
-    private final Logger logger = LoggerFactory.getLogger(ReferenceLibraryImportHandler.class);
-
     private final ILibrarySearchService librarySearchService;
 
     private final ISemanticDataSearchService semanticDataSearchService;
@@ -69,6 +67,8 @@ public class ReferenceLibraryImportHandler implements IEditingContextEventHandle
     private final ICollaborativeMessageService messageService;
 
     private final Counter counter;
+
+    private final Logger logger = LoggerFactory.getLogger(ReferenceLibraryImportHandler.class);
 
     public ReferenceLibraryImportHandler(ILibrarySearchService librarySearchService, ISemanticDataSearchService semanticDataSearchService, ISemanticDataUpdateService semanticDataUpdateService, IEditingContextDependencyLoader editingContextDependencyLoader, ICollaborativeMessageService messageService, MeterRegistry meterRegistry) {
         this.librarySearchService = Objects.requireNonNull(librarySearchService);

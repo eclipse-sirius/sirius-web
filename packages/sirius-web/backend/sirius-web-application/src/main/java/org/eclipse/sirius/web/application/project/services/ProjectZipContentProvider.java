@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2025, 2026 Obeo.
+ * Copyright (c) 2025, 2027 Obeo.
  * This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License v2.0
  * which accompanies this distribution, and is available at
@@ -43,9 +43,9 @@ public class ProjectZipContentProvider implements IProjectZipContentProvider {
 
     private static final String MANIFEST_JSON_FILE = "manifest.json";
 
-    private final Logger logger = LoggerFactory.getLogger(ProjectZipContentProvider.class);
-
     private final ObjectMapper objectMapper;
+
+    private final Logger logger = LoggerFactory.getLogger(ProjectZipContentProvider.class);
 
     public ProjectZipContentProvider(ObjectMapper objectMapper) {
         this.objectMapper = Objects.requireNonNull(objectMapper);
