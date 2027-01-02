@@ -104,6 +104,8 @@ var moduleCoverageData = List.of(
   new ModuleCoverage("sirius-components-view-diagram-customnodes-edit", 70.0),
   new ModuleCoverage("sirius-web-domain", 91.0),
   new ModuleCoverage("sirius-web-core-domain", 10.0),
+  new ModuleCoverage("sirius-web-projects-infrastructure", 0.0),
+  new ModuleCoverage("sirius-web-projects-domain", 0.0),
   new ModuleCoverage("sirius-web-library-domain", 10.0),
   new ModuleCoverage("sirius-web-images-domain", 10.0),
   new ModuleCoverage("sirius-web-projects-images-domain", 10.0),

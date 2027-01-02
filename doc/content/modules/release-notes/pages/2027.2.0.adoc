@@ -74,6 +74,7 @@ The view is still collapsed by default.
 GraphQL clients retrieving the workbench configuration should select `id` and `isActive` directly on `ViewConfiguration`, since the _Views_ view may now be described by `ViewsExplorerViewConfiguration` instead of `DefaultViewConfiguration`.
 - Flexbox containers in forms now support margin, padding, gaps, alignment and content distribution.
 These settings are also previewed in the form description editor.
+- The projects domain can now be used independently of `sirius-web-domain` since the localized messages are provided in `sirius-web-projects-infrastructure`.
 
 
 == Technical details

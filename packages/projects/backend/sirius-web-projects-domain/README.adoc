@@ -14,13 +14,11 @@ Each event carries the `ICause` that initiated the operation so consumers can tr
 
 == Dependencies
 
-The module declares two direct production dependencies.
-
+* `sirius-components-annotations` provides the `@RepositoryFragment` annotation for project searches.
 * `sirius-web-core-domain` provides the validating aggregate base class, the domain event contract, the `IResult` type for command outcomes, and the `Window` type for paginated queries.
-* `sirius-web-domain` provides `IMessageService`, which supplies failure messages for invalid project names and missing projects.
-This dependency will be removed once the message service of the project bounded context will be isolated in a dedicated module.
 
-This module has been created to isolate the domain model of the projects bounded context without any dependencies to other bounded contexts such as semantic data or representations.
+The domain declares `IProjectsDomainMessageService` for invalid project names and missing projects.
+The link:../sirius-web-projects-infrastructure/README.adoc[projects infrastructure module] supplies its default implementation.
 
 == Domain services
 
